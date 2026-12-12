@@ -54,7 +54,7 @@ test('reporte anónimo y cifras', () => {
   const r = hablar('3005556666', 'menu', '2', '2', '1', 'Me pidieron 50 mil para inscribirme');
   assert.match(todo(r), /REP-/);
   const r2 = hablar('3005556666', '3', 'Cali');
-  assert.match(todo(r2), /1 ya recibieron apoyo/);
+  assert.match(todo(r2), /18\.012 de 45\.140 hogares ya cobraron/);
 });
 
 test('bitácora encadenada detecta alteraciones', () => {

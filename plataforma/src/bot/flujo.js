@@ -3,6 +3,7 @@
 // { tipo: 'texto' | 'botones' | 'lista', cuerpo, opciones: [{ id, titulo }] }.
 // La persona siempre puede responder con el número de la opción o tocando el botón.
 const store = require('../db');
+const fuentes = require('../fuentes');
 
 // Foco del reto: personas YA registradas en los censos de las alcaldías consultan si su apoyo fue entregado.
 const MENU = [
@@ -293,7 +294,7 @@ function procesar({ usuario, telefono, texto }) {
     case 'cif_ciudad': {
       const o = elegir(entrada, CIUDADES);
       if (!o) return ir(s.estado, d, botones('Elija 1 Manizales, 2 Pereira o 3 Cali.', CIUDADES));
-      return ir('menu', {}, txt(cifrasCiudad(o.titulo)), menuPrincipal());
+      return ir('menu', {}, txt(fuentes.cifrasOficiales(o.titulo)), menuPrincipal());
     }
   }
   return ir('menu', {}, menuPrincipal());

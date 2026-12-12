@@ -3,15 +3,14 @@
 Actualizado: 12-dic-2026.
 
 ## Listo
+- Croma conectado al tablero y al bot: tablero de tres perfiles (institución, veedor ciudadano con preguntas en lenguaje natural, damnificado por cédula), cifras oficiales en la opción 3 del bot y banco de 14 personas inventadas para probar. 14 pruebas pasan.
 - Contraste con SECOP II por la API pública de datos.gov.co (conjunto `jbjy-vk9h`), línea base del DANE 2018 y cruce de totales contra fuente. Ver [fuentes-y-cruces-croma.md](fuentes-y-cruces-croma.md).
-- Plataforma (bot, registro único, panel de operadores, APIs públicas), con 9 pruebas del flujo del bot que pasan.
+- Plataforma (bot, registro único, panel de operadores, APIs públicas), con pruebas del flujo del bot que pasan.
 - Bot conectado al número de prueba de WhatsApp Cloud API.
 - Tablero público con cifras reales y fuentes.
 - Tablero de trazabilidad conectado a `/api/trazabilidad`, con el cruce de tres llaves.
 - Infografía del flujo.
 
-## En curso
-- Conectar Croma al tablero y al bot: datos oficiales en vivo, consulta en lenguaje natural para veedores ciudadanos y tres perfiles en el tablero (entidad de control, ciudadano veedor y damnificado que consulta su cédula). Los datos que se inventen para probar la consulta por WhatsApp quedarán marcados como ficticios.
 
 ## Pendiente
 - Hacer más visible el contexto del DANE en el tablero público.

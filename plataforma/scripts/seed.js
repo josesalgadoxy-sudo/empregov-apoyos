@@ -182,6 +182,8 @@ const demo2 = store.crearComerciante({ ciudad: 'Manizales', nombre: 'Carlos Andr
 store.cambiarEstado(demo2.id, 'validada', 'verificador', '2026-09-05T15:00:00Z');
 console.log('Demo: cédula 1088000001 (Luz Marina Ospina, con apoyo entregado) y 1053000002 (Carlos Henao, sin apoyo aún)');
 
+require('./cargar-banco');
+
 const q = s => db.prepare(s).all();
 console.log('Comerciantes por estado:', q('SELECT estado, COUNT(*) n FROM comerciantes GROUP BY estado'));
 console.log('Apoyos:', q('SELECT estado, COUNT(*) n, SUM(monto) monto FROM apoyos GROUP BY estado'));

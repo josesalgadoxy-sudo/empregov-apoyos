@@ -41,7 +41,15 @@ docs/         Documentación del reto, decisiones, privacidad, cruce, fuentes y 
 | Ciudadano veedor | Cualquier persona, sin conocer los datos | Preguntas en lenguaje natural sobre las cifras |
 | Damnificado | La persona afectada | Consulta solo con su cédula. Lo interactivo queda en el bot |
 
-La consulta por cédula usa `datos/banco-ficticio.json`, que es **inventado**.
+La consulta por cédula usa `datos/banco-ficticio.json`, que es **inventado** (14 personas) y muestra solo iniciales.
+
+**Cómo usa Croma:**
+- Llama en vivo a Croma (`secop_contract` y `extract_markdown`) con el conector "Croma | La API de datos de gobierno".
+- Las preguntas en lenguaje natural usan la cuenta de Claude de quien mira el tablero. Si no está disponible, hacen una búsqueda local.
+- Cada cifra de la respuesta se verifica contra los datos.
+- Una pregunta que trae una cédula no se envía.
+
+En la plataforma este tablero se sirve en `/tablero-croma`. El bot muestra las cifras oficiales en la opción 3.
 
 | Institución | Veeduría | Cédula |
 | --- | --- | --- |
@@ -83,6 +91,7 @@ npm test               # pruebas del flujo del bot
 | --- | --- |
 | `/` | Tablero público con cifras reales y fuentes |
 | `/trazabilidad` | Tablero de trazabilidad del registro único |
+| `/tablero-croma` | Tablero de tres perfiles con cifras oficiales de Croma |
 | `/simulador` | Simulador de WhatsApp para la demo |
 | `/consulta`, `/reportar` | Páginas livianas, sin JavaScript, para celulares de gama baja |
 | `/operador` | Panel de operadores (usuario `operador`, clave `ADMIN_PASSWORD`) |

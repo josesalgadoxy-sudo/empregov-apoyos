@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apoyos que se pueden seguir</title>
+<meta name="claude:search" content="Tablero de trazabilidad de los apoyos entregados tras el sismo en Cali, Pereira y Manizales, con datos oficiales traídos con Croma (DANE, SECOP II, boletines). Tiene tres perfiles: institución de control con cruces y alertas, ciudadano veedor que pregunta en lenguaje natural, y damnificado que consulta su cédula. Tipo informe anual con barras grandes en rojo bermellón.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f4eee9);--mut:light-dark(#5b5552,#b3aaa4);--ac:#ff4a1c;--ac2:light-dark(#ffe3da,#3a1a10);--line:light-dark(#e6e1de,#2e2420);--card:light-dark(#f6f3f1,#1c1411);--ok:light-dark(#0b7a43,#5fd39a);--warn:light-dark(#9a5b00,#ffb547)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5.5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}h3{font-size:24px;margin-bottom:6px}
+p{margin:.4em 0;max-width:70ch}
+a{color:inherit;text-decoration-color:var(--ac);text-underline-offset:3px}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+header.band{padding-block:20px 0}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px;border-bottom:2px solid var(--ink)}
+nav a{padding:12px 16px;min-height:44px;text-decoration:none;font-weight:600;border-radius:8px 8px 0 0}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.mut{color:var(--mut);font-size:14px}
+.inv{background:var(--ac2);border-inline-start:6px solid var(--ac);padding:10px 14px;font-weight:600;border-radius:4px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.mass{background:var(--ac2);color:var(--ink);border-radius:6px;padding:20px;min-height:min(440px,70vh);display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.mass .fill{position:absolute;inset:auto 0 0 0;background:var(--ac)}
+.mass.solid{background:var(--ac);color:#120d0b;min-height:220px}
+.mass .big{font-size:clamp(56px,10vw,120px);position:relative}
+.mass span{position:relative;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin:20px 0}
+.kpi .big{font-size:40px}.kpi div:last-child{font-size:14px;color:var(--mut)}
+.bars{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center}
+.track{background:var(--card);border-radius:4px;height:34px;position:relative;overflow:hidden}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--ink);opacity:.18}
+.track b{position:absolute;inset:0 auto 0 0;background:var(--ac)}
+.track em{position:absolute;inset:0 8px;display:flex;align-items:center;font-style:normal;font-size:14px;font-weight:600}
+.ask{display:flex;gap:8px;flex-wrap:wrap}
+.ask input{flex:1 1 260px}
+input,button,select{font:inherit;font-size:16px;min-height:48px;border-radius:6px}
+input{border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:0 14px}
+button{border:0;background:var(--ac);color:#120d0b;font-weight:600;padding:0 20px;cursor:pointer}
+button.sec{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chips button{background:var(--card);color:var(--ink);min-height:44px;font-weight:400;font-size:15px;padding:0 14px;border:1px solid var(--line)}
+.ans{background:var(--card);border-radius:6px;padding:18px;margin-top:14px;white-space:pre-wrap}
+.ans:empty{display:none}
+.src{font-size:14px;color:var(--mut);margin-top:10px;white-space:normal}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--line);margin-inline-end:6px}
+.tag.ok{background:color-mix(in srgb,var(--ok) 22%,transparent);color:var(--ok)}
+.tag.w{background:color-mix(in srgb,var(--warn) 22%,transparent);color:var(--warn)}
+.tag.a{background:var(--ac);color:#120d0b}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.al{border-top:2px solid var(--ink);padding:12px 0}
+.al h3{font-size:22px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+section[hidden]{display:none}
+.res{border:2px solid var(--ink);border-radius:6px;padding:18px;margin-top:16px}
+.res:empty{display:none}
+footer{border-top:2px solid var(--ink)}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.track b{transition:width .6s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Apoyos que se pueden seguir</h1>
+  <p class="mut">Sismo del 10 de agosto de 2026 · Cali, Pereira y Manizales · Datos oficiales traídos con Croma (DANE, SECOP II y boletines de las alcaldías), corte 12-dic-2026</p>
+  <nav aria-label="Perfiles">
+    <a href="#veeduria" id="t-veeduria">Ciudadano veedor</a>
+    <a href="#institucion" id="t-institucion">Contraloría o institución</a>
+    <a href="#cedula" id="t-cedula">Consultar mi cédula</a>
+  </nav>
+</div></header>
+
+<!-- PERFIL VEEDURÍA -->
+<section id="veeduria" class="band"><div class="wrap">
+  <div class="hero">
+    <div>
+      <h2 id="v-titulo">Menos de la mitad de los hogares registrados ya cobró</h2>
+      <p>Pregunte con sus palabras. La respuesta sale solo de los datos oficiales cargados en esta página y siempre dice de dónde viene.</p>
+      <form class="ask" id="f-preg">
+        <input id="preg" autocomplete="off" placeholder="Ej.: ¿Cuántos vendedores de Pereira ya cobraron?" aria-label="Su pregunta">
+        <button id="b-preg">Preguntar</button>
+      </form>
+      <div class="chips" id="chips"></div>
+      <div class="ans" id="resp" aria-live="polite"></div>
+      <p class="mut" id="modo-ia"></p>
+    </div>
+    <div class="mass" id="mass"><div class="fill" id="massfill"></div><div class="big" id="m-big"></div><span id="m-txt"></span></div>
+  </div>
+  <h3 style="margin-top:36px">Registrados y pagados por ciudad</h3>
+  <p class="mut">Barra gris: registrados en el censo oficial. Barra roja: ya cobraron. Cada ciudad cuenta distinto; vea la nota de cada una.</p>
+  <div class="bars" id="v-bars"></div>
+  <h3 style="margin-top:36px">Cifras que no cuadran</h3>
+  <div class="grid2" id="v-alertas"></div>
+</div></section>
+
+<!-- PERFIL INSTITUCIÓN -->
+<section id="institucion" class="band" hidden><div class="wrap">
+  <h2>Trazabilidad completa, cruces y contraste con SECOP</h2>
+  <div class="kpis" id="i-kpis"></div>
+
+  <h3>Programas y cortes</h3>
+  <div class="scroll"><table class="stack" id="i-prog"><thead><tr><th>Ciudad</th><th>Programa</th><th>Registrados</th><th>Pagados</th><th>Qué cuenta</th><th>Corte</th><th>Fuente</th></tr></thead><tbody></tbody></table></div>
+
+  <h3 style="margin-top:32px">Cruce de totales: tablero contra fuente</h3>
+  <p class="mut">La página recalcula cada total desde las filas y lo compara con la cifra publicada.</p>
+  <div id="i-cruce"></div>
+
+  <h3 style="margin-top:32px">Contraste con SECOP II</h3>
+  <p class="mut" id="i-secop-regla"></p>
+  <div class="ask" style="margin:10px 0"><button id="b-croma">Verificar en vivo con Croma</button><span class="mut" id="croma-est" aria-live="polite" style="align-self:center"></span></div>
+  <div class="scroll"><table class="stack" id="i-secop"><thead><tr><th>Ciudad</th><th>Contrato</th><th>Contratista y objeto</th><th>Valor</th><th>Pagado</th><th>Estado</th><th>En vivo</th></tr></thead><tbody></tbody></table></div>
+  <p class="mut" id="i-noenc"></p>
+
+  <h3 style="margin-top:32px">Alertas</h3>
+  <div class="grid2" id="i-alertas"></div>
+
+  <h3 style="margin-top:32px">Escala frente al DANE (2018, antes del sismo)</h3>
+  <p class="mut">Hogares con trabajo informal estimados = hogares del censo × % de privación por trabajo informal del IPM. Es referencia de tamaño, no de cobertura.</p>
+  <div class="scroll"><table class="stack" id="i-dane"><thead><tr><th>Ciudad</th><th>Hogares 2018</th><th>% trabajo informal</th><th>Hogares informales est.</th><th>Estratos 1 y 2</th><th>IPM</th><th>Sin internet</th></tr></thead><tbody></tbody></table></div>
+
+  <div class="grid2" style="margin-top:32px">
+    <div><h3>Duplicados entre ciudades</h3><p><span class="tag w" id="dup-est"></span></p><p id="dup-met"></p><p class="mut" id="dup-falta"></p></div>
+    <div><h3>Lo que falta para validar mejor</h3><ul id="i-falta"></ul></div>
+  </div>
+
+  <h3 style="margin-top:32px">Cruce interno del banco de consulta</h3>
+  <p class="inv">DATOS INVENTADOS. Este banco es de prueba porque no hay listas reales de beneficiarios. No entra a ninguna cifra pública de arriba.</p>
+  <p class="mut">Cruce de cédula, teléfono y nombre completo. Los grupos de menos de 5 personas se muestran como "&lt;5".</p>
+  <div class="scroll"><table class="stack" id="i-banco"><thead><tr><th>Ciudad</th><th>Personas</th><th>Entregado</th><th>Por cobrar</th><th>En revisión</th><th>Sin apoyo</th><th>Con alerta</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<!-- PERFIL CÉDULA -->
+<section id="cedula" class="band" hidden><div class="wrap">
+  <div class="hero">
+    <div>
+      <h2>¿Ya me entregaron el apoyo?</h2>
+      <p>Escriba su número de cédula. Solo verá el estado de su apoyo, sin datos de otras personas.</p>
+      <p class="inv">Versión de prueba: consulta un banco de DATOS INVENTADOS. Las listas reales las tiene cada alcaldía.</p>
+      <form class="ask" id="f-ced" style="margin-top:14px">
+        <input id="ced" inputmode="numeric" autocomplete="off" placeholder="Número de cédula" aria-label="Número de cédula" maxlength="12">
+        <button>Consultar</button>
+      </form>
+      <p class="mut">Para probar: 1088000001, 1053000002, 1088000003 o 1144000006.</p>
+      <div class="res" id="ced-res" aria-live="polite"></div>
+    </div>
+    <div class="mass solid"><div class="big">WhatsApp</div><span>Para preguntar, reportar un problema o recibir avisos cuando cambie su estado, use el bot de WhatsApp. Allí la consulta se hace desde el teléfono que registró en el censo.</span></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p class="mut">Fuentes: DANE (Censo 2018 e IPM municipal), SECOP II y páginas oficiales de las alcaldías, consultados con el conector Croma el 12-dic-2026; informe de Cali y Resolución UNGRD 0765 fuera de Croma. La prensa se muestra solo como contexto y nunca entra a los totales. El banco de consulta por cédula es inventado y está marcado así en cada lugar donde aparece.</p>
+  <details><summary>Datos de esta página (JSON)</summary><pre class="scroll" id="json" style="font-size:13px"></pre></details>
+</div></footer>
+
+<script id="d-datos" type="application/json">{"corte": "2026-12-12", "nota": "Solo datos reales con fuente. Extraídos con el conector Croma (DANE, SECOP II, lectura de páginas oficiales) el 12-dic-2026, más fuentes oficiales fuera de Croma indicadas en cada fila. Nada personal: todo es agregado.", "dane": {"fuente": "DANE, Censo 2018 (CNPV) e IPM municipal 2018, vía Croma (dane_census_municipalities, dane_municipal_ipm)", "url": "https://www.dane.gov.co/files/investigaciones/condiciones_vida/pobreza/2018/informacion-censal/anexo-censal-pobreza-municipal-2018.xlsx", "ciudades": [{"ciudad": "Cali", "divipola": "76001", "poblacion": 1822869, "hogares": 611876, "ipm": 11.9, "informal": 75.3, "e1": 120100, "e2": 159981, "estratos_total": 596517, "sin_internet": 165686}, {"ciudad": "Pereira", "divipola": "66001", "poblacion": 409670, "hogares": 138945, "ipm": 15.1, "informal": 75.4, "e1": 29211, "e2": 43981, "estratos_total": 136155, "sin_internet": 53165}, {"ciudad": "Manizales", "divipola": "17001", "poblacion": 400436, "hogares": 136806, "ipm": 13.9, "informal": 70.4, "e1": 20083, "e2": 33796, "estratos_total": 133273, "sin_internet": 45109}]}, "programas": [{"id": "cali-rud", "ciudad": "Cali", "programa": "Apoyo UNGRD a hogares damnificados (RUD)", "unidad": "hogares", "registrados": 45140, "pagados": 18012, "aprobados_sin_pago": 2289, "inscritos": 24839, "valor_unitario": 3150000, "monto_calculado": 63948150000, "que_cuenta_pagado": "Hogares que cobraron el 1.er y el 2.º pago", "corte": "2026-11-30", "publicado": "2026-12-10", "fuente": "Alcaldía de Cali, informe de gestión de 4 meses", "url": "https://transparenciaenlaemergencia.ia.cali.gov.co/informe", "via": "Página oficial (fuera de Croma)", "monto_nota": "(18.012 pagados + 2.289 aprobados) × $3.150.000"}, {"id": "cali-semilla", "ciudad": "Cali", "programa": "Cali Somos Todos, capital semilla en especie", "unidad": "negocios", "registrados": null, "pagados": 867, "monto_anunciado": 10300000000, "que_cuenta_pagado": "Negocios que recibieron capital semilla", "corte": "2026-12-10", "publicado": "2026-12-10", "fuente": "Alcaldía de Cali, informe de gestión de 4 meses", "url": "https://transparenciaenlaemergencia.ia.cali.gov.co/informe", "via": "Página oficial (fuera de Croma)"}, {"id": "pei-ungrd", "ciudad": "Pereira", "programa": "Apoyo UNGRD a hogares damnificados (RUD)", "unidad": "hogares", "registrados": 8792, "pagados": 5694, "pendientes_cobro": 3098, "valor_unitario": 1050543, "monto_calculado": 9236374056, "que_cuenta_pagado": "Hogares que cobraron el 1.er pago", "corte": "2026-10-07", "publicado": "2026-10-07", "fuente": "Alcaldía de Pereira, publicación 11375", "url": "https://www.pereira.gov.co/publicaciones/11375", "via": "Croma (extract_markdown), verificado el 12-dic"}, {"id": "pei-ruvip", "ciudad": "Pereira", "programa": "Ayuda a vendedores informales del RUVIP (recursos propios)", "unidad": "vendedores", "registrados": 4020, "pagados": null, "valor_unitario": 1000000, "monto_calculado": 4020000000, "que_cuenta_pagado": "No hay cifra oficial de cobrados", "corte": "2026-09-10", "publicado": "2026-09-10", "fuente": "Alcaldía de Pereira, publicación 11309", "url": "https://www.pereira.gov.co/publicaciones/11309", "via": "Croma (lectura de página)"}, {"id": "pei-formales", "ciudad": "Pereira", "programa": "Apoyo a comerciantes formales (hasta $5.000.000)", "unidad": "negocios", "registrados": 1400, "pagados": null, "corte": "2026-09-10", "publicado": "2026-09-10", "fuente": "Alcaldía de Pereira, publicación 11309", "url": "https://www.pereira.gov.co/publicaciones/11309", "via": "Croma (lectura de página)"}, {"id": "man-arriendo", "ciudad": "Manizales", "programa": "Subsidio de arrendamiento (Decreto 0276)", "unidad": "subsidios", "registrados": null, "pagados": 8511, "valor_unitario": 357000, "monto_calculado": 3038427000, "que_cuenta_pagado": "Subsidios entregados (4.064 + 3.126 + 1.321); una familia puede tener más de uno", "corte": "2026-11-09", "publicado": "2026-11-09", "fuente": "Alcaldía de Manizales, Centro de Información, balance del 9-nov", "url": "https://centrodeinformacion.manizales.gov.co", "via": "Croma (lectura de página)"}, {"id": "man-arp", "ciudad": "Manizales", "programa": "Aportes para la Recuperación Patrimonial", "unidad": "inmuebles", "registrados": 2661, "pagados_texto": "más de 100 entregas", "pagados": null, "corte": "2026-11-17", "publicado": "2026-11-17", "fuente": "Alcaldía de Manizales, Centro de Información, 17-nov", "url": "https://centrodeinformacion.manizales.gov.co", "via": "Croma (lectura de página)"}], "totales": {"registrados_hogares": 53932, "registrados_calculo": "45.140 (Cali RUD) + 8.792 (Pereira UNGRD)", "pagados_hogares": 23706, "pagados_calculo": "18.012 (Cali) + 5.694 (Pereira)", "monto_aprobado_millones": 80243, "monto_calculo": "$56.737,8 M + $7.210,4 M + $3.038,4 M + $4.020 M + $5.981,8 M + $3.254,6 M (montos calculados con el valor unitario oficial)", "nota": "Los 23.706 hogares son un piso: Cali solo cuenta a quienes cobraron dos pagos. Los cortes están hasta dos meses separados. El apoyo UNGRD es para hogares damnificados en general, no solo comerciantes informales."}, "secop": {"fuente": "SECOP II vía Croma (secop_contract), consultado el 12-dic-2026; mismo dato en la API pública de datos.gov.co (conjunto jbjy-vk9h)", "regla": "SECOP no es fuente de cifras de apoyos. Solo contraste; nunca se suma a ningún indicador. Que SECOP muestre $0 pagado no prueba que no se pagó.", "contratos": [{"id": "CO1.PCCNTR.9915421", "ciudad": "Pereira", "referencia": "6456-2026", "contratista": "Apostadores de Risaralda S.A. (Apostar)", "objeto": "Administrar, verificar, dispersar y entregar las ayudas económicas a vendedores informales. Urgencia manifiesta", "valor": 0, "pagado": 0, "firma": "2026-09-07", "fin": "2026-12-06", "estado": "Modificado", "modificaciones": "CO1.CTRMOD.24914357 (26-oct): agrega 99 vendedores informales de Bon Ice y Vive 100", "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10853593&isFromPublicArea=True&isModal=true&asPopupView=true"}, {"id": "CO1.PCCNTR.9960741", "ciudad": "Manizales", "referencia": "2609171115", "contratista": "Cruz Roja Colombiana, Seccional Caldas", "objeto": "Operación logística, administrativa y financiera de los subsidios de arrendamiento a familias y comerciantes, septiembre y octubre. Urgencia manifiesta", "valor": 3629262000, "pagado": 0, "firma": "2026-09-17", "fin": "2026-12-31", "estado": "Modificado", "modificaciones": "Modificatorio 001 (17-nov): 44 días agregados", "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10916435&isFromPublicArea=True&isModal=true&asPopupView=true"}, {"id": "CO1.PCCNTR.10132919", "ciudad": "Cali", "referencia": "4171.010.26.1.515-2026", "contratista": "Corpovalle", "objeto": "Recuperación y activación productiva post sismo: fortalecimiento de unidades productivas (Secretaría de Desarrollo Económico)", "valor": 3808283049, "pagado": 0, "firma": "2026-10-30", "fin": "2026-12-31", "estado": "En ejecución", "modificaciones": "Sin modificaciones", "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.11152432&isFromPublicArea=True&isModal=true&asPopupView=true"}], "no_encontrado": ["Un contrato de Cali con el nombre \"Cali Somos Todos\"", "Un contrato de Manizales para los Aportes para la Recuperación Patrimonial", "Un contrato de Pereira para los comerciantes formales"]}, "alertas": [{"nivel": "alta", "ciudad": "Pereira", "titulo": "El operador de la ayuda a vendedores tiene contrato por $0", "detalle": "El boletín anuncia 4.020 × $1.000.000 = $4.020 millones (cálculo propio). El contrato del operador Apostar (CO1.PCCNTR.9915421) vale $0 en SECOP. El dinero puede pagarse por otra vía, pero no se ve en SECOP.", "fuentes": ["pei-ruvip", "CO1.PCCNTR.9915421"]}, {"nivel": "alta", "ciudad": "Pereira", "titulo": "No hay cifra oficial de vendedores que cobraron", "detalle": "Prensa: más de 1.280 cobraron (secretario de Gobierno, 17-sep); el alcalde dijo \"cerca de 5.000\" (12-nov) y \"5.100 pequeños comerciantes\" (11-nov). La lista oficial es de 4.020. Las cifras no cuadran.", "fuentes": ["pei-ruvip", "prensa"]}, {"nivel": "media", "ciudad": "Manizales", "titulo": "El contrato de la Cruz Roja alcanza para 1.655 subsidios más de los reportados", "detalle": "$3.629.262.000 ÷ $357.000 = 10.166 subsidios exactos (cálculo propio) frente a 8.511 entregados. El contrato incluye comerciantes y el balance no los separa.", "fuentes": ["man-arriendo", "CO1.PCCNTR.9960741"]}, {"nivel": "media", "ciudad": "Cali", "titulo": "Dos cifras de pagos sin corte comparable", "detalle": "La página \"Apoyos económicos\" dice 9.025 familias y $9.476 millones; el informe dice 18.012 hogares con dos pagos. Ninguna aclara a qué pago ni a qué corte corresponde. Se usa solo el informe.", "fuentes": ["cali-rud"]}, {"nivel": "media", "ciudad": "Pereira", "titulo": "El último dato oficial de pagos es del 7 de octubre", "detalle": "La Gobernación abrió el 2.º y 3.er pago el 10-dic sin cifras. El corte tiene más de dos meses.", "fuentes": ["pei-ungrd"]}, {"nivel": "baja", "ciudad": "Cali", "titulo": "No se sabe si el contrato de Corpovalle es parte de Cali Somos Todos", "detalle": "Cali Somos Todos: $10.300 millones, ejecución inicial de $7.359 millones. Contrato con Corpovalle: $3.808 millones para reactivación. No se encontró en SECOP un contrato con el nombre del programa.", "fuentes": ["cali-semilla", "CO1.PCCNTR.10132919"]}, {"nivel": "baja", "ciudad": "Cali", "titulo": "Unas 4.000 familias esperan entrar al RUD", "detalle": "Procuraduría, según El Tiempo (10-dic). Solo contexto: no entra a los totales.", "fuentes": ["prensa"]}], "prensa": [{"ciudad": "Pereira", "dato": "Más de 1.280 vendedores habían cobrado", "quien": "Secretario de Gobierno", "fecha": "2026-09-17"}, {"ciudad": "Pereira", "dato": "Cerca de 5.000 / 5.100 pequeños comerciantes", "quien": "Alcalde", "fecha": "2026-11-12"}, {"ciudad": "Manizales", "dato": "Cerca de 200 comercios con apoyo", "quien": "Alcalde", "fecha": "2026-12-10"}, {"ciudad": "Nacional", "dato": "Fondo Milagro: $624.656 millones aprobados frente a $7.440 millones en procesos contractuales. Sin verificar", "quien": "Prensa", "fecha": "2026-11"}, {"ciudad": "Nacional", "dato": "UNGRD, Resolución 0765: $343.515 millones girados a fondos territoriales; a Cali le corresponden $65.302 millones. Pagos por Gane-SuperGIROS y Movii", "quien": "El País y La FM", "fecha": "2026-12-11"}], "duplicados": {"estado": "Sin cruce cargado", "metodo": "Cada alcaldía calcula HMAC-SHA256 de TIPO|NUMERO con una clave común en custodia; un custodio neutral cruza y publica solo conteos; 1 a 4 se publica como \u003c5. Duplicado = misma persona en el mismo tipo de apoyo en dos ciudades.", "falta": "Las alcaldías no han entregado listas."}, "faltantes": ["Conteos de cobros por corte de los operadores (Apostar, Gane-SuperGIROS, Movii), solo agregados", "Cifras de la UNGRD por municipio", "Listas reales hasheadas de las tres alcaldías", "Un dato oficial de Pereira posterior al 7-oct y de vendedores que cobraron", "Que Cali separe comerciantes formales e informales"]}</script>
+<script id="d-banco" type="application/json">{"AVISO": "DATOS INVENTADOS. Ninguna persona es real. Banco de prueba para la consulta por cédula del bot y del tablero, porque no hay listas reales de beneficiarios. No usar en cifras públicas.", "personas": [{"cedula": "1088000001", "nombre": "Luz Marina Ospina Cardona", "telefono": "3005550101", "ciudad": "Pereira", "censo": "RUVIP Pereira", "programa": "Ayuda a vendedores informales RUVIP", "monto": 1000000, "estado": "entregado", "fecha": "2026-09-24", "canal": "Apostar, punto Centro", "enlace_oficial": "https://www.pereira.gov.co/publicaciones/11309", "alertas": []}, {"cedula": "1053000002", "nombre": "Carlos Andrés Henao Giraldo", "telefono": "3005550102", "ciudad": "Manizales", "censo": "Censo de comerciantes Manizales", "programa": "Subsidio de arrendamiento", "monto": 357000, "estado": "sin_apoyo", "fecha": null, "canal": null, "enlace_oficial": "https://centrodeinformacion.manizales.gov.co", "alertas": []}, {"cedula": "1088000003", "nombre": "Jhon Fredy Marín Restrepo", "telefono": "3005550103", "ciudad": "Pereira", "censo": "RUD Pereira", "programa": "Apoyo UNGRD 1.er pago", "monto": 1050543, "estado": "aprobado_pendiente_cobro", "fecha": "2026-10-07", "canal": "Apostar", "enlace_oficial": "https://www.pereira.gov.co/publicaciones/11375", "alertas": []}, {"cedula": "1088000004", "nombre": "María Fernanda Ríos Patiño", "telefono": "3005550104", "ciudad": "Pereira", "censo": "RUD Pereira", "programa": "Apoyo UNGRD 1.er pago", "monto": 1050543, "estado": "entregado", "fecha": "2026-09-19", "canal": "Apostar", "enlace_oficial": "https://www.pereira.gov.co/publicaciones/11375", "alertas": []}, {"cedula": "1144000005", "nombre": "Yeison Andrés Caicedo Mina", "telefono": "3005550105", "ciudad": "Cali", "censo": "RUD Cali", "programa": "Apoyo UNGRD 1.er y 2.º pago", "monto": 3150000, "estado": "entregado", "fecha": "2026-11-14", "canal": "Gane-SuperGIROS", "enlace_oficial": "https://transparenciaenlaemergencia.ia.cali.gov.co/informe", "alertas": []}, {"cedula": "1144000006", "nombre": "Rosa Elena Valencia Ortiz", "telefono": "3005550106", "ciudad": "Cali", "censo": "RUD Cali", "programa": "Apoyo UNGRD", "monto": 3150000, "estado": "aprobado_pendiente_cobro", "fecha": "2026-11-30", "canal": "Movii", "enlace_oficial": "https://transparenciaenlaemergencia.ia.cali.gov.co/informe", "alertas": []}, {"cedula": "1144000007", "nombre": "Luis Alberto Mosquera Rentería", "telefono": "3005550107", "ciudad": "Cali", "censo": "RUD Cali", "programa": "Apoyo UNGRD", "monto": 3150000, "estado": "inscrito_sin_aprobar", "fecha": null, "canal": null, "enlace_oficial": "https://transparenciaenlaemergencia.ia.cali.gov.co/informe", "alertas": []}, {"cedula": "1144000008", "nombre": "Diana Patricia Gómez Lasso", "telefono": "3005550108", "ciudad": "Cali", "censo": "Cali Somos Todos", "programa": "Capital semilla en especie", "monto": null, "estado": "entregado", "fecha": "2026-11-28", "canal": "Entrega en especie", "enlace_oficial": "https://transparenciaenlaemergencia.ia.cali.gov.co/informe", "alertas": []}, {"cedula": "1053000009", "nombre": "Gloria Inés Arango Zuluaga", "telefono": "3005550109", "ciudad": "Manizales", "censo": "Censo de arrendatarios Manizales", "programa": "Subsidio de arrendamiento", "monto": 357000, "estado": "entregado", "fecha": "2026-10-15", "canal": "Cruz Roja Seccional Caldas", "enlace_oficial": "https://centrodeinformacion.manizales.gov.co", "alertas": []}, {"cedula": "1053000010", "nombre": "Óscar Iván Castaño López", "telefono": "3005550110", "ciudad": "Manizales", "censo": "Aportes para la Recuperación Patrimonial", "programa": "ARP", "monto": null, "estado": "en_revision", "fecha": null, "canal": null, "enlace_oficial": "https://centrodeinformacion.manizales.gov.co", "alertas": ["cedula_nombre_distinto"]}, {"cedula": "1088000011", "nombre": "Sandra Milena Toro Bedoya", "telefono": "3005550104", "ciudad": "Pereira", "censo": "RUVIP Pereira", "programa": "Ayuda a vendedores informales RUVIP", "monto": 1000000, "estado": "en_revision", "fecha": null, "canal": null, "enlace_oficial": "https://www.pereira.gov.co/publicaciones/11309", "alertas": ["telefono_varias_cedulas"]}, {"cedula": "1088000012", "nombre": "Hernán Darío Loaiza Quintero", "telefono": "3005550112", "ciudad": "Pereira", "censo": "RUVIP Pereira", "programa": "Ayuda a vendedores informales RUVIP", "monto": 1000000, "estado": "en_revision", "fecha": null, "canal": null, "enlace_oficial": "https://www.pereira.gov.co/publicaciones/11309", "alertas": ["duplicado_otra_ciudad"], "nota_alerta": "La misma cédula aparece en el censo de Manizales para el mismo tipo de apoyo"}, {"cedula": "1144000013", "nombre": "Ana Lucía Perea Valencia", "telefono": "3005550113", "ciudad": "Cali", "censo": "RUD Cali", "programa": "Apoyo UNGRD", "monto": 3150000, "estado": "en_revision", "fecha": null, "canal": null, "enlace_oficial": "https://transparenciaenlaemergencia.ia.cali.gov.co/informe", "alertas": ["fallecido_registro_simulado"]}, {"cedula": "1053000014", "nombre": "Jorge Eliécer Salazar Ocampo", "telefono": "3005550114", "ciudad": "Manizales", "censo": "Censo de arrendatarios Manizales", "programa": "Subsidio de arrendamiento", "monto": 357000, "estado": "aprobado_pendiente_cobro", "fecha": "2026-11-09", "canal": "Cruz Roja Seccional Caldas", "enlace_oficial": "https://centrodeinformacion.manizales.gov.co", "alertas": ["cedula_telefono_distinto"]}]}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('d-datos').textContent);
+const B=JSON.parse(document.getElementById('d-banco').textContent);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=x=>x==null?'—':Number(x).toLocaleString('es-CO');
+const plata=x=>x==null?'—':'$'+Number(x).toLocaleString('es-CO');
+const mill=x=>'$'+(x/1e6).toLocaleString('es-CO',{maximumFractionDigits:1})+' M';
+const fecha=s=>{if(!s)return '—';const [y,m,d]=s.split('-');const M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];return d?`${+d}-${M[m-1]}-${y}`:`${M[m-1]}-${y}`};
+const link=u=>/^https:\/\//.test(u)?u:null;
+const P=Object.fromEntries(D.programas.map(p=>[p.id,p]));
+const T=D.totales;
+
+/* rutas */
+const vistas=['veeduria','institucion','cedula'];
+function ruta(){const h=location.hash.slice(1);const v=vistas.includes(h)?h:'veeduria';for(const x of vistas){document.getElementById(x).hidden=x!==v;const t=document.getElementById('t-'+x);x===v?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current')}}
+addEventListener('hashchange',ruta);ruta();
+
+/* hero */
+const pct=T.pagados_hogares/T.registrados_hogares*100;
+$('#m-big').textContent=n(T.pagados_hogares);
+$('#m-txt').textContent=`de ${n(T.registrados_hogares)} hogares registrados en el RUD de Cali y Pereira ya cobraron (${pct.toFixed(0)} %, la parte roja). Es un piso: Cali solo cuenta a quienes cobraron dos pagos.`;
+$('#massfill').style.height=pct+'%';
+
+/* barras */
+const barras=[
+ {c:'Cali',p:P['cali-rud'],nota:'Hogares del RUD; pagados = cobraron 1.º y 2.º pago'},
+ {c:'Pereira',p:P['pei-ungrd'],nota:'Hogares del RUD; pagados = cobraron el 1.er pago'},
+ {c:'Pereira',p:P['pei-ruvip'],nota:'Vendedores informales del RUVIP; no hay cifra oficial de cobrados'},
+ {c:'Manizales',p:P['man-arp'],nota:'Inmuebles que requieren ARP; "más de 100 entregas" sin cifra exacta'}];
+const maxR=Math.max(...barras.map(b=>b.p.registrados||0));
+$('#v-bars').innerHTML=barras.map(({c,p,nota})=>{const r=p.registrados||0,g=p.pagados;const w=r/maxR*100;const wb=g!=null?g/maxR*100:0;
+ return `<div class="row"><strong>${esc(c)}</strong><div><div class="track"><i style="width:${w}%"></i><b style="width:${wb}%"></b><em>${g!=null?n(g)+' de '+n(r)+' '+esc(p.unidad):(p.pagados_texto?esc(p.pagados_texto)+' de ':'Sin cifra de pagados · ')+n(r)+' '+esc(p.unidad)}</em></div><div class="mut">${esc(nota)} · corte ${fecha(p.corte)} · <a href="${esc(p.url)}">${esc(p.fuente)}</a></div></div></div>`}).join('')
+ +`<div class="row"><strong>Manizales</strong><div class="mut">Subsidio de arrendamiento: ${n(P['man-arriendo'].pagados)} subsidios entregados de ${plata(P['man-arriendo'].valor_unitario)} (corte ${fecha(P['man-arriendo'].corte)}). No hay total de registrados.</div></div>`;
+
+/* alertas */
+const alertaHTML=a=>`<div class="al"><p><span class="tag ${a.nivel==='alta'?'a':a.nivel==='media'?'w':''}">${esc(a.nivel)}</span><span class="tag">${esc(a.ciudad)}</span></p><h3>${esc(a.titulo)}</h3><p>${esc(a.detalle)}</p></div>`;
+$('#v-alertas').innerHTML=D.alertas.filter(a=>a.nivel!=='baja').slice(0,4).map(alertaHTML).join('');
+$('#i-alertas').innerHTML=D.alertas.map(alertaHTML).join('');
+
+/* institución */
+$('#i-kpis').innerHTML=[
+ [n(T.registrados_hogares),'hogares registrados (RUD Cali + Pereira)'],
+ [n(T.pagados_hogares),'hogares que ya cobraron (piso)'],
+ ['$'+n(T.monto_aprobado_millones)+' M','monto aprobado, calculado con valores oficiales'],
+ [String(D.secop.contratos.length),'contratos de operadores revisados en SECOP'],
+ [String(D.alertas.filter(a=>a.nivel==='alta').length),'alertas altas']].map(([a,b])=>`<div class="kpi"><div class="big">${esc(a)}</div><div>${esc(b)}</div></div>`).join('');
+$('#i-prog tbody').innerHTML=D.programas.map(p=>`<tr><td>${esc(p.ciudad)}</td><td>${esc(p.programa)}</td><td class="n">${n(p.registrados)}</td><td class="n">${p.pagados!=null?n(p.pagados):esc(p.pagados_texto||'—')}</td><td>${esc(p.que_cuenta_pagado||'')}</td><td style="white-space:nowrap">${fecha(p.corte)}</td><td>${link(p.url)?`<a href="${esc(p.url)}">${esc(p.fuente)}</a>`:esc(p.fuente)}<div class="mut">${esc(p.via)}</div></td></tr>`).join('');
+const cr=[
+ ['Cali, RUD',P['cali-rud'].pagados+P['cali-rud'].aprobados_sin_pago+P['cali-rud'].inscritos,P['cali-rud'].registrados,'18.012 + 2.289 + 24.839'],
+ ['Pereira, apoyo UNGRD',P['pei-ungrd'].pagados+P['pei-ungrd'].pendientes_cobro,P['pei-ungrd'].registrados,'5.694 + 3.098'],
+ ['Registrados (hogares)',P['cali-rud'].registrados+P['pei-ungrd'].registrados,T.registrados_hogares,T.registrados_calculo],
+ ['Pagados (hogares)',P['cali-rud'].pagados+P['pei-ungrd'].pagados,T.pagados_hogares,T.pagados_calculo],
+ ['Monto aprobado (millones)',Math.round((P['cali-rud'].monto_calculado+P['pei-ungrd'].monto_calculado+P['pei-ruvip'].monto_calculado+P['man-arriendo'].monto_calculado)/1e6),T.monto_aprobado_millones,'Cali (pagados + aprobados) + Pereira UNGRD + RUVIP + Manizales arriendo']];
+$('#i-cruce').innerHTML='<div class="scroll"><table class="stack"><thead><tr><th>Indicador</th><th>Cálculo</th><th>Recalculado</th><th>Publicado</th><th>Resultado</th></tr></thead><tbody>'+cr.map(([a,c,pub,how])=>`<tr><td>${esc(a)}</td><td>${esc(how)}</td><td class="n">${n(c)}</td><td class="n">${n(pub)}</td><td>${c===pub?'<span class="tag ok">Cuadra</span>':'<span class="tag a">No cuadra</span>'}</td></tr>`).join('')+'</tbody></table></div>';
+$('#i-secop-regla').textContent=D.secop.regla;
+const secopFila=c=>`<tr id="s-${esc(c.id.replace(/\W/g,''))}"><td>${esc(c.ciudad)}</td><td><a href="${esc(c.url)}">${esc(c.id)}</a><div class="mut">Firma ${fecha(c.firma)} · fin ${fecha(c.fin)}</div><div class="mut"><a href="https://www.datos.gov.co/resource/jbjy-vk9h.json?id_contrato=${encodeURIComponent(c.id)}">Datos en la API</a></div></td><td><strong>${esc(c.contratista)}</strong><div>${esc(c.objeto)}</div><div class="mut">${esc(c.modificaciones)}</div></td><td class="n">${plata(c.valor)}</td><td class="n">${plata(c.pagado)}</td><td>${esc(c.estado)}</td><td class="live mut">Sin verificar</td></tr>`;
+$('#i-secop tbody').innerHTML=D.secop.contratos.map(secopFila).join('');
+$('#i-noenc').textContent='No se encontró en SECOP: '+D.secop.no_encontrado.join('; ')+'.';
+$('#i-dane tbody').innerHTML=D.dane.ciudades.map(c=>`<tr><td>${esc(c.ciudad)}</td><td class="n">${n(c.hogares)}</td><td class="n">${c.informal} %</td><td class="n">${n(Math.round(c.hogares*c.informal/100))}</td><td class="n">${((c.e1+c.e2)/c.estratos_total*100).toFixed(1)} %</td><td class="n">${c.ipm} %</td><td class="n">${n(c.sin_internet)}</td></tr>`).join('');
+$('#dup-est').textContent=D.duplicados.estado;$('#dup-met').textContent=D.duplicados.metodo;$('#dup-falta').textContent=D.duplicados.falta;
+$('#i-falta').innerHTML=D.faltantes.map(f=>`<li>${esc(f)}</li>`).join('');
+
+/* banco inventado, agregado con supresión <5 */
+const sup=k=>k===0?'0':k<5?'&lt;5':String(k);
+const ciuds=['Cali','Pereira','Manizales'];
+const cuenta=(arr,f)=>arr.filter(f).length;
+$('#i-banco tbody').innerHTML=[...ciuds,'Total'].map(c=>{const a=c==='Total'?B.personas:B.personas.filter(p=>p.ciudad===c);
+ return `<tr><td>${c}</td><td class="n">${sup(a.length)}</td><td class="n">${sup(cuenta(a,p=>p.estado==='entregado'))}</td><td class="n">${sup(cuenta(a,p=>p.estado==='aprobado_pendiente_cobro'))}</td><td class="n">${sup(cuenta(a,p=>p.estado==='en_revision'))}</td><td class="n">${sup(cuenta(a,p=>p.estado==='sin_apoyo'||p.estado==='inscrito_sin_aprobar'))}</td><td class="n">${sup(cuenta(a,p=>p.alertas.length>0))}</td></tr>`}).join('');
+
+/* consulta por cédula (banco inventado) */
+const EST={entregado:['ok','Apoyo entregado'],aprobado_pendiente_cobro:['w','Aprobado, falta que usted lo cobre'],en_revision:['w','En revisión'],sin_apoyo:['a','Está en el censo, pero aún no tiene un apoyo asignado'],inscrito_sin_aprobar:['w','Inscrito, todavía no aprobado']};
+$('#f-ced').addEventListener('submit',e=>{e.preventDefault();const v=$('#ced').value.replace(/\D/g,'');const box=$('#ced-res');
+ if(v.length<6){box.innerHTML='<p>Escriba la cédula completa, solo números.</p>';return}
+ const p=B.personas.find(x=>x.cedula===v);
+ if(!p){box.innerHTML='<p><strong>No encontramos esa cédula</strong> en los censos cargados (banco de prueba).</p><p>Si usted fue afectado y no aparece, acérquese a la oficina de su alcaldía. Nadie le puede cobrar por inscribirlo.</p>';return}
+ const [cl,t]=EST[p.estado]||['','Estado no disponible'];
+ const ini=p.nombre.split(' ')[0]+' '+p.nombre.split(' ').slice(1).map(s=>s[0]+'.').join(' ');
+ let h=`<p class="inv">DATOS INVENTADOS · persona ficticia</p><h3>${esc(ini)}</h3><p><span class="tag ${cl}">${esc(t)}</span></p><p>${esc(p.programa)} · ${esc(p.ciudad)} · censo: ${esc(p.censo)}</p>`;
+ if(p.monto)h+=`<p>Valor: <strong>${plata(p.monto)}</strong></p>`;
+ if(p.estado==='entregado')h+=`<p>Entregado el ${fecha(p.fecha)} por ${esc(p.canal)}.</p>`;
+ if(p.estado==='aprobado_pendiente_cobro')h+=`<p>Puede cobrarlo en ${esc(p.canal)} con su cédula original. Aprobado el ${fecha(p.fecha)}.</p>`;
+ if(p.estado==='en_revision')h+=`<p>Un funcionario está revisando su caso. Le avisaremos por WhatsApp cuando cambie.</p>`;
+ h+=`<p class="src">No generamos comprobantes: la constancia la emite la entidad. <a href="${esc(link(p.enlace_oficial)||'#')}">Consulte en la página oficial</a>.</p>`;
+ box.innerHTML=h});
+
+/* preguntas en lenguaje natural */
+const SUG=['¿Cuántos hogares ya cobraron en Pereira?','¿Por qué el contrato de Apostar vale $0?','¿Cuántos subsidios de arriendo entregó Manizales?','¿Qué cifras no cuadran en Cali?','¿Cuántos hogares informales hay en Pereira según el DANE?'];
+$('#chips').innerHTML=SUG.map((s,i)=>`<button type="button" data-i="${i}">${esc(s)}</button>`).join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#preg').value=SUG[+b.dataset.i];preguntar()});
+$('#f-preg').addEventListener('submit',e=>{e.preventDefault();preguntar()});
+
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const numsDatos=new Set();
+(function rec(o){if(o==null)return;if(typeof o==='number'){numsDatos.add(String(Math.round(o)));return}if(typeof o==='string'){for(const m of o.matchAll(/\d[\d.]*(?:,\d+)?/g))numsDatos.add(m[0].replace(/\./g,'').replace(/,\d+$/,''));return}for(const v of Object.values(o))rec(v)})(D);
+function numsNoVerif(txt){const out=[];for(const m of txt.matchAll(/\d{1,3}(?:\.\d{3})+|\d{3,}/g)){const k=m[0].replace(/\./g,'');if(!numsDatos.has(k)&&!/^20\d\d$/.test(k))out.push(m[0])}return out}
+
+function local(q){const t=norm(q);const city=['cali','pereira','manizales'].find(c=>t.includes(c));const C=city?city[0].toUpperCase()+city.slice(1):null;
+ const r=(txt,ids)=>({txt,ids});
+ if(/apostar|operador|\$0|cero|contrato|secop/.test(t)){const c=D.secop.contratos.find(x=>!C||x.ciudad===C)||D.secop.contratos[0];return r(`En SECOP II, el contrato ${c.id} de ${c.ciudad} con ${c.contratista} vale ${plata(c.valor)} y tiene ${plata(c.pagado)} pagado. Estado: ${c.estado}.\n${D.alertas.find(a=>a.fuentes.includes(c.id))?.detalle||''}\nOjo: ${D.secop.regla}`,[c.id])}
+ if(/no cuadra|alerta|inconsisten|\braro\b|contradic/.test(t)){const al=D.alertas.filter(a=>!C||a.ciudad===C);return r(al.map(a=>'• '+a.titulo+'. '+a.detalle).join('\n'),al.flatMap(a=>a.fuentes))}
+ if(/dane|informal|censo 2018|pobreza|ipm|hogares informales/.test(t)){const cs=D.dane.ciudades.filter(c=>!C||c.ciudad===C);return r(cs.map(c=>`${c.ciudad}: ${n(c.hogares)} hogares en 2018; ${c.informal} % con privación por trabajo informal, unos ${n(Math.round(c.hogares*c.informal/100))} hogares (estimado propio). IPM ${c.ipm} %.`).join('\n')+'\nEs referencia de tamaño, de antes del sismo, no de cobertura.',['dane'])}
+ if(/arriendo|arrendamiento|subsidio/.test(t)){const p=P['man-arriendo'];return r(`Manizales entregó ${n(p.pagados)} subsidios de arrendamiento de ${plata(p.valor_unitario)} cada uno (corte ${fecha(p.corte)}). ${p.que_cuenta_pagado}.`,[p.id])}
+ if(/vendedor|ruvip|ambulante/.test(t)){const p=P['pei-ruvip'];return r(`Pereira aprobó ${n(p.registrados)} vendedores informales del RUVIP con ${plata(p.valor_unitario)} cada uno (boletín del ${fecha(p.publicado)}). No hay cifra oficial de cuántos cobraron; en prensa se dijo "más de 1.280" (17-sep) y "cerca de 5.000" (nov).`,[p.id,'prensa'])}
+ if(/cobr|pag|entreg|recib/.test(t)||/cuant/.test(t)){const ps=D.programas.filter(p=>(!C||p.ciudad===C)&&(p.pagados!=null||p.registrados!=null));return r(ps.map(p=>`${p.ciudad}, ${p.programa}: ${p.pagados!=null?n(p.pagados)+' '+p.unidad+' pagados'+(p.registrados?' de '+n(p.registrados)+' registrados':''):n(p.registrados)+' '+p.unidad+' registrados; no hay cifra oficial de cuántos cobraron'} (corte ${fecha(p.corte)}).`).join('\n'),ps.map(p=>p.id))}
+ return null}
+
+function fuentesHTML(ids){const seen=new Set();const out=[];for(const id of ids||[]){if(seen.has(id))continue;seen.add(id);
+ if(P[id])out.push(`<a href="${esc(P[id].url)}">${esc(P[id].fuente)}</a> (${esc(P[id].via)})`);
+ else{const c=D.secop.contratos.find(x=>x.id===id);if(c)out.push(`<a href="${esc(c.url)}">SECOP II ${esc(c.id)}</a> (Croma)`);else if(id==='dane')out.push(`<a href="${esc(D.dane.url)}">DANE Censo 2018 e IPM</a> (Croma)`);else if(id==='prensa')out.push('Prensa, solo contexto')}}
+ return out.length?'Fuente: '+out.join(' · '):'Fuente: no se citó ninguna de los datos cargados'}
+
+let sample=null;
+const pideCedula=q=>(q.match(/\d[\d.\s]*\d/g)||[]).some(m=>{const k=m.replace(/\D/g,'');return k.length>=6&&k.length<=11&&!/^\d{1,3}(\.\d{3})+$/.test(m.trim())});
+async function preguntar(){const q=$('#preg').value.trim();const box=$('#resp');if(!q)return;
+ if(pideCedula(q)){box.innerHTML='Parece que escribió un número de cédula. Por privacidad no se envía. Para consultar una cédula use la pestaña <a href="#cedula">Consultar mi cédula</a>.';return}
+ $('#b-preg').disabled=true;box.textContent='Buscando en los datos…';
+ try{
+  if(sample){
+   const prompt=`Eres el asistente de veeduría ciudadana de un tablero sobre los apoyos tras el sismo del 10-ago-2026 en Cali, Pereira y Manizales (Colombia). Responde en español sencillo, para alguien que no sabe de datos, en 2 a 5 frases.
+REGLAS: usa SOLO los datos del JSON. No inventes cifras ni supongas. Si algo no está, dilo y explica qué falta. Distingue cifras oficiales, cálculos propios y prensa (prensa es solo contexto). Indica el corte (fecha) de cada cifra. SECOP solo es contraste. No hables de personas individuales.
+Devuelve SOLO un JSON: {"respuesta":"...","fuentes":["ids usados: id de programa, id de contrato SECOP, 'dane' o 'prensa'"],"fuera_de_datos":true|false}
+DATOS:${JSON.stringify(D)}
+PREGUNTA: ${q}`;
+   const out=await sample(prompt,{modelTier:'default'});
+   const m=(out.text||'').match(/\{[\s\S]*\}/);const j=m?JSON.parse(m[0]):{respuesta:out.text,fuentes:[]};
+   const nv=numsNoVerif(j.respuesta||'');
+   box.innerHTML=esc(j.respuesta)+`<div class="src">${fuentesHTML(j.fuentes)}</div><div class="src">${nv.length?`<span class="tag w">Revisar</span>Estas cifras no aparecen escritas en los datos (pueden ser cálculos): ${esc(nv.join(', '))}`:'<span class="tag ok">Verificado</span>Todas las cifras de la respuesta aparecen en los datos cargados.'}${j.fuera_de_datos?' <span class="tag w">Parte de la pregunta no está en los datos</span>':''}</div>`;
+  }else{const r=local(q);
+   box.innerHTML=r?esc(r.txt)+`<div class="src">${fuentesHTML(r.ids)}</div>`:'No encontré eso en los datos cargados. Pruebe con una de las preguntas de ejemplo, o pregunte por pagos, vendedores, arriendo, contratos, DANE o cifras que no cuadran.'}
+ }catch(e){const r=local(q);box.innerHTML=(r?esc(r.txt)+`<div class="src">${fuentesHTML(r.ids)}</div>`:'No pude responder.')+`<div class="src">${e&&e.code==='rate_limited'?'Demasiadas preguntas seguidas; espere un momento.':'Respuesta sin IA (búsqueda directa en los datos).'}</div>`}
+ $('#b-preg').disabled=false}
+$('#modo-ia').textContent='Respuestas por búsqueda directa en los datos.';
+if(window.claude?.use){
+ claude.use('sample').then(s=>{if(s){sample=s;$('#modo-ia').textContent='Respuestas con Claude, limitadas a los datos de esta página y revisadas: cada cifra se compara con los datos.'}}).catch(()=>{});
+}
+
+/* Croma en vivo */
+const CROMA='Croma La API de datos de gobierno';
+let mcp=null;
+const bC=$('#b-croma');bC.disabled=true;$('#croma-est').textContent='Conectando con Croma…';
+const sinMcp=()=>{$('#croma-est').textContent='La verificación en vivo funciona al abrir la página en claude.ai con el conector Croma. Abajo están los valores traídos con Croma el 12-dic.';};
+if(window.claude?.use){claude.use('mcp').then(m=>{mcp=m;if(m){bC.disabled=false;$('#croma-est').textContent='Listo. Consulta los 3 contratos y el boletín de Pereira en las fuentes.'}else sinMcp()}).catch(sinMcp)}else sinMcp();
+const datos=pl=>pl&&pl.data?pl.data:pl;
+bC.addEventListener('click',async()=>{bC.disabled=true;$('#croma-est').textContent='Consultando SECOP II con Croma…';let ok=0,err='';
+ for(const c of D.secop.contratos){const cell=document.querySelector('#s-'+c.id.replace(/\W/g,'')+' .live');
+  try{const r=await mcp.callTool(CROMA,'secop_contract',{contract_id:c.id});const d=datos(r.payload);const k=d&&d.contract;
+   if(!k){cell.innerHTML='<span class="tag w">Sin respuesta</span>';continue}
+   const dif=[];if(k.value!==c.valor)dif.push('valor '+plata(k.value));if(k.paid_value!==c.pagado)dif.push('pagado '+plata(k.paid_value));if(k.status!==c.estado)dif.push('estado '+k.status);
+   cell.innerHTML=dif.length?`<span class="tag a">Cambió</span> ${esc(dif.join(', '))}`:'<span class="tag ok">Coincide</span>';
+   cell.innerHTML+=`<div class="mut">Actualizado en SECOP: ${esc(fecha(k.updated_date))}</div>`;ok++}
+  catch(e){err=e.code||'error';cell.innerHTML=`<span class="tag w">${esc(err)}</span>`}}
+ let bol='';try{$('#croma-est').textContent='Leyendo el boletín de Pereira con Croma…';const r=await mcp.callTool(CROMA,'extract_markdown',{url:P['pei-ungrd'].url});const md=(datos(r.payload)||{}).markdown||'';
+  bol=md.includes('5.694')&&md.includes('3.098')?' Boletín de Pereira: 5.694 y 3.098 siguen publicados.':' Boletín de Pereira: el texto cambió, revisar.'}catch(e){bol=' Boletín de Pereira: no se pudo leer ('+(e.code||'error')+').'}
+ const msg={needs_reauth:'Vuelva a conectar Croma en claude.ai, Configuración, Conectores.',server_not_connected:'Croma no está conectado: revise claude.ai, Configuración, Conectores.',not_in_manifest:'No se permitió usar Croma en esta página.',approval_required:'Falta aprobar el uso de Croma.'}[err]||'';
+ $('#croma-est').textContent=`${ok} de ${D.secop.contratos.length} contratos verificados en vivo.${bol} ${msg}`;bC.disabled=false});
+
+$('#json').textContent=JSON.stringify({datos_reales:D,banco_INVENTADO:B},null,1);
+}
+</script>
+</body>
+</html>

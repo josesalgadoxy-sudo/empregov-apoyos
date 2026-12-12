@@ -31,6 +31,10 @@ npm test                 # pruebas del flujo del bot
 
 - `/` tablero público con cifras reales y fuentes
 - `/trazabilidad` tablero de trazabilidad del registro único
+- `/tablero-croma` tablero de tres perfiles con cifras oficiales traídas con Croma
+- `/api/fuentes` cifras oficiales (`src/datos/datos-reales.json`); el bot las muestra en la opción 3
+
+`scripts/cargar-banco.js` carga `src/datos/banco-ficticio.json`, un banco de **personas inventadas** para probar la consulta por cédula. `scripts/actualizar-secop.js` refresca el contraste con SECOP II.
 - `/simulador` simulador de WhatsApp para la demo
 - `/consulta` y `/reportar` páginas livianas para celulares de gama baja
 - `/operador` panel de operadores (usuario `operador`, clave `ADMIN_PASSWORD`, por defecto `apoyos2026`)

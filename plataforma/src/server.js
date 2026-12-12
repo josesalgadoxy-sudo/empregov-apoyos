@@ -172,6 +172,8 @@ ${apoyos ? `<div class="caja"><b>Apoyos</b><ul>${apoyos}</ul></div>` : ''}<p><a 
     }
 
     // --- Tablero público y datos abiertos ---
+    if (p === '/tablero-croma') return estatico(res, 'tablero-croma.html', 'text/html; charset=utf-8');
+    if (p === '/api/fuentes') return enviar(res, 200, require('./fuentes').datos(), 'application/json; charset=utf-8', { 'Access-Control-Allow-Origin': '*' });
     if (p === '/trazabilidad') return estatico(res, 'trazabilidad.html', 'text/html; charset=utf-8');
     if (p === '/' || p === '/tablero') return estatico(res, 'tablero.html', 'text/html; charset=utf-8');
     if (p === '/api/publico/resumen' || p === '/api/agregados') return enviar(res, 200, publico.resumen(), 'application/json; charset=utf-8', { 'Access-Control-Allow-Origin': '*' });
