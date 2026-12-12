@@ -69,6 +69,14 @@ section[hidden]{display:none}
 .res{border:2px solid var(--ink);border-radius:6px;padding:18px;margin-top:16px}
 .res:empty{display:none}
 footer{border-top:2px solid var(--ink)}
+
+.hall{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;margin-top:16px}
+.hall article{background:var(--card);border-radius:6px;padding:18px;border-top:6px solid var(--line)}
+.hall article.alta{border-top-color:var(--ac)}.hall article.media{border-top-color:var(--warn)}
+.hall h3{font-size:24px;margin:8px 0}.hall .pedir{font-weight:600;margin-top:10px}
+.ciu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.ciu div .big{font-size:56px}.ciu .dots{display:flex;gap:4px;margin:8px 0}.ciu .dots i{width:18px;height:18px;border-radius:50%;background:var(--line)}.ciu .dots i.on{background:var(--ac)}
+details.tec{margin-top:40px;border-top:2px solid var(--ink);padding-top:8px}
 details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.track b{transition:width .6s}}
@@ -111,9 +119,26 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 
 <!-- PERFIL INSTITUCIÓN -->
 <section id="institucion" class="band" hidden><div class="wrap">
-  <h2>Trazabilidad completa, cruces y contraste con SECOP</h2>
-  <div class="kpis" id="i-kpis"></div>
+  <h2>Lo que hay que revisar, en palabras sencillas</h2>
+  <p>Resumen para el equipo de control. Cada punto dice qué pasa, por qué importa y qué pedir. El detalle técnico está al final.</p>
+  <div class="hall" id="i-hall"></div>
 
+  <h3 style="margin-top:36px">¿Cuántos ya recibieron?</h3>
+  <div class="ciu" id="i-ciu"></div>
+
+  <h3 style="margin-top:36px">Pregunte lo que necesite</h3>
+  <form class="ask" id="f-preg2">
+    <input id="preg2" autocomplete="off" placeholder="Ej.: ¿Qué contratos no cuadran con lo anunciado?" aria-label="Su pregunta">
+    <button id="b-preg2">Preguntar</button>
+  </form>
+  <div class="chips" id="chips2"></div>
+  <div class="ans" id="resp2" aria-live="polite"></div>
+
+  <h3 style="margin-top:36px">¿Los datos siguen iguales hoy?</h3>
+  <p>Este botón vuelve a consultar SECOP II y el boletín de Pereira a través de Croma y compara con lo que muestra la página.</p>
+  <div class="ask" style="margin:10px 0"><button id="b-croma">Verificar en vivo con Croma</button><span id="croma-est" aria-live="polite" style="align-self:center;font-weight:600"></span></div>
+
+  <details class="tec"><summary>Ver el detalle técnico: tablas, cruces, SECOP, DANE y banco de prueba</summary>
   <h3>Programas y cortes</h3>
   <div class="scroll"><table class="stack" id="i-prog"><thead><tr><th>Ciudad</th><th>Programa</th><th>Registrados</th><th>Pagados</th><th>Qué cuenta</th><th>Corte</th><th>Fuente</th></tr></thead><tbody></tbody></table></div>
 
@@ -123,11 +148,10 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 
   <h3 style="margin-top:32px">Contraste con SECOP II</h3>
   <p class="mut" id="i-secop-regla"></p>
-  <div class="ask" style="margin:10px 0"><button id="b-croma">Verificar en vivo con Croma</button><span class="mut" id="croma-est" aria-live="polite" style="align-self:center"></span></div>
   <div class="scroll"><table class="stack" id="i-secop"><thead><tr><th>Ciudad</th><th>Contrato</th><th>Contratista y objeto</th><th>Valor</th><th>Pagado</th><th>Estado</th><th>En vivo</th></tr></thead><tbody></tbody></table></div>
   <p class="mut" id="i-noenc"></p>
 
-  <h3 style="margin-top:32px">Alertas</h3>
+  <h3 style="margin-top:32px">Todas las alertas</h3>
   <div class="grid2" id="i-alertas"></div>
 
   <h3 style="margin-top:32px">Escala frente al DANE (2018, antes del sismo)</h3>
@@ -143,6 +167,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
   <p class="inv">DATOS INVENTADOS. Este banco es de prueba porque no hay listas reales de beneficiarios. No entra a ninguna cifra pública de arriba.</p>
   <p class="mut">Cruce de cédula, teléfono y nombre completo. Los grupos de menos de 5 personas se muestran como "&lt;5".</p>
   <div class="scroll"><table class="stack" id="i-banco"><thead><tr><th>Ciudad</th><th>Personas</th><th>Entregado</th><th>Por cobrar</th><th>En revisión</th><th>Sin apoyo</th><th>Con alerta</th></tr></thead><tbody></tbody></table></div>
+  </details>
 </div></section>
 
 <!-- PERFIL CÉDULA -->
@@ -212,12 +237,26 @@ $('#v-alertas').innerHTML=D.alertas.filter(a=>a.nivel!=='baja').slice(0,4).map(a
 $('#i-alertas').innerHTML=D.alertas.map(alertaHTML).join('');
 
 /* institución */
-$('#i-kpis').innerHTML=[
- [n(T.registrados_hogares),'hogares registrados (RUD Cali + Pereira)'],
- [n(T.pagados_hogares),'hogares que ya cobraron (piso)'],
- ['$'+n(T.monto_aprobado_millones)+' M','monto aprobado, calculado con valores oficiales'],
- [String(D.secop.contratos.length),'contratos de operadores revisados en SECOP'],
- [String(D.alertas.filter(a=>a.nivel==='alta').length),'alertas altas']].map(([a,b])=>`<div class="kpi"><div class="big">${esc(a)}</div><div>${esc(b)}</div></div>`).join('');
+const sc=id=>D.secop.contratos.find(c=>c.id===id);
+const HALL=[
+ {nivel:'alta',ciudad:'Pereira',titulo:`El operador que paga a ${n(P['pei-ruvip'].registrados)} vendedores tiene un contrato de ${plata(sc('CO1.PCCNTR.9915421').valor)}`,
+  porque:`La Alcaldía anunció ${plata(P['pei-ruvip'].valor_unitario)} para cada vendedor, unos ${mill(P['pei-ruvip'].monto_calculado)} en total, pero en SECOP el contrato con Apostar no muestra dinero. Puede que se pague por otra vía, pero así no se puede seguir.`,
+  pedir:'Pedir a la Alcaldía de Pereira por dónde salió el dinero y el conteo de cobros de Apostar.',src:[['Boletín de Pereira',P['pei-ruvip'].url],['Contrato en SECOP',sc('CO1.PCCNTR.9915421').url]]},
+ {nivel:'alta',ciudad:'Pereira',titulo:'Nadie ha publicado cuántos vendedores informales cobraron',
+  porque:`La lista oficial es de ${n(P['pei-ruvip'].registrados)} vendedores. En prensa se han dicho cifras que no cuadran: más de 1.280 y luego cerca de 5.000.`,
+  pedir:'Pedir la cifra oficial de vendedores que ya cobraron, con fecha de corte.',src:[['Boletín de Pereira',P['pei-ruvip'].url]]},
+ {nivel:'media',ciudad:'Manizales',titulo:`El contrato de la Cruz Roja alcanza para ${n(Math.floor(sc('CO1.PCCNTR.9960741').valor/P['man-arriendo'].valor_unitario))} subsidios, pero se reportan ${n(P['man-arriendo'].pagados)}`,
+  porque:`El contrato es de ${plata(sc('CO1.PCCNTR.9960741').valor)}. Dividido entre ${plata(P['man-arriendo'].valor_unitario)} por subsidio da ${n(Math.floor(sc('CO1.PCCNTR.9960741').valor/P['man-arriendo'].valor_unitario)-P['man-arriendo'].pagados)} subsidios más de los reportados. El balance no separa familias y comerciantes.`,
+  pedir:'Pedir el balance separado por familias y comerciantes.',src:[['Balance de Manizales',P['man-arriendo'].url],['Contrato en SECOP',sc('CO1.PCCNTR.9960741').url]]},
+ {nivel:'media',ciudad:'Pereira',titulo:'El último dato oficial de pagos es del 7 de octubre',
+  porque:'Ya se abrieron el 2.º y el 3.er pago, pero no hay cifras nuevas. Con un dato tan viejo no se puede saber cuántos hogares siguen esperando.',
+  pedir:'Pedir el conteo de hogares que cobraron cada pago, con fecha de corte.',src:[['Boletín de Pereira',P['pei-ungrd'].url]]}];
+$('#i-hall').innerHTML=HALL.map(h=>`<article class="${h.nivel}"><span class="tag ${h.nivel==='alta'?'a':'w'}">${h.nivel==='alta'?'Revisar primero':'Revisar'}</span><span class="tag">${esc(h.ciudad)}</span><h3>${esc(h.titulo)}</h3><p>${esc(h.porque)}</p><p class="pedir">Qué pedir: ${esc(h.pedir)}</p><p class="src">${h.src.map(([t,u])=>`<a href="${esc(u)}">${esc(t)}</a>`).join(' · ')}</p></article>`).join('');
+const CIU=[
+ {c:'Cali',p:P['cali-rud'],txt:'hogares del registro de damnificados ya cobraron los dos pagos'},
+ {c:'Pereira',p:P['pei-ungrd'],txt:'hogares del registro de damnificados ya cobraron el primer pago'}];
+$('#i-ciu').innerHTML=CIU.map(({c,p,txt})=>{const k=Math.round(p.pagados/p.registrados*10);return `<div><h3>${c}</h3><div class="big">${k} de 10</div><div class="dots" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i<k?'on':''}"></i>`).join('')}</div><p>${esc(txt)}: ${n(p.pagados)} de ${n(p.registrados)}.</p><p class="mut">Dato del ${fecha(p.corte)} · <a href="${esc(p.url)}">${esc(p.fuente)}</a></p></div>`}).join('')
+ +`<div><h3>Manizales</h3><div class="big">${n(P['man-arriendo'].pagados)}</div><p>subsidios de arriendo entregados. No se publicó cuántas personas estaban inscritas, así que no se puede decir qué parte falta.</p><p class="mut">Dato del ${fecha(P['man-arriendo'].corte)} · <a href="${esc(P['man-arriendo'].url)}">${esc(P['man-arriendo'].fuente)}</a></p></div>`;
 $('#i-prog tbody').innerHTML=D.programas.map(p=>`<tr><td>${esc(p.ciudad)}</td><td>${esc(p.programa)}</td><td class="n">${n(p.registrados)}</td><td class="n">${p.pagados!=null?n(p.pagados):esc(p.pagados_texto||'—')}</td><td>${esc(p.que_cuenta_pagado||'')}</td><td style="white-space:nowrap">${fecha(p.corte)}</td><td>${link(p.url)?`<a href="${esc(p.url)}">${esc(p.fuente)}</a>`:esc(p.fuente)}<div class="mut">${esc(p.via)}</div></td></tr>`).join('');
 const cr=[
  ['Cali, RUD',P['cali-rud'].pagados+P['cali-rud'].aprobados_sin_pago+P['cali-rud'].inscritos,P['cali-rud'].registrados,'18.012 + 2.289 + 24.839'],
@@ -260,8 +299,12 @@ $('#f-ced').addEventListener('submit',e=>{e.preventDefault();const v=$('#ced').v
 /* preguntas en lenguaje natural */
 const SUG=['¿Cuántos hogares ya cobraron en Pereira?','¿Por qué el contrato de Apostar vale $0?','¿Cuántos subsidios de arriendo entregó Manizales?','¿Qué cifras no cuadran en Cali?','¿Cuántos hogares informales hay en Pereira según el DANE?'];
 $('#chips').innerHTML=SUG.map((s,i)=>`<button type="button" data-i="${i}">${esc(s)}</button>`).join('');
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#preg').value=SUG[+b.dataset.i];preguntar()});
-$('#f-preg').addEventListener('submit',e=>{e.preventDefault();preguntar()});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#preg').value=SUG[+b.dataset.i];preguntar('')});
+$('#f-preg').addEventListener('submit',e=>{e.preventDefault();preguntar('')});
+const SUG2=['¿Qué contratos no cuadran con lo anunciado?','¿Qué datos faltan para poder auditar?','¿Cuánto dinero se ha aprobado en total?','¿Cuántos hogares faltan por cobrar en Cali?'];
+$('#chips2').innerHTML=SUG2.map((s,i)=>`<button type="button" data-i="${i}">${esc(s)}</button>`).join('');
+$('#chips2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#preg2').value=SUG2[+b.dataset.i];preguntar('2')});
+$('#f-preg2').addEventListener('submit',e=>{e.preventDefault();preguntar('2')});
 
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const numsDatos=new Set();
@@ -270,6 +313,10 @@ function numsNoVerif(txt){const out=[];for(const m of txt.matchAll(/\d{1,3}(?:\.
 
 function local(q){const t=norm(q);const city=['cali','pereira','manizales'].find(c=>t.includes(c));const C=city?city[0].toUpperCase()+city.slice(1):null;
  const r=(txt,ids)=>({txt,ids});
+ if(/falta.*(dato|audit|valid)|auditar|validar mejor/.test(t)){return r('Para poder auditar faltan estos datos:\n'+D.faltantes.map(f=>'• '+f).join('\n'),[])}
+ if(/total|dinero|monto|plata|aprobad/.test(t)&&!/vendedor|arriendo/.test(t)){return r(`Se han aprobado unos $${n(T.monto_aprobado_millones)} millones, calculados multiplicando las cantidades oficiales por el valor de cada apoyo: ${T.monto_calculo}. Es un cálculo propio, no una cifra publicada.`,['cali-rud','pei-ungrd','pei-ruvip','man-arriendo'])}
+ if(/no cuadra/.test(t)&&/contrat/.test(t)){const al=D.alertas.filter(a=>a.fuentes.some(f=>f.startsWith('CO1.')));return r(al.map(a=>'• '+a.titulo+'. '+a.detalle).join('\n')+'\n'+D.secop.regla,al.flatMap(a=>a.fuentes))}
+ if(/falt|pendient|no han cobrado|sin cobrar/.test(t)&&C){const p=D.programas.find(x=>x.ciudad===C&&x.pagados!=null&&x.registrados);if(p)return r(`${C}: de ${n(p.registrados)} ${p.unidad} registrados, ${n(p.pagados)} ya cobraron, así que faltan ${n(p.registrados-p.pagados)} (cálculo propio, corte ${fecha(p.corte)}). ${p.que_cuenta_pagado}.`,[p.id])}
  if(/apostar|operador|\$0|cero|contrato|secop/.test(t)){const c=D.secop.contratos.find(x=>!C||x.ciudad===C)||D.secop.contratos[0];return r(`En SECOP II, el contrato ${c.id} de ${c.ciudad} con ${c.contratista} vale ${plata(c.valor)} y tiene ${plata(c.pagado)} pagado. Estado: ${c.estado}.\n${D.alertas.find(a=>a.fuentes.includes(c.id))?.detalle||''}\nOjo: ${D.secop.regla}`,[c.id])}
  if(/no cuadra|alerta|inconsisten|\braro\b|contradic/.test(t)){const al=D.alertas.filter(a=>!C||a.ciudad===C);return r(al.map(a=>'• '+a.titulo+'. '+a.detalle).join('\n'),al.flatMap(a=>a.fuentes))}
  if(/dane|informal|censo 2018|pobreza|ipm|hogares informales/.test(t)){const cs=D.dane.ciudades.filter(c=>!C||c.ciudad===C);return r(cs.map(c=>`${c.ciudad}: ${n(c.hogares)} hogares en 2018; ${c.informal} % con privación por trabajo informal, unos ${n(Math.round(c.hogares*c.informal/100))} hogares (estimado propio). IPM ${c.ipm} %.`).join('\n')+'\nEs referencia de tamaño, de antes del sismo, no de cobertura.',['dane'])}
@@ -285,9 +332,9 @@ function fuentesHTML(ids){const seen=new Set();const out=[];for(const id of ids|
 
 let sample=null;
 const pideCedula=q=>(q.match(/\d[\d.\s]*\d/g)||[]).some(m=>{const k=m.replace(/\D/g,'');return k.length>=6&&k.length<=11&&!/^\d{1,3}(\.\d{3})+$/.test(m.trim())});
-async function preguntar(){const q=$('#preg').value.trim();const box=$('#resp');if(!q)return;
+async function preguntar(k){const q=$('#preg'+k).value.trim();const box=$('#resp'+k);if(!q)return;
  if(pideCedula(q)){box.innerHTML='Parece que escribió un número de cédula. Por privacidad no se envía. Para consultar una cédula use la pestaña <a href="#cedula">Consultar mi cédula</a>.';return}
- $('#b-preg').disabled=true;box.textContent='Buscando en los datos…';
+ $('#b-preg'+k).disabled=true;box.textContent='Buscando en los datos…';
  try{
   if(sample){
    const prompt=`Eres el asistente de veeduría ciudadana de un tablero sobre los apoyos tras el sismo del 10-ago-2026 en Cali, Pereira y Manizales (Colombia). Responde en español sencillo, para alguien que no sabe de datos, en 2 a 5 frases.
@@ -302,17 +349,17 @@ PREGUNTA: ${q}`;
   }else{const r=local(q);
    box.innerHTML=r?esc(r.txt)+`<div class="src">${fuentesHTML(r.ids)}</div>`:'No encontré eso en los datos cargados. Pruebe con una de las preguntas de ejemplo, o pregunte por pagos, vendedores, arriendo, contratos, DANE o cifras que no cuadran.'}
  }catch(e){const r=local(q);box.innerHTML=(r?esc(r.txt)+`<div class="src">${fuentesHTML(r.ids)}</div>`:'No pude responder.')+`<div class="src">${e&&e.code==='rate_limited'?'Demasiadas preguntas seguidas; espere un momento.':'Respuesta sin IA (búsqueda directa en los datos).'}</div>`}
- $('#b-preg').disabled=false}
+ $('#b-preg'+k).disabled=false}
 $('#modo-ia').textContent='Respuestas por búsqueda directa en los datos.';
 if(window.claude?.use){
  claude.use('sample').then(s=>{if(s){sample=s;$('#modo-ia').textContent='Respuestas con Claude, limitadas a los datos de esta página y revisadas: cada cifra se compara con los datos.'}}).catch(()=>{});
 }
 
 /* Croma en vivo */
-const CROMA='Croma La API de datos de gobierno';
+const CROMA='Croma | La API de datos de gobierno';
 let mcp=null;
 const bC=$('#b-croma');bC.disabled=true;$('#croma-est').textContent='Conectando con Croma…';
-const sinMcp=()=>{$('#croma-est').textContent='La verificación en vivo funciona al abrir la página en claude.ai con el conector Croma. Abajo están los valores traídos con Croma el 12-dic.';};
+const sinMcp=()=>{$('#croma-est').textContent='La verificación en vivo funciona al abrir la página en claude.ai con el conector Croma. En el detalle técnico están los valores traídos con Croma el 12-dic.';};
 if(window.claude?.use){claude.use('mcp').then(m=>{mcp=m;if(m){bC.disabled=false;$('#croma-est').textContent='Listo. Consulta los 3 contratos y el boletín de Pereira en las fuentes.'}else sinMcp()}).catch(sinMcp)}else sinMcp();
 const datos=pl=>pl&&pl.data?pl.data:pl;
 bC.addEventListener('click',async()=>{bC.disabled=true;$('#croma-est').textContent='Consultando SECOP II con Croma…';let ok=0,err='';
@@ -326,7 +373,7 @@ bC.addEventListener('click',async()=>{bC.disabled=true;$('#croma-est').textConte
  let bol='';try{$('#croma-est').textContent='Leyendo el boletín de Pereira con Croma…';const r=await mcp.callTool(CROMA,'extract_markdown',{url:P['pei-ungrd'].url});const md=(datos(r.payload)||{}).markdown||'';
   bol=md.includes('5.694')&&md.includes('3.098')?' Boletín de Pereira: 5.694 y 3.098 siguen publicados.':' Boletín de Pereira: el texto cambió, revisar.'}catch(e){bol=' Boletín de Pereira: no se pudo leer ('+(e.code||'error')+').'}
  const msg={needs_reauth:'Vuelva a conectar Croma en claude.ai, Configuración, Conectores.',server_not_connected:'Croma no está conectado: revise claude.ai, Configuración, Conectores.',not_in_manifest:'No se permitió usar Croma en esta página.',approval_required:'Falta aprobar el uso de Croma.'}[err]||'';
- $('#croma-est').textContent=`${ok} de ${D.secop.contratos.length} contratos verificados en vivo.${bol} ${msg}`;bC.disabled=false});
+ const cambios=document.querySelectorAll('#i-secop .tag.a').length;$('#croma-est').textContent=(ok===D.secop.contratos.length&&!cambios?'Todo sigue igual en SECOP. ':cambios?'Atención: algo cambió en SECOP, vea el detalle técnico. ':'')+`${ok} de ${D.secop.contratos.length} contratos revisados en vivo.${bol} ${msg}`;bC.disabled=false});
 
 $('#json').textContent=JSON.stringify({datos_reales:D,banco_INVENTADO:B},null,1);
 }
