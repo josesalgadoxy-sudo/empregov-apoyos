@@ -26,9 +26,26 @@ Más detalle en [docs/flujo.md](docs/flujo.md).
 
 ```
 plataforma/   Servidor Node 22 + SQLite (sin dependencias): bot, registro único, API pública, panel de operadores
-tableros/     Páginas HTML autocontenidas: tablero público, trazabilidad e infografía del flujo
+tableros/     Páginas HTML autocontenidas: tablero de 3 perfiles conectado a Croma, tablero público, trazabilidad e infografía
+datos/        Cifras oficiales extraídas con Croma (reales) y banco de personas para pruebas (INVENTADO)
 docs/         Documentación del reto, decisiones, privacidad, cruce, fuentes y capturas
 ```
+
+## Tablero de tres perfiles (conectado a Croma)
+
+`tableros/perfiles/` arma un tablero desde `datos/datos-reales.json` con `python3 tableros/perfiles/build.py`. Tiene tres perfiles:
+
+| Perfil | Para quién | Qué ve |
+| --- | --- | --- |
+| Institución o ente de control | Contraloría, Procuraduría, alcaldías | Cifras oficiales por ciudad, cruces entre fuentes y contraste con SECOP II |
+| Ciudadano veedor | Cualquier persona, sin conocer los datos | Preguntas en lenguaje natural sobre las cifras |
+| Damnificado | La persona afectada | Consulta solo con su cédula. Lo interactivo queda en el bot |
+
+La consulta por cédula usa `datos/banco-ficticio.json`, que es **inventado**.
+
+| Institución | Veeduría | Cédula |
+| --- | --- | --- |
+| ![](docs/capturas/perfil-institucion.png) | ![](docs/capturas/perfil-veeduria.png) | ![](docs/capturas/perfil-cedula.png) |
 
 ## Documentación
 

@@ -1,0 +1,333 @@
+{
+ "corte": "2026-12-12",
+ "nota": "Solo datos reales con fuente. Extraídos con el conector Croma (DANE, SECOP II, lectura de páginas oficiales) el 12-dic-2026, más fuentes oficiales fuera de Croma indicadas en cada fila. Nada personal: todo es agregado.",
+ "dane": {
+  "fuente": "DANE, Censo 2018 (CNPV) e IPM municipal 2018, vía Croma (dane_census_municipalities, dane_municipal_ipm)",
+  "url": "https://www.dane.gov.co/files/investigaciones/condiciones_vida/pobreza/2018/informacion-censal/anexo-censal-pobreza-municipal-2018.xlsx",
+  "ciudades": [
+   {
+    "ciudad": "Cali",
+    "divipola": "76001",
+    "poblacion": 1822869,
+    "hogares": 611876,
+    "ipm": 11.9,
+    "informal": 75.3,
+    "e1": 120100,
+    "e2": 159981,
+    "estratos_total": 596517,
+    "sin_internet": 165686
+   },
+   {
+    "ciudad": "Pereira",
+    "divipola": "66001",
+    "poblacion": 409670,
+    "hogares": 138945,
+    "ipm": 15.1,
+    "informal": 75.4,
+    "e1": 29211,
+    "e2": 43981,
+    "estratos_total": 136155,
+    "sin_internet": 53165
+   },
+   {
+    "ciudad": "Manizales",
+    "divipola": "17001",
+    "poblacion": 400436,
+    "hogares": 136806,
+    "ipm": 13.9,
+    "informal": 70.4,
+    "e1": 20083,
+    "e2": 33796,
+    "estratos_total": 133273,
+    "sin_internet": 45109
+   }
+  ]
+ },
+ "programas": [
+  {
+   "id": "cali-rud",
+   "ciudad": "Cali",
+   "programa": "Apoyo UNGRD a hogares damnificados (RUD)",
+   "unidad": "hogares",
+   "registrados": 45140,
+   "pagados": 18012,
+   "aprobados_sin_pago": 2289,
+   "inscritos": 24839,
+   "valor_unitario": 3150000,
+   "monto_calculado": 63948150000,
+   "que_cuenta_pagado": "Hogares que cobraron el 1.er y el 2.º pago",
+   "corte": "2026-11-30",
+   "publicado": "2026-12-10",
+   "fuente": "Alcaldía de Cali, informe de gestión de 4 meses",
+   "url": "https://transparenciaenlaemergencia.ia.cali.gov.co/informe",
+   "via": "Página oficial (fuera de Croma)",
+   "monto_nota": "(18.012 pagados + 2.289 aprobados) × $3.150.000"
+  },
+  {
+   "id": "cali-semilla",
+   "ciudad": "Cali",
+   "programa": "Cali Somos Todos, capital semilla en especie",
+   "unidad": "negocios",
+   "registrados": null,
+   "pagados": 867,
+   "monto_anunciado": 10300000000,
+   "que_cuenta_pagado": "Negocios que recibieron capital semilla",
+   "corte": "2026-12-10",
+   "publicado": "2026-12-10",
+   "fuente": "Alcaldía de Cali, informe de gestión de 4 meses",
+   "url": "https://transparenciaenlaemergencia.ia.cali.gov.co/informe",
+   "via": "Página oficial (fuera de Croma)"
+  },
+  {
+   "id": "pei-ungrd",
+   "ciudad": "Pereira",
+   "programa": "Apoyo UNGRD a hogares damnificados (RUD)",
+   "unidad": "hogares",
+   "registrados": 8792,
+   "pagados": 5694,
+   "pendientes_cobro": 3098,
+   "valor_unitario": 1050543,
+   "monto_calculado": 9236374056,
+   "que_cuenta_pagado": "Hogares que cobraron el 1.er pago",
+   "corte": "2026-10-07",
+   "publicado": "2026-10-07",
+   "fuente": "Alcaldía de Pereira, publicación 11375",
+   "url": "https://www.pereira.gov.co/publicaciones/11375",
+   "via": "Croma (extract_markdown), verificado el 12-dic"
+  },
+  {
+   "id": "pei-ruvip",
+   "ciudad": "Pereira",
+   "programa": "Ayuda a vendedores informales del RUVIP (recursos propios)",
+   "unidad": "vendedores",
+   "registrados": 4020,
+   "pagados": null,
+   "valor_unitario": 1000000,
+   "monto_calculado": 4020000000,
+   "que_cuenta_pagado": "No hay cifra oficial de cobrados",
+   "corte": "2026-09-10",
+   "publicado": "2026-09-10",
+   "fuente": "Alcaldía de Pereira, publicación 11309",
+   "url": "https://www.pereira.gov.co/publicaciones/11309",
+   "via": "Croma (lectura de página)"
+  },
+  {
+   "id": "pei-formales",
+   "ciudad": "Pereira",
+   "programa": "Apoyo a comerciantes formales (hasta $5.000.000)",
+   "unidad": "negocios",
+   "registrados": 1400,
+   "pagados": null,
+   "corte": "2026-09-10",
+   "publicado": "2026-09-10",
+   "fuente": "Alcaldía de Pereira, publicación 11309",
+   "url": "https://www.pereira.gov.co/publicaciones/11309",
+   "via": "Croma (lectura de página)"
+  },
+  {
+   "id": "man-arriendo",
+   "ciudad": "Manizales",
+   "programa": "Subsidio de arrendamiento (Decreto 0276)",
+   "unidad": "subsidios",
+   "registrados": null,
+   "pagados": 8511,
+   "valor_unitario": 357000,
+   "monto_calculado": 3038427000,
+   "que_cuenta_pagado": "Subsidios entregados (4.064 + 3.126 + 1.321); una familia puede tener más de uno",
+   "corte": "2026-11-09",
+   "publicado": "2026-11-09",
+   "fuente": "Alcaldía de Manizales, Centro de Información, balance del 9-nov",
+   "url": "https://centrodeinformacion.manizales.gov.co",
+   "via": "Croma (lectura de página)"
+  },
+  {
+   "id": "man-arp",
+   "ciudad": "Manizales",
+   "programa": "Aportes para la Recuperación Patrimonial",
+   "unidad": "inmuebles",
+   "registrados": 2661,
+   "pagados_texto": "más de 100 entregas",
+   "pagados": null,
+   "corte": "2026-11-17",
+   "publicado": "2026-11-17",
+   "fuente": "Alcaldía de Manizales, Centro de Información, 17-nov",
+   "url": "https://centrodeinformacion.manizales.gov.co",
+   "via": "Croma (lectura de página)"
+  }
+ ],
+ "totales": {
+  "registrados_hogares": 53932,
+  "registrados_calculo": "45.140 (Cali RUD) + 8.792 (Pereira UNGRD)",
+  "pagados_hogares": 23706,
+  "pagados_calculo": "18.012 (Cali) + 5.694 (Pereira)",
+  "monto_aprobado_millones": 80243,
+  "monto_calculo": "$56.737,8 M + $7.210,4 M + $3.038,4 M + $4.020 M + $5.981,8 M + $3.254,6 M (montos calculados con el valor unitario oficial)",
+  "nota": "Los 23.706 hogares son un piso: Cali solo cuenta a quienes cobraron dos pagos. Los cortes están hasta dos meses separados. El apoyo UNGRD es para hogares damnificados en general, no solo comerciantes informales."
+ },
+ "secop": {
+  "fuente": "SECOP II vía Croma (secop_contract), consultado el 12-dic-2026; mismo dato en la API pública de datos.gov.co (conjunto jbjy-vk9h)",
+  "regla": "SECOP no es fuente de cifras de apoyos. Solo contraste; nunca se suma a ningún indicador. Que SECOP muestre $0 pagado no prueba que no se pagó.",
+  "contratos": [
+   {
+    "id": "CO1.PCCNTR.9915421",
+    "ciudad": "Pereira",
+    "referencia": "6456-2026",
+    "contratista": "Apostadores de Risaralda S.A. (Apostar)",
+    "objeto": "Administrar, verificar, dispersar y entregar las ayudas económicas a vendedores informales. Urgencia manifiesta",
+    "valor": 0,
+    "pagado": 0,
+    "firma": "2026-09-07",
+    "fin": "2026-12-06",
+    "estado": "Modificado",
+    "modificaciones": "CO1.CTRMOD.24914357 (26-oct): agrega 99 vendedores informales de Bon Ice y Vive 100",
+    "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10853593&isFromPublicArea=True&isModal=true&asPopupView=true"
+   },
+   {
+    "id": "CO1.PCCNTR.9960741",
+    "ciudad": "Manizales",
+    "referencia": "2609171115",
+    "contratista": "Cruz Roja Colombiana, Seccional Caldas",
+    "objeto": "Operación logística, administrativa y financiera de los subsidios de arrendamiento a familias y comerciantes, septiembre y octubre. Urgencia manifiesta",
+    "valor": 3629262000,
+    "pagado": 0,
+    "firma": "2026-09-17",
+    "fin": "2026-12-31",
+    "estado": "Modificado",
+    "modificaciones": "Modificatorio 001 (17-nov): 44 días agregados",
+    "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10916435&isFromPublicArea=True&isModal=true&asPopupView=true"
+   },
+   {
+    "id": "CO1.PCCNTR.10132919",
+    "ciudad": "Cali",
+    "referencia": "4171.010.26.1.515-2026",
+    "contratista": "Corpovalle",
+    "objeto": "Recuperación y activación productiva post sismo: fortalecimiento de unidades productivas (Secretaría de Desarrollo Económico)",
+    "valor": 3808283049,
+    "pagado": 0,
+    "firma": "2026-10-30",
+    "fin": "2026-12-31",
+    "estado": "En ejecución",
+    "modificaciones": "Sin modificaciones",
+    "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.11152432&isFromPublicArea=True&isModal=true&asPopupView=true"
+   }
+  ],
+  "no_encontrado": [
+   "Un contrato de Cali con el nombre \"Cali Somos Todos\"",
+   "Un contrato de Manizales para los Aportes para la Recuperación Patrimonial",
+   "Un contrato de Pereira para los comerciantes formales"
+  ]
+ },
+ "alertas": [
+  {
+   "nivel": "alta",
+   "ciudad": "Pereira",
+   "titulo": "El operador de la ayuda a vendedores tiene contrato por $0",
+   "detalle": "El boletín anuncia 4.020 × $1.000.000 = $4.020 millones (cálculo propio). El contrato del operador Apostar (CO1.PCCNTR.9915421) vale $0 en SECOP. El dinero puede pagarse por otra vía, pero no se ve en SECOP.",
+   "fuentes": [
+    "pei-ruvip",
+    "CO1.PCCNTR.9915421"
+   ]
+  },
+  {
+   "nivel": "alta",
+   "ciudad": "Pereira",
+   "titulo": "No hay cifra oficial de vendedores que cobraron",
+   "detalle": "Prensa: más de 1.280 cobraron (secretario de Gobierno, 17-sep); el alcalde dijo \"cerca de 5.000\" (12-nov) y \"5.100 pequeños comerciantes\" (11-nov). La lista oficial es de 4.020. Las cifras no cuadran.",
+   "fuentes": [
+    "pei-ruvip",
+    "prensa"
+   ]
+  },
+  {
+   "nivel": "media",
+   "ciudad": "Manizales",
+   "titulo": "El contrato de la Cruz Roja alcanza para 1.655 subsidios más de los reportados",
+   "detalle": "$3.629.262.000 ÷ $357.000 = 10.166 subsidios exactos (cálculo propio) frente a 8.511 entregados. El contrato incluye comerciantes y el balance no los separa.",
+   "fuentes": [
+    "man-arriendo",
+    "CO1.PCCNTR.9960741"
+   ]
+  },
+  {
+   "nivel": "media",
+   "ciudad": "Cali",
+   "titulo": "Dos cifras de pagos sin corte comparable",
+   "detalle": "La página \"Apoyos económicos\" dice 9.025 familias y $9.476 millones; el informe dice 18.012 hogares con dos pagos. Ninguna aclara a qué pago ni a qué corte corresponde. Se usa solo el informe.",
+   "fuentes": [
+    "cali-rud"
+   ]
+  },
+  {
+   "nivel": "media",
+   "ciudad": "Pereira",
+   "titulo": "El último dato oficial de pagos es del 7 de octubre",
+   "detalle": "La Gobernación abrió el 2.º y 3.er pago el 10-dic sin cifras. El corte tiene más de dos meses.",
+   "fuentes": [
+    "pei-ungrd"
+   ]
+  },
+  {
+   "nivel": "baja",
+   "ciudad": "Cali",
+   "titulo": "No se sabe si el contrato de Corpovalle es parte de Cali Somos Todos",
+   "detalle": "Cali Somos Todos: $10.300 millones, ejecución inicial de $7.359 millones. Contrato con Corpovalle: $3.808 millones para reactivación. No se encontró en SECOP un contrato con el nombre del programa.",
+   "fuentes": [
+    "cali-semilla",
+    "CO1.PCCNTR.10132919"
+   ]
+  },
+  {
+   "nivel": "baja",
+   "ciudad": "Cali",
+   "titulo": "Unas 4.000 familias esperan entrar al RUD",
+   "detalle": "Procuraduría, según El Tiempo (10-dic). Solo contexto: no entra a los totales.",
+   "fuentes": [
+    "prensa"
+   ]
+  }
+ ],
+ "prensa": [
+  {
+   "ciudad": "Pereira",
+   "dato": "Más de 1.280 vendedores habían cobrado",
+   "quien": "Secretario de Gobierno",
+   "fecha": "2026-09-17"
+  },
+  {
+   "ciudad": "Pereira",
+   "dato": "Cerca de 5.000 / 5.100 pequeños comerciantes",
+   "quien": "Alcalde",
+   "fecha": "2026-11-12"
+  },
+  {
+   "ciudad": "Manizales",
+   "dato": "Cerca de 200 comercios con apoyo",
+   "quien": "Alcalde",
+   "fecha": "2026-12-10"
+  },
+  {
+   "ciudad": "Nacional",
+   "dato": "Fondo Milagro: $624.656 millones aprobados frente a $7.440 millones en procesos contractuales. Sin verificar",
+   "quien": "Prensa",
+   "fecha": "2026-11"
+  },
+  {
+   "ciudad": "Nacional",
+   "dato": "UNGRD, Resolución 0765: $343.515 millones girados a fondos territoriales; a Cali le corresponden $65.302 millones. Pagos por Gane-SuperGIROS y Movii",
+   "quien": "El País y La FM",
+   "fecha": "2026-12-11"
+  }
+ ],
+ "duplicados": {
+  "estado": "Sin cruce cargado",
+  "metodo": "Cada alcaldía calcula HMAC-SHA256 de TIPO|NUMERO con una clave común en custodia; un custodio neutral cruza y publica solo conteos; 1 a 4 se publica como <5. Duplicado = misma persona en el mismo tipo de apoyo en dos ciudades.",
+  "falta": "Las alcaldías no han entregado listas."
+ },
+ "faltantes": [
+  "Conteos de cobros por corte de los operadores (Apostar, Gane-SuperGIROS, Movii), solo agregados",
+  "Cifras de la UNGRD por municipio",
+  "Listas reales hasheadas de las tres alcaldías",
+  "Un dato oficial de Pereira posterior al 7-oct y de vendedores que cobraron",
+  "Que Cali separe comerciantes formales e informales"
+ ]
+}
