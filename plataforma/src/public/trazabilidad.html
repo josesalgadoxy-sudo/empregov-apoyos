@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trazabilidad de auxilios</title>
+<meta name="claude:search" content="Dashboard de trazabilidad que muestra, por ciudad y programa, cuántos afectados de los censos pasaron el cruce, cuántos tienen alertas (fallecidos, duplicados, homónimos), cuántos tienen auxilio asignado y entregado con comprobante. Explica el cruce interno por cédula, teléfono y nombre. Embudo de barras, alertas y tabla.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e9eff1);--mut:light-dark(#4d5f68,#a3b4bb);--line:light-dark(#dcdccf,#24404d);--card:light-dark(#fff,#132a35);--sea:light-dark(#bfe3ee,#123847);--acc:light-dark(#c0106f,#ff5aa8);--earth:light-dark(#a8551b,#e08a4c);--ok:light-dark(#00875f,#2fd19a);
+--cali:light-dark(#257de0,#338ced);--mzl:light-dark(#f47230,#e76624);--per:light-dark(#00b894,#00a888);--s1:light-dark(#cce3fd,#1b3d5c);--s2:light-dark(#84b9f3,#2370cd);--s3:light-dark(#2370cd,#6aabf1);--s4:light-dark(#0e3d7e,#b6d5f8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,48px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:.15em 0 .3em;font-weight:800}
+h2{font-size:clamp(21px,3vw,28px);line-height:1.1;margin:0 0 .5em;font-weight:800}
+p{max-width:70ch;margin:.4em 0}.mut{color:var(--mut)}.sm{font-size:14px}
+header{background:var(--sea)}
+.top{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;font-size:14px;color:var(--mut)}
+.tag{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:13px;color:var(--ink)}
+nav.f{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+nav.f button{font:inherit;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+nav.f button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.fun{display:grid;gap:8px;margin-top:10px}
+.fr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 7.5em;gap:10px;align-items:center}
+.fr .t{height:30px;background:var(--line);border-radius:4px;overflow:hidden}.fr .t div{height:100%;border-radius:0 4px 4px 0}
+.fr b{text-align:right;font-variant-numeric:tabular-nums}.fr small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.fr .lab{font-weight:600;line-height:1.2}.fr .lab small{text-align:left}
+.gap{color:var(--acc);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(18px,3vw,36px)}
+.al{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.al div{background:var(--card);padding:12px 14px}.al b{display:block;font-size:30px;line-height:1.05;font-variant-numeric:tabular-nums}
+.al span{font-size:14px;color:var(--mut)}.al .r b{color:var(--acc)}.al .w b{color:var(--earth)}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th:nth-child(2),td:nth-child(2){text-align:left;white-space:normal;min-width:10em}th:last-child,td:last-child{text-align:left;white-space:normal;min-width:9em}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.pct{display:inline-block;min-width:3.2em}
+form{display:flex;flex-wrap:wrap;gap:8px;max-width:560px}
+input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);flex:1 1 220px;text-transform:uppercase;letter-spacing:.04em}
+.btn{font:inherit;font-weight:700;min-height:44px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);cursor:pointer;padding:0 18px}
+.tl{list-style:none;margin:16px 0 0;padding:0;border-left:3px solid var(--line)}
+.tl li{position:relative;padding:0 0 16px 18px}
+.tl li::before{content:"";position:absolute;left:-9px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--card);border:3px solid var(--s3)}
+.tl li.entrega::before{border-color:var(--ok);background:var(--ok)}
+.tl li.alerta::before{border-color:var(--acc)}
+.tl .h{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--mut);overflow-wrap:anywhere}
+.chain{display:inline-block;font-weight:700;padding:2px 10px;border-radius:99px;font-size:14px}
+.chain.ok{background:var(--ok);color:light-dark(#fff,#0d1c24)}.chain.bad{background:var(--acc);color:#fff}
+.empty{background:var(--card);border:2px dashed var(--line);border-radius:10px;padding:18px;margin-top:16px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin-top:8px}
+@media(max-width:600px){.fr{grid-template-columns:minmax(0,1fr) 6.5em}.fr .t{grid-column:1/-1;grid-row:2}table{font-size:13px}}
+</style></head><body>
+
+<header class="band"><div class="in">
+ <div class="top"><span>Registro único de afectados · Manizales, Pereira y Cali</span><span class="tag" id="corte">Sin conexión al registro</span></div>
+ <h1 id="h">Trazabilidad de los auxilios</h1>
+ <p>Cada persona de los censos pasa por las mismas etapas: se cruza contra las tres ciudades y contra los reportes públicos, se le asigna un auxilio, la entidad registra la entrega con su comprobante y la persona lo confirma por WhatsApp. Este tablero muestra dónde se queda cada quien.</p>
+ <nav class="f" aria-label="Ciudad" id="fil"></nav>
+ <div id="empty" class="empty"><p><b>Este tablero se llena con el registro único.</b> Cuando se abre desde el servidor de la plataforma, lee <code>/api/trazabilidad</code> y  muestra las etapas del embudo y las alertas del cruce por cédula, teléfono y nombre. Aquí no hay cifras inventadas.</p><p class="sm mut">Para revisarlo sin servidor, pegue al final de la página la respuesta de <code>/api/trazabilidad</code>.</p></div>
+ <div id="funw" hidden><div class="fun" id="fun"></div>
+ <p class="sm" id="gapt"></p></div>
+</div></header>
+
+<section class="band" id="secA" hidden><div class="in grid">
+ <div><h2>Alertas del cruce</h2>
+  <p class="sm mut">Una alerta detiene el pago hasta que una persona la revisa. Un nombre igual nunca une dos registros por sí solo, porque puede tratarse de un homónimo.</p>
+  <div class="al" id="al"></div></div>
+ <div><h2>De dónde vienen los registros</h2>
+  <p class="sm mut">Listas existentes que se juntaron en el registro único.</p>
+  <div class="fun" id="src"></div></div>
+</div></section>
+
+<section class="band alt" id="secT" hidden><div class="in">
+ <h2>Por ciudad y programa</h2>
+ <div class="scroll"><table id="tab"></table></div>
+ <p class="sm mut">«&lt;5» significa que hay entre 1 y 4 personas: se oculta para que nadie pueda ser identificado.</p>
+</div></section>
+
+<section class="band" id="cruce"><div class="in grid">
+ <div><h2>Cómo se cruza cada persona</h2>
+  <p>Cada registro se compara por dentro con tres llaves: <b>cédula</b>, <b>teléfono</b> y <b>nombre completo</b>. Solo cuando las tres cuadran se da por confirmada la identidad. Si una no cuadra, se genera una alerta y una persona la revisa antes de pagar.</p>
+  <p class="sm mut">La cédula y el teléfono se guardan cifrados y nunca se publican. La persona consulta su estado por WhatsApp con su cédula, Si escribe desde el teléfono registrado para esa cédula, el bot responde de una vez; si no, le pide su nombre completo y solo responde si coincide (2 intentos).</p></div>
+ <div class="fun" id="keys"></div>
+</div></section>
+
+<section class="band alt"><div class="in">
+ <details><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600">Cargar una respuesta de /api/trazabilidad</summary>
+ <textarea id="own" style="width:100%;min-height:120px;font:14px ui-monospace,monospace;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:8px;padding:8px" aria-label="JSON de trazabilidad"></textarea>
+ <p><button class="btn" type="button" id="load">Cargar</button> <span id="lerr" class="sm"></span></p></details>
+ <p class="sm mut">Prototipo GovTech Hackathon 2026 · No es un sitio oficial · Solo cifras agregadas; cédulas, teléfonos y nombres se guardan cifrados (Ley 1581 de 2012).</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const C=['Manizales','Pereira','Cali'],CV={Cali:'var(--cali)',Manizales:'var(--mzl)',Pereira:'var(--per)'};
+const nf=new Intl.NumberFormat('es-CO');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>typeof v=='number'?v:0;
+const n=v=>typeof v=='string'?esc(v):v==null?'–':(v>0&&v<5?'<5':nf.format(v));
+const pct=(a,b)=>b?Math.round(a/b*100)+' %':'–';
+const ALN={fallecido:['Cédula reportada como fallecida','r'],cedula_nombre_distinto:['Misma cédula con nombres distintos','r'],telefono_varias_cedulas:['Un teléfono con varias cédulas','r'],cedula_telefono_distinto:['Misma cédula con teléfonos distintos','w'],duplicado_otro_municipio:['Misma cédula en otro municipio','w'],duplicado_mismo_municipio:['Misma cédula dos veces en el mismo municipio o programa','w'],homonimo_en_revision:['Mismo nombre, cédula distinta (posible homónimo)','']};
+const FU={censo_cali_fuae:'Censo Cali (Formulario Único)',censo_manizales:'Censo Manizales',censo_pereira:'Censo Pereira',ruvip_pereira:'RUVIP Pereira (vendedores informales)',whatsapp:'Solicitudes por WhatsApp (no aparecían en el censo)',web:'Solicitudes web'};
+const ST=[['en_censo','En los censos','Personas en las listas existentes','var(--s1)'],['unicos_tras_cruce','Únicas tras el cruce','Sin contar repetidos','var(--s2)'],['sin_alertas','Sin alertas que frenen el pago','Cédula, teléfono y nombre cuadran; no figura como fallecida','var(--s2)'],['asignados','Con auxilio asignado','','var(--s3)'],['entregados','Entregado','La entidad registró el pago','var(--s4)'],['entregados_con_comprobante','Con comprobante oficial','Enlace al comprobante de la entidad','var(--s4)'],['consultados_por_bot','Confirmado por la persona','Lo consultó en WhatsApp','var(--ok)']];
+let T=null,sel='total';
+const live=location.protocol.startsWith('http')&&!/claude|anthropic|usercontent/.test(location.host);
+function render(){
+ const has=!!T;$('empty').hidden=has;['funw','secA','secT'].forEach(i=>$(i).hidden=!has);
+ $('fil').innerHTML=has?[['total','Las tres ciudades'],...C.map(c=>[c,c])].map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k==sel}">${l}</button>`).join(''):'';
+ if(!has){$('corte').textContent=live?'El registro aún no tiene datos':'Sin conexión al registro';return}
+ $('corte').textContent='Datos al '+new Date(T.actualizado).toLocaleString('es-CO',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
+ const s={...(sel=='total'?T.total:T.ciudades.find(c=>c.ciudad==sel)||{})};s.alertas=s.alertas||{};
+ s.sin_alertas=Math.max(0,num(s.unicos_tras_cruce)-['fallecido','homonimo_en_revision','cedula_nombre_distinto','telefono_varias_cedulas','cedula_telefono_distinto'].reduce((a,k)=>a+num(s.alertas[k]),0));
+ const mx=Math.max(1,num(s.en_censo));
+ $('h').textContent=`${pct(num(s.entregados),num(s.unicos_tras_cruce))} de las personas afectadas ya recibió su auxilio`+(sel=='total'?'':' en '+sel);
+ $('fun').innerHTML=ST.map(([k,l,d,c])=>`<div class="fr"><div class="lab">${l}${d?`<small>${d}</small>`:''}</div><div class="t"><div style="width:${num(s[k])/mx*100}%;background:${c}"></div></div><b>${n(s[k])}<small>${k=='en_censo'?'':pct(num(s[k]),num(s.unicos_tras_cruce))}</small></b></div>`).join('');
+ const sinA=num(s.sin_alertas)-num(s.asignados),sinE=num(s.asignados)-num(s.entregados),sinC=num(s.entregados)-num(s.entregados_con_comprobante);
+ $('gapt').innerHTML=`<span class="gap">${n(Math.max(0,sinA))}</span> personas sin alertas aún no tienen auxilio asignado · <span class="gap">${n(Math.max(0,sinE))}</span> tienen auxilio asignado pero no entregado · ${n(Math.max(0,sinC))} entregas sin comprobante enlazado.`;
+ const vm=T.verificacion_vigencia;
+ $('al').innerHTML=Object.entries(ALN).filter(([k])=>k in s.alertas).map(([k,[l,c]])=>`<div class="${c}"><b>${n(s.alertas[k])}</b><span>${l}${k=='fallecido'&&vm?` (${vm.modo=='simulado'?'verificación SIMULADA en la demo':'fuente: '+esc(vm.fuente||'entidad')})`:''}</span></div>`).join('');
+ const K=[['Cédula','Llave principal: une la misma persona en todas las listas y ciudades'],['Teléfono','Debe ser único por cédula: un teléfono con varias cédulas genera alerta'],['Nombre completo','Confirma que la cédula corresponde a quien dice ser']];
+ $('keys').innerHTML=K.map(([k,d],i)=>`<div class="fr" style="grid-template-columns:2.2em minmax(0,1fr)"><b style="text-align:center;font-size:22px">${i+1}</b><div><b>${k}</b><div class="sm mut">${d}</div></div></div>`).join('');
+ const F=(T.fuentes||[]).filter(r=>sel=='total'||r.ciudad==sel),fg={};F.forEach(r=>fg[r.fuente]=(fg[r.fuente]||0)+num(r.n));
+ const fm=Math.max(1,...Object.values(fg));
+ $('src').innerHTML=Object.entries(fg).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="fr"><div class="lab">${esc(FU[k]||k)}</div><div class="t"><div style="width:${v/fm*100}%;background:var(--s3)"></div></div><b>${n(v)}</b></div>`).join('')||'<p class="sm mut">Sin datos.</p>';
+ const H=['Ciudad','Programa','Asignado','Entregado','% entregado','Con comprobante','Monto entregado','Alertas'];
+ const rows=T.ciudades.filter(c=>sel=='total'||c.ciudad==sel).flatMap(c=>(c.programas||[]).map(p=>({...p,ciudad:c.ciudad})));
+ const cop=v=>v==null?'–':typeof v=='string'?esc(v):v===0?'Sin monto':'$'+nf.format(Math.round(v/1e6))+' M';
+ $('tab').innerHTML='<thead><tr>'+H.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>`<tr><td><i style="background:${CV[r.ciudad]||'var(--mut)'}"></i>${esc(r.ciudad)}</td><td>${esc(r.programa)}</td><td>${n(r.asignados)}</td><td>${n(r.entregados)}</td><td>${typeof r.entregados=='number'&&typeof r.asignados=='number'?pct(r.entregados,r.asignados):'–'}</td><td>${n(r.entregados_con_comprobante)}</td><td>${cop(r.monto_entregado)}</td><td>${[r.alerta_fallecido?'fallecido '+n(r.alerta_fallecido):'',r.alerta_duplicado?'duplicado '+n(r.alerta_duplicado):''].filter(Boolean).join(' · ')||'–'}</td></tr>`).join('')+'</tbody>';
+}
+const DK={codigo:'Código',fuente:'Lista',programa:'Programa',tipo:'Tipo',monto:'Monto',lugar:'Lugar',comprobante_codigo:'Comprobante',canal:'Canal',motivo:'Motivo',regla:'Regla'};
+const det=d=>{if(d==null)return'';if(typeof d!='object')return esc(d);if(d.de&&d.a)return'De «'+esc(d.de)+'» a «'+esc(d.a)+'»';return Object.entries(d).filter(([k,v])=>v!=null&&v!==''&&!/url|hash/i.test(k)).map(([k,v])=>esc(DK[k]||k)+': '+(k=='monto'&&typeof v=='number'?'$'+nf.format(v):k=='fuente'?esc(FU[v]||v):esc(v))).join(' · ')};
+const EV={registro:'Aparece en el censo',cruce:'Cruce con las tres ciudades',alerta:'Alerta',estado:'Cambio de estado',apoyo_asignado:'Auxilio asignado',apoyo_entregado:'Auxilio entregado',consulta:'La persona consultó por WhatsApp',reporte:'Reporte ciudadano'};
+$('fil').addEventListener('click',e=>{const k=e.target.dataset?.k;if(k){sel=k;render()}});
+$('load').addEventListener('click',()=>{try{const j=JSON.parse($('own').value);if(!Array.isArray(j.ciudades)||!j.total)throw 0;T=j;sel='total';render();$('lerr').textContent='Cargado.'}catch(_){$('lerr').textContent='El JSON no tiene la forma de /api/trazabilidad (ciudades, total, fuentes).'}});
+(async()=>{try{if(live){const r=await fetch('/api/trazabilidad');if(r.ok){const j=await r.json();if(Array.isArray(j.ciudades)&&j.total&&num(j.total.en_censo)>0)T=j}}}catch(_){}render();})();
+}
+</script>
+</body></html>

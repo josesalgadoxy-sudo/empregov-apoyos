@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apoyos que se pueden seguir</title>
+<meta name="claude:search" content="Tablero público que cruza, ciudad por ciudad, cuántos negocios afectados por el sismo están registrados en los censos oficiales de Manizales, Pereira y Cali y cuántos ya recibieron su auxilio, con fuente y fecha de cada cifra. Incluye un formulario sencillo para reportar irregularidades. Página liviana tipo informe de transparencia, con barras y cifras grandes.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e9eff1);--mut:light-dark(#4d5f68,#a3b4bb);--line:light-dark(#dcdccf,#24404d);--card:light-dark(#fff,#132a35);--sea:light-dark(#bfe3ee,#123847);--acc:light-dark(#c0106f,#ff5aa8);--earth:light-dark(#a8551b,#e08a4c);
+--cali:light-dark(#257de0,#338ced);--mzl:light-dark(#f47230,#e76624);--per:light-dark(#00b894,#00a888);
+--s1:light-dark(#cce3fd,#1b3d5c);--s2:light-dark(#84b9f3,#2370cd);--s3:light-dark(#2370cd,#6aabf1);--s4:light-dark(#0e3d7e,#b6d5f8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.05;margin:.2em 0 .3em;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.1;margin:0 0 .4em;font-weight:800}
+h3{font-size:17px;margin:0 0 .5em}
+p{max-width:68ch;margin:.4em 0}
+.mut{color:var(--mut)}.sm{font-size:14px}
+header.band{background:var(--sea);padding-bottom:20px}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut)}
+.tag{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:13px;color:var(--ink)}
+nav.f{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+nav.f button{font:inherit;font-size:16px;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+nav.f button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:10px;overflow:hidden;margin-top:18px}
+.kpi{background:var(--card);padding:14px 16px}
+.kpi b{display:block;font-size:clamp(24px,3vw,34px);line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--mut)}
+.kpi.hi b{color:var(--acc)}
+.funnel{margin-top:22px;display:grid;gap:14px}
+.city{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center}
+.city>div:first-child{font-weight:700}
+.city i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.bar{display:flex;gap:2px;height:38px}
+.bar span{display:flex;align-items:center;padding-left:6px;font-size:13px;font-weight:700;overflow:hidden;white-space:nowrap;border-radius:0}
+.bar span:first-child{border-radius:4px 0 0 4px}.bar span:last-child{border-radius:0 4px 4px 0}
+.s4{background:var(--s4);color:light-dark(#fff,#0d1c24)}.s3{background:var(--s3);color:light-dark(#fff,#0d1c24)}.s2{background:var(--s2);color:light-dark(#0d1c24,#fff)}.s1{background:var(--s1);color:light-dark(#13242e,#e9eff1)}
+.dup{background:repeating-linear-gradient(45deg,var(--earth) 0 3px,transparent 3px 7px);color:var(--ink)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:10px;color:var(--mut)}
+.leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,40px)}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:15px}
+.row .t{height:22px;background:var(--line);border-radius:4px;overflow:hidden}
+.row .t div{height:100%;background:var(--c,var(--s3));border-radius:0 4px 4px 0}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.chart{position:relative}
+svg{display:block;width:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-110%);display:none}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:14px;color:var(--mut);font-weight:600}
+form{display:grid;gap:12px;max-width:560px}
+label{font-weight:600;display:grid;gap:4px}
+select,textarea,input{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+textarea{min-height:110px}
+.btn{font:inherit;font-weight:700;min-height:48px;border:0;border-radius:8px;background:var(--acc);color:#fff;cursor:pointer;padding:0 20px}
+.ok{border:2px solid var(--per);border-radius:8px;padding:12px;background:var(--card)}
+.warn{border-left:4px solid var(--earth);padding:6px 12px;background:var(--card)}
+details{margin-top:12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+code,pre{font-size:13px}pre{overflow-x:auto;background:var(--card);padding:10px;border:1px solid var(--line);border-radius:6px}
+footer.band{background:var(--ink);color:var(--bg)}footer a{color:inherit}
+@media(max-width:600px){.city{grid-template-columns:1fr}.row{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 4.6em;font-size:14px}table{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.bar span,.row .t div{transition:width .4s}}
+.chain{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.ok2{color:var(--per);font-weight:700}
+.dcity{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:18px}
+.dc{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:14px 16px}
+.dc h3{display:flex;align-items:center;gap:8px;font-size:20px;margin:0}.dc h3 i{width:12px;height:12px;border-radius:50%}
+.dc .am{font-size:13px;color:var(--mut);margin-bottom:10px}
+.pr{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.8em;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.pr .t{height:16px;background:var(--line);border-radius:4px;overflow:hidden}.pr .t div{height:100%;border-radius:0 4px 4px 0;background:var(--s2)}
+.pr .t.af div{background:var(--s4)}.pr b{text-align:right;font-variant-numeric:tabular-nums}
+.delta{font-weight:700}.dn{color:var(--acc)}.up{color:var(--per)}
+.inf{display:flex;height:22px;border-radius:4px;overflow:hidden;gap:2px;margin:6px 0 2px}.inf span{display:block}
+.empty{background:var(--card);border:2px dashed var(--line);border-radius:10px;padding:18px;margin-top:18px}
+.btn2{font:inherit;font-weight:700;min-height:44px;border:2px solid var(--ink);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;padding:0 16px}
+.pg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6px 18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.pg h4{margin:0;font-size:16px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.pg h4 i{width:10px;height:10px;border-radius:50%;flex:none;align-self:center}
+.chip{font-size:13px;font-weight:600;border-radius:99px;padding:1px 8px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+.chip.e{border-color:var(--per)}.chip.inf{background:var(--acc);color:#fff;border-color:var(--acc)}
+.pg .q{font-size:14px;margin:4px 0}.pg .src{font-size:13px;color:var(--mut)}.pg .src a{color:inherit}
+.mb{display:grid;grid-template-columns:minmax(0,1fr) 6.5em;gap:8px;align-items:center}.mb .t{height:20px;background:var(--line);border-radius:4px;overflow:hidden}.mb .t div{height:100%;border-radius:0 4px 4px 0}
+.mb b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.pg{grid-template-columns:1fr}}
+.cv h3{display:flex;align-items:center;gap:8px;font-size:22px;margin:0 0 4px}.cv h3 i{width:12px;height:12px;border-radius:50%}
+.cvb{display:flex;gap:2px;height:40px;margin:8px 0}.cvb span{display:flex;align-items:center;padding-left:6px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
+.cvb span:first-child{border-radius:4px 0 0 4px}.cvb span:last-child{border-radius:0 4px 4px 0}
+.cvt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:4px 20px;font-size:14px}.cvt b{font-size:20px;font-variant-numeric:tabular-nums}
+.cv .src{font-size:13px;color:var(--mut)}.cv .src a{color:inherit}
+</style></head><body>
+<header class="band"><div class="in">
+ <div class="top"><span>Sismo del 10 de agosto de 2026 · Auxilios a negocios afectados</span><span class="tag">Cifras públicas al 12-dic-2026</span></div>
+ <h1 id="dh"></h1>
+ <p>Para cada ciudad, cuántos negocios afectados están registrados en los censos oficiales y cuántos ya tienen su auxilio entregado o en entrega. Cada cifra sale de un comunicado oficial o de la prensa regional, con su fecha y su enlace.</p>
+ <div class="kpis" id="dk"></div>
+ <div id="dc" style="margin-top:22px;display:grid;gap:22px"></div>
+ <div class="leg"><span style="--c:var(--s4)">Auxilio entregado o en entrega</span><span style="--c:var(--s2)">Cupos anunciados aún por entregar</span><span style="--c:var(--s1)">Sin auxilio asignado ni anunciado</span></div>
+</div></header>
+
+<section class="band" id="apoyos"><div class="in">
+ <div class="top"><span>Apoyos anunciados y entregados, según fuentes públicas</span><span class="tag">Revisado el 12-dic-2026</span></div>
+ <h2 id="aph" style="font-size:clamp(26px,4vw,40px)"></h2>
+ <p>Esto es lo que alcaldías y gobernaciones han hecho público sobre sus apoyos a negocios afectados. Cada cifra lleva su fuente y su fecha.</p>
+ <div class="dcity" id="af"></div>
+ <h3 style="margin-top:26px">Recursos por programa (millones de pesos)</h3>
+ <div id="progl"></div>
+ <div class="warn" style="margin-top:22px"><b>Lo que hoy no se puede saber con información pública:</b> cuántos de los beneficiarios son informales, cuánto ha recibido cada ciudad en total, cuántas personas recibieron más de un apoyo y si los negocios volvieron a abrir. Para responder eso sirve el registro único de abajo.</div>
+</div></section>
+<section class="band alt" id="seg"><div class="in">
+ <div class="top"><span>Seguimiento de los apoyos · registro único</span><span class="tag" id="corte">Sin datos aún</span></div>
+ <h2 id="h" style="font-size:clamp(26px,4vw,40px)">Seguimiento de los apoyos</h2>
+ <p>Cuántos comerciantes informales se registraron, cuántos fueron validados, cuántas inscripciones repetidas se frenaron antes de pagar y cuántos apoyos se entregaron: cuánto, cuándo y por cuál programa. Solo cifras agregadas, sin ningún dato personal.</p>
+ <div class="empty" id="empty"><p><b>El registro único todavía no publica cifras.</b> Cuando los comerciantes se inscriban por WhatsApp, aquí aparecerán en vivo y solo agregadas las inscripciones, las validaciones, los repetidos frenados y los apoyos entregados.</p></div>
+ <div id="regw" hidden><nav class="f" aria-label="Ciudad" id="fil"></nav>
+ <div class="kpis" id="kpis"></div>
+ <div class="funnel" id="fun"></div>
+ <div class="leg"><span style="--c:var(--s4)">Ya recibió apoyo</span><span style="--c:var(--s2)">Validado, esperando apoyo</span><span style="--c:var(--s1)">Sin validar o rechazado</span><span style="--c:var(--earth)">Inscripción repetida frenada (no se paga)</span></div>
+ <p class="sm mut" style="margin-top:10px" id="demo">Datos de prueba del prototipo, no son comerciantes reales.</p></div>
+</div></section>
+
+<div id="regx" hidden><section class="band"><div class="in grid">
+ <div><h2>Entregas por semana</h2><p class="mut sm" id="tiempo"></p><div class="chart" id="wk"><svg id="wks" height="220" role="img" aria-label="Apoyos entregados por semana"></svg><div class="tip" id="tip"></div></div></div>
+ <div><h2>Repetidos frenados antes de pagar</h2><p class="mut sm">El registro único cruza cada inscripción con las tres ciudades y los censos de las alcaldías. Si la cédula ya existe, la inscripción no recibe pago. Si solo se parece el teléfono o el nombre, una persona la revisa.</p><div class="rows" id="dups"></div><p id="ahorro"></p></div>
+</div></section>
+
+<section class="band alt"><div class="in grid">
+ <div><h2>Qué se entregó y cuánto</h2><p class="mut sm">Barras: número de apoyos. Cifra: monto entregado.</p><div class="rows" id="tipos"></div><h3 style="margin-top:20px">Por programa</h3><div class="rows" id="progs"></div></div>
+ <div><h2>A quién llegó</h2><p class="mut sm" id="actn">Por oficio: registrados y cuántos ya tienen apoyo (las tres ciudades).</p><div class="rows" id="acts"></div><h3 style="margin-top:20px">Enfoque diferencial</h3><div class="rows" id="enf"></div></div>
+ <div><h2>Por dónde llegaron</h2><p class="mut sm">Canal o censo de origen de la inscripción.</p><div class="rows" id="can"></div>
+ <h3 style="margin-top:20px">Cada entrega deja huella</h3><p class="sm">Cada registro, cambio de estado y entrega queda en una bitácora pública encadenada: si alguien altera un evento, la cadena deja de cuadrar.</p><div id="bit"></div>
+ <p class="sm mut">El comprobante de pago lo expide la entidad que entrega el apoyo. El comerciante lo consulta por WhatsApp con su número de solicitud; este tablero no lo muestra.</p></div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Comparación entre ciudades</h2>
+ <div class="scroll"><table id="tab"></table></div>
+ <p class="sm mut">Las celdas con menos de 5 casos se muestran como «&lt;5» para que nadie pueda ser identificado.</p>
+</div></section></div>
+
+<section class="band alt" id="reportar"><div class="in grid">
+ <div><h2>¿Vio algo irregular? Repórtelo</h2>
+ <p>Por ejemplo: alguien cobra por inscribir, un apoyo pagado no llegó o lo recibió alguien que no fue afectado. El reporte es anónimo.</p>
+ <p class="warn sm">No escriba nombres, cédulas, teléfonos ni direcciones. Cuente lo que pasó y el barrio o la comuna.</p>
+ <h3 style="margin-top:20px">Reportes recibidos</h3><div class="rows" id="reps"></div></div>
+ <form id="frm" action="/reportar" method="post">
+  <label for="r-ciudad">Ciudad<select id="r-ciudad" name="ciudad" required><option value="">Elija una</option><option>Manizales</option><option>Pereira</option><option>Cali</option></select></label>
+  <label for="r-tipo">¿Qué pasó?<select id="r-tipo" name="tipo" required><option value="">Elija una</option><option>Me cobraron por inscribirme</option><option>Pagué y no me llegó</option><option>Alguien no afectado recibió</option><option>Entrega incompleta</option><option>Otro</option></select></label>
+  <label for="r-desc">Cuéntenos en pocas palabras<textarea id="r-desc" name="descripcion" maxlength="500" required placeholder="Ej.: en la galería de la comuna 3 una persona cobra 50.000 por inscribir"></textarea></label>
+  <button class="btn" type="submit">Enviar reporte</button>
+  <div id="okmsg" class="ok" hidden role="status"></div>
+  <p class="sm mut">También puede reportar por WhatsApp eligiendo «Reportar» en el menú.</p>
+ </form>
+</div></section>
+
+<section class="band" id="metodo"><div class="in grid">
+ <div><h2>Metodología y privacidad</h2>
+ <p><b>Ley 1581 de 2012.</b> El tablero no recibe registros individuales: el registro único entrega solo conteos y sumas, y suprime cualquier celda con menos de 5 casos. La cédula se guarda como huella cifrada, nunca en claro.</p>
+ <p><b>Repetidos.</b> Una inscripción se frena cuando su cédula ya existía en cualquier ciudad o fuente, aunque luego la rechace un verificador. Si solo coincide el teléfono o un nombre muy parecido, queda en revisión y la decide una persona.</p>
+ <p><b>Ley 1712 de 2014.</b> Las cifras se publican como datos abiertos y cada cambio queda en la bitácora verificable.</p></div>
+ <div><h2>Fuentes</h2>
+ <p class="sm">Negocios afectados y auxilios: comunicados de las alcaldías de Cali, Pereira y Manizales, la Cámara de Comercio de Cali, la Fundación WWB y prensa regional, enlazados junto a cada cifra. Un negocio puede aparecer en más de un programa: sin un registro único no se puede saber si alguien recibió dos auxilios.</p>
+ <p class="sm mut">Contexto DANE (GEIH, boletín de ocupación informal ago–oct 2026, publicado el 11-dic): la informalidad es 44,9 % en Cali, 37,9 % en Pereira y 34,0 % en Manizales.</p>
+ <details><summary>Usar sus propios datos agregados</summary><p class="sm">Pegue la respuesta de /api/agregados y pulse Cargar.</p><textarea id="own" style="width:100%" aria-label="JSON de agregados"></textarea><p><button class="btn" type="button" id="load">Cargar</button> <span id="lerr" class="sm"></span></p></details>
+ </div>
+</div></section>
+<footer class="band"><div class="in sm">Prototipo GovTech Hackathon 2026 · Reto «Apoyos que se pueden seguir». No es un sitio oficial. <span id="foot"></span> Cifras de apoyos tomadas de comunicados oficiales y prensa regional; se actualizan a mano.</div></footer>
+
+<script>
+{
+const COV=[{"c": "Manizales", "reg": 2000, "regTxt": "establecimientos comerciales con afectación, 600 de ellos de alto impacto", "regSrc": ["Gerencia de la reconstrucción ante el Concejo, vía La Patria, 20-oct", "https://www.lapatria.com/manizales/manizales-hace-balance-de-su-reconstruccion-van-43-demoliciones-y-5370-auxilios-de"], "ent": 200, "proc": 400, "entTxt": "comercios con Aporte de Recuperación Patrimonial (hasta $25 M) al 10-dic", "procTxt": "por entregar hasta la meta de 600 a fin de año", "entSrc": ["Alcalde, vía La Patria, 10-dic", "https://www.lapatria.com/manizales/alcaldia-de-manizales-entrega-aportes-economicos-32-comercios-y-87-familias-afectadas-por"], "extra": "Además: 5.370 auxilios de arriendo de $357.000 ($1.917 M) a familias y comercios al 20-oct. No se publica cuántos fueron para comercios."}, {"c": "Pereira", "reg": 13000, "regTxt": "comercios afectados según la Alcaldía (3-sep). El 11-nov el alcalde habló de casi 15.000", "regSrc": ["La Patria, 3-sep", "https://www.lapatria.com/eje-cafetero/tres-semanas-del-sismo-en-pereira-entre-la-prisa-el-polvo-y-los-escombros-se-reactiva"], "ent": 1200, "proc": 200, "entTxt": "comercios formales con bono de $5 M al 27-nov (de 2.254 que se postularon)", "procTxt": "faltan para la meta de 1.400", "entSrc": ["Alcaldía de Pereira, 27-nov", "https://espectacular2000.com/pereira-suma-1-200-empresarios-beneficiados-con-apoyos-de-5-millones-para-impulsar-sus-negocios-tras-el-sismo/"], "extra": "Vendedores informales (RUVIP): la lista oficial tenía 4.020 personas (10-sep). 1.280 habían cobrado el bono de $1 M al 17-sep, pero el 11-nov el alcalde dijo que cerca de 5.000 lo recibieron. Las cifras no cuadran con la lista.", "extraSrc": [["Alcaldía, 10-sep", "https://www.pereira.gov.co/publicaciones/11309/todos-por-el-renacimiento-de-la-gran-pereiraalcalde-gestiono-recursos-con-el-fondo-milagro/"], ["Noticias 360, 17-sep", "https://noticias360digital.com/2026/09/17/n360d-160/"], ["La Patria, 12-nov", "https://www.lapatria.com/eje-cafetero/alcalde-de-pereira-le-pide-respuestas-al-gobierno-nacional-por-ayudas-del-terremoto"]]}, {"c": "Cali", "reg": 7380, "regTxt": "unidades productivas afectadas en el censo con corte al 4-sep (la ficha del reto usa 7.263)", "regSrc": ["Alcaldía de Cali, 14-oct", "https://www.cali.gov.co/boletines/publicaciones/194912/cali-activa-una-ruta-de-reactivacion-economica-para-miles-de-negocios-afectados-por-el-sismo/"], "ent": 867, "proc": 433, "entTxt": "negocios priorizados en Cali Somos Todos, recibiendo apoyo en especie por etapas desde el 20-nov", "procTxt": "por priorizar hasta la meta de cerca de 1.300", "entSrc": ["Fundación WWB, 24-nov", "https://www.fundacionwwbcolombia.org/fundacion-en-medios-post/apoyos-negocios-afectados-terremoto-cali-2026/"], "extra": "No se ha publicado cuántos de los 867 ya recibieron todo su apoyo. La Gobernación anunció otras 920 ayudas de $5 M (23-oct), sin entregas reportadas."}];
+let A=null;
+const PROG=[{"c": "Cali", "p": "Cali Somos Todos (Alcaldía, Cámara de Comercio y Fundación WWB)", "m": 10300, "est": "En entrega", "q": "Meta: cerca de 1.300 negocios. Primera fase: 867 negocios con $7.359 M asignados (533 críticos $5.783 M, 261 altos $1.247 M, 73 moderados $328 M), entregados en especie y por etapas desde el 20 de noviembre.", "inf": "Al inicio incluía a los informales, pero a los negocios que siguen en evaluación se les pide registro mercantil vigente.", "src": [["Cámara de Comercio de Cali, 29-sep", "https://www.ccc.org.co/cali-moviliza-10-300-millones-para-reactivar-negocios-afectados-por-el-terremoto/"], ["Fundación WWB, 24-nov", "https://www.fundacionwwbcolombia.org/fundacion-en-medios-post/apoyos-negocios-afectados-terremoto-cali-2026/"]]}, {"c": "Cali", "p": "Gobernación del Valle: ayudas a pequeños negocios", "m": 4600, "est": "Anunciado", "q": "920 ayudas de $5 M para tiendas, mercaditos y pequeños comercios de Cali y del Valle.", "inf": "Sin criterio publicado para informales.", "src": [["Infobae, 23-oct", "https://www.infobae.com/colombia/2026/10/23/de-la-espriella-anuncia-350-bonos-de-vivienda-en-cali-y-4600-millones-para-pequenos-negocios-tras-terremoto/"]]}, {"c": "Pereira", "p": "Bono para comercio formal", "m": 5000, "est": "En entrega", "q": "1.000 apoyos de $5 M, pagados a la cuenta registrada en el censo de la Alcaldía.", "inf": "Solo para comercio formal.", "src": [["Caracol Radio, 1-sep", "https://caracol.com.co/2026/09/01/pereira-prepara-ayudas-de-hasta-5-millones-para-comerciantes-afectados-por-el-terremoto/"]]}, {"c": "Pereira", "p": "Bono para vendedores informales (RUVIP)", "m": 3000, "est": "En entrega", "q": "Bonos de $1 M en efectivo para vendedores del Registro Único de Vendedores Informales, unas 2.000 personas según la Alcaldía.", "inf": "Es el único apoyo de las tres ciudades dirigido de forma expresa a los informales.", "src": [["La Patria, 30-ago", "https://www.lapatria.com/eje-cafetero/comerciantes-de-pereira-afectados-por-el-sismo-tendran-ayudas-de-5-millones-informales"], ["Caracol Radio, 10-sep", "https://caracol.com.co/2026/09/10/un-mes-despues-del-terremoto-74-en-colombia-asi-estan-las-zonas-mas-afectadas/"]]}, {"c": "Pereira", "p": "Bono para gastronomía y entretenimiento", "m": 500, "est": "Anunciado", "q": "100 apoyos de $5 M.", "inf": "Establecimientos formales.", "src": [["Caracol Radio, 1-sep", "https://caracol.com.co/2026/09/01/pereira-prepara-ayudas-de-hasta-5-millones-para-comerciantes-afectados-por-el-terremoto/"]]}, {"c": "Manizales", "p": "Apoyo a gastronomía y entretenimiento (vía Asobares)", "m": 500, "est": "Anunciado", "q": "Autorizado por el alcalde el 21 de agosto.", "inf": "Bares y restaurantes.", "src": [["Blu Radio, 21-ago", "https://www.bluradio.com/nacion/manizales-y-pereira-activan-medidas-para-reabrir-comercios-y-acelerar-la-recuperacion-economica-rg10"]]}, {"c": "Manizales", "p": "Aporte de Recuperación Patrimonial (ARP)", "m": null, "est": "En entrega", "q": "Hasta $25 M por comercio. Unos 200 entregados al 10 de diciembre (32 ese día); la meta es llegar a unos 600 a fin de año. No se publicó el monto total.", "inf": "Comercios con daños valorados con la Cámara de Comercio.", "src": [["La Patria, 10-dic", "https://www.lapatria.com/manizales/alcaldia-de-manizales-entrega-aportes-economicos-32-comercios-y-87-familias-afectadas-por"]]}, {"c": "Manizales", "p": "Auxilio de arriendo", "m": null, "est": "En entrega", "q": "$357.000 al mes: un mes para arrendatarios, tres para propietarios. Lo tramita la Cruz Roja.", "inf": "Comerciantes que tuvieron que reubicarse.", "src": [["La Patria, 25-ago", "https://www.lapatria.com/economia/manizales-y-caldas-activan-ayudas-e-impulso-para-comerciantes-y-empresarios-afectados-por"]]}],AF=[{"c": "Manizales", "v": "2.000", "d": "unidades de comercio afectadas, 638 de ellas con daño grave", "s": ["Alcaldía vía La Patria, 10-dic; Caracol, 10-sep", "https://www.lapatria.com/manizales/alcaldia-de-manizales-entrega-aportes-economicos-32-comercios-y-87-familias-afectadas-por"]}, {"c": "Pereira", "v": "13.000", "d": "comercios afectados y 2.400 sin poder abrir (Alcaldía). El censo de la Cámara de Comercio: 2.100 con daños de 3.000 evaluados", "s": ["La Patria, 3-sep", "https://www.lapatria.com/eje-cafetero/tres-semanas-del-sismo-en-pereira-entre-la-prisa-el-polvo-y-los-escombros-se-reactiva"]}, {"c": "Cali", "v": "7.380", "d": "unidades productivas afectadas, 1.800 sin operar. Según la fuente varía entre 7.210 y 7.380; la ficha del reto usa 7.263. En la primera caracterización, el 33 % eran informales", "s": ["Alcaldía de Cali, 14-oct", "https://www.cali.gov.co/boletines/publicaciones/194912/cali-activa-una-ruta-de-reactivacion-economica-para-miles-de-negocios-afectados-por-el-sismo/"]}];
+const C=['Manizales','Pereira','Cali'],CV={Cali:'var(--cali)',Manizales:'var(--mzl)',Pereira:'var(--per)'};
+let sel='total';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('es-CO');
+const num=v=>typeof v=='number'?v:0;
+const n=v=>v==null?'–':typeof v=='string'?esc(v):(v>0&&v<5?'<5':nf.format(v));
+const pct=(a,b)=>b?Math.round(a/b*100)+' %':'–';
+const cop=v=>v==null?'–':v>=1e9?'$'+(v/1e9).toLocaleString('es-CO',{maximumFractionDigits:2})+' mil M':v>=1e6?'$'+nf.format(Math.round(v/1e6))+' M':'$'+nf.format(v);
+const FU={whatsapp:'WhatsApp',web:'Web',censo_cali_fuae:'Censo Cali (Formulario Único)',censo_manizales:'Censo Manizales',censo_pereira:'Censo Pereira',ruvip_pereira:'RUVIP Pereira (vendedores informales)'};
+const DR={misma_cedula_misma_ciudad:'Misma cédula, misma ciudad',misma_cedula_otra_ciudad:'Misma cédula, otra ciudad',en_revision_por_similitud:'En revisión por parecido'};
+const bars=(items,fmt,col)=>{const mx=Math.max(1,...items.map(i=>num(i[1])));return items.map(([k,v,x])=>`<div class="row"><span>${esc(k)}</span><div class="t"><div style="width:${num(v)/mx*100}%;${col?'--c:'+col(k):''}"></div></div><b>${fmt?fmt(v,x):n(v)}</b></div>`).join('')};
+const grp=(arr,key,val)=>{const m={};arr.forEach(r=>{m[r[key]]=(m[r[key]]||0)+num(r[val])});return m};
+function tot(){const s={ciudad:'Total'};['registrados','validados','personas_con_apoyo','apoyos_entregados','monto_entregado','monto_pendiente','duplicados_detenidos','reportes'].forEach(k=>s[k]=A.porCiudad.reduce((a,c)=>a+num(c[k]),0));
+ s.dias_promedio_entrega=A.porCiudad.reduce((a,c)=>a+num(c.dias_promedio_entrega)*num(c.apoyos_entregados),0)/Math.max(1,s.apoyos_entregados);s.cobertura=s.personas_con_apoyo/Math.max(1,s.registrados)*100;return s}
+
+function dane(){
+ const R=COV.reduce((a,c)=>a+c.reg,0),E=COV.reduce((a,c)=>a+c.ent,0),P=COV.reduce((a,c)=>a+c.proc,0);
+ $('dh').textContent=`Cerca de 1 de cada 10 negocios afectados tiene su auxilio entregado o en entrega`;
+ $('dk').innerHTML=[['Negocios afectados en los censos de las tres ciudades',nf.format(R)],['Con auxilio entregado o en entrega',nf.format(E)+' · '+pct(E,R),1],['Cupos anunciados aún por entregar',nf.format(P)],['Sin auxilio asignado ni anunciado',nf.format(R-E-P)]].map(([l,v,h])=>`<div class="kpi${h?' hi':''}"><b>${v}</b><span>${l}</span></div>`).join('');
+ const lk=s=>`<a href="${esc(s[1])}">${esc(s[0])}</a>`;
+ $('dc').innerHTML=COV.map(c=>{const rest=c.reg-c.ent-c.proc,seg=[['s4',c.ent],['s2',c.proc],['s1',rest]];
+  return `<div class="cv"><h3><i style="background:${CV[c.c]}"></i>${c.c}</h3>
+  <div class="cvb" role="img" aria-label="${c.c}: ${c.ent} de ${c.reg} con auxilio">${seg.map(([k,v])=>`<span class="${k}" style="width:${v/c.reg*100}%">${v/c.reg>.1?nf.format(v):''}</span>`).join('')}</div>
+  <div class="cvt"><div><b>${nf.format(c.reg)}</b> ${esc(c.regTxt)}. <span class="src">${lk(c.regSrc)}</span></div>
+  <div><b>${nf.format(c.ent)}</b> (${pct(c.ent,c.reg)}) ${esc(c.entTxt)}. <b style="font-size:15px">${nf.format(c.proc)}</b> ${esc(c.procTxt)}. <span class="src">${lk(c.entSrc)}</span></div></div>
+  <p class="sm" style="max-width:none">${esc(c.extra)}${c.extraSrc?' <span class="src">'+c.extraSrc.map(lk).join(' · ')+'</span>':''}</p></div>`}).join('');
+}
+function apoyos(){
+ const tot=PROG.reduce((a,p)=>a+(p.m||0),0),inf=PROG.filter(p=>/únic/.test(p.inf)).reduce((a,p)=>a+(p.m||0),0);
+ $('aph').textContent=`De ${nf.format(tot)} millones de pesos anunciados con monto conocido, solo ${nf.format(inf)} millones van dirigidos de forma expresa a vendedores informales`;
+ $('af').innerHTML=AF.map(a=>`<div class="dc"><h3><i style="background:${CV[a.c]}"></i>${a.c}</h3><div class="kpi" style="padding:6px 0 0;background:none"><b>${esc(a.v)}</b><span>${esc(a.d)}</span></div><p class="src sm mut"><a href="${esc(a.s[1])}" style="color:inherit">${esc(a.s[0])}</a></p></div>`).join('');
+ const mx=Math.max(...PROG.map(p=>p.m||0));
+ $('progl').innerHTML=C.map(c=>PROG.filter(p=>p.c==c).map(p=>`<div class="pg"><div><h4><i style="background:${CV[c]}"></i>${esc(p.p)} <span class="chip ${p.est=='En entrega'?'e':''}">${esc(p.est)}</span>${/únic/.test(p.inf)?'<span class="chip inf">Para informales</span>':''}</h4><p class="q">${esc(p.q)}</p><p class="q mut">${esc(p.inf)}</p></div><div><div class="mb"><div class="t"><div style="width:${(p.m||0)/mx*100}%;background:${CV[c]}"></div></div><b>${p.m?'$'+nf.format(p.m)+' M':'Sin total'}</b></div><p class="src">${p.src.map(s=>`<a href="${esc(s[1])}">${esc(s[0])}</a>`).join(' · ')}</p></div></div>`).join('')).join('');
+}
+function show(){const has=!!A;$('empty').hidden=has;$('regw').hidden=!has;$('regx').hidden=!has;if(has)render();else $('corte').textContent='Sin datos aún'}
+function render(){
+ const T=tot(),byC=c=>A.porCiudad.find(x=>x.ciudad==c)||{},d=sel=='total'?T:byC(sel),inC=r=>sel=='total'||r.ciudad==sel;
+ $('corte').textContent='Datos al '+new Date(A.actualizado).toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
+ $('fil').innerHTML=[['total','Las tres ciudades'],...C.map(c=>[c,c])].map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k==sel}">${l}</button>`).join('');
+ $('h').textContent=`${Math.round(d.cobertura)} % de los comerciantes registrados ya recibió apoyo`+(sel=='total'?'':' en '+sel);
+ $('kpis').innerHTML=[['Comerciantes registrados',n(d.registrados)],['Validados',n(d.validados)],['Ya recibieron apoyo',n(d.personas_con_apoyo),1],['Monto entregado',cop(d.monto_entregado)],['Repetidos frenados',n(d.duplicados_detenidos)],['Días promedio de registro a entrega',Math.round(num(d.dias_promedio_entrega))]].map(([l,v,h])=>`<div class="kpi${h?' hi':''}"><b>${v}</b><span>${l}</span></div>`).join('');
+ const list=sel=='total'?C:[sel],mx=Math.max(...list.map(c=>num(byC(c).registrados)+num(byC(c).duplicados_detenidos)));
+ $('fun').innerHTML=list.map(c=>{const x=byC(c),all=num(x.registrados)+num(x.duplicados_detenidos),seg=[['s4',x.personas_con_apoyo],['s2',x.validados-x.personas_con_apoyo],['s1',x.registrados-x.validados],['dup',x.duplicados_detenidos]];
+  return `<div class="city"><div><i style="background:${CV[c]}"></i>${c}<div class="sm mut" style="font-weight:400">${n(all)} inscripciones</div></div><div class="bar" style="width:${all/mx*100}%">${seg.map(([k,v])=>`<span class="${k}" style="width:${num(v)/all*100}%" title="${n(v)}">${num(v)/all>.1?n(v):''}</span>`).join('')}</div></div>`}).join('');
+ $('tiempo').textContent=`En promedio un apoyo llega ${Math.round(num(d.dias_promedio_entrega))} días después del registro. Quedan ${cop(d.monto_pendiente)} asignados y aún sin entregar.`;
+ const R=A.duplicadosPorRegla||{};
+ $('dups').innerHTML=bars(Object.keys(DR).map(k=>[DR[k],R[k]]),null,()=> 'var(--earth)')+(sel=='total'?'':'<p class="sm mut">Detalle por regla: las tres ciudades.</p>');
+ $('ahorro').innerHTML=sel=='total'&&A.monto_evitado_estimado!=null?`Pagar esas inscripciones repetidas habría costado cerca de <b>${cop(A.monto_evitado_estimado)}</b>.`:'';
+ const P=A.porPrograma.filter(inC);
+ const tp={},tm={};P.forEach(r=>{tp[r.tipo]=(tp[r.tipo]||0)+num(r.n);tm[r.tipo]=(tm[r.tipo]||0)+num(r.monto)});
+ $('tipos').innerHTML=bars(Object.keys(tp).map(k=>[k,tp[k],tm[k]]),(v,m)=>m?cop(m):'Sin monto');
+ const pp={},pm={};P.forEach(r=>{pp[r.programa]=(pp[r.programa]||0)+num(r.n);pm[r.programa]=(pm[r.programa]||0)+num(r.monto)});
+ $('progs').innerHTML=bars(Object.keys(pp).sort((a,b)=>pp[b]-pp[a]).map(k=>[k,pp[k],pm[k]]),(v,m)=>n(v),()=> 'var(--s4)');
+ const ra=r=>[r.actividad||r.enfoque,r.con_apoyo,r.registrados];
+ $('acts').innerHTML=bars(A.porActividad.map(ra),(v,x)=>n(v)+' de '+n(x));
+ $('enf').innerHTML=bars(A.porEnfoque.map(ra),(v,x)=>n(v)+' de '+n(x));
+ const ft=A.porFuente.reduce((a,b)=>a+num(b.n),0);
+ $('can').innerHTML=bars(A.porFuente.map(f=>[FU[f.fuente]||f.fuente,f.n]),v=>pct(num(v),ft));
+ const b=A.bitacora||{};$('bit').innerHTML=`<p class="sm"><span class="ok2">${b.ok?'Cadena verificada':'Cadena con errores'}</span> · ${n(b.eventos)} eventos</p><div class="chain" title="Último hash">${esc(b.ultimo_hash||'')}</div>`;
+ $('reps').innerHTML=bars(Object.entries(grp(A.reportes.filter(inC),'tipo','n')),null,()=> 'var(--acc)');
+ const H=['Ciudad','Registrados','Validados','Con apoyo','Cobertura','Apoyos entregados','Monto','Repetidos frenados','Días prom.'];
+ $('tab').innerHTML='<thead><tr>'+H.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+[...C.map(byC),T].map(x=>`<tr${x===T?' style="font-weight:700"':''}><td>${esc(x.ciudad)}</td><td>${n(x.registrados)}</td><td>${n(x.validados)}</td><td>${n(x.personas_con_apoyo)}</td><td>${Math.round(num(x.cobertura))} %</td><td>${n(x.apoyos_entregados)}</td><td>${cop(x.monto_entregado)}</td><td>${n(x.duplicados_detenidos)}</td><td>${Math.round(num(x.dias_promedio_entrega))}</td></tr>`).join('')+'</tbody>';
+ const K=A.contexto;
+ if($("cal"))$("cal").innerHTML=K?'<thead><tr><th>Ciudad</th><th>Ocupados (miles)</th><th>Informalidad</th><th>Informales afectados (estimado)</th></tr></thead><tbody>'+K.ciudades.map(k=>`<tr><td>${esc(k.ciudad)}</td><td>${nf.format(k.ocupados_miles)}</td><td>${nf.format(k.informalidad_pct)} %</td><td>${n(k.informales_afectados_estimados)}</td></tr>`).join('')+'</tbody>':'';
+
+ const demo=A.demo!==false;$('demo').hidden=!demo;$('foot').textContent=demo?'La sección de seguimiento usa datos de prueba.':'';
+ draw();
+}
+function draw(){
+ if(!A)return;
+ const svg=$('wks'),W=svg.clientWidth||320,Hh=220,p={l:36,r:8,t:10,b:28};
+ const list=sel=='total'?C:[sel],S={},F={};A.porSemana.forEach(r=>{(S[r.semana]=S[r.semana]||{})[r.ciudad]=num(r.n);F[r.semana]=F[r.semana]&&F[r.semana]<r.desde?F[r.semana]:r.desde});
+ const wk=Object.keys(S).sort(),tt=wk.map(w=>list.reduce((a,c)=>a+(S[w][c]||0),0)),mx=Math.max(...tt,1);
+ const bw=(W-p.l-p.r)/Math.max(1,wk.length),y=v=>p.t+(Hh-p.t-p.b)*(1-v/mx),fd=w=>new Date(F[w]+'T12:00').toLocaleDateString('es-CO',{day:'numeric',month:'short'});
+ let g='';const st=Math.pow(10,Math.floor(Math.log10(mx)));const tk=mx/st>4?st:st/2;
+ for(let v=0;v<=mx;v+=tk)g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${p.l-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${nf.format(v)}</text>`;
+ wk.forEach((w,i)=>{let acc=0;const x=p.l+i*bw+1,bi=Math.max(1,bw-2);
+  list.forEach(c=>{const v=S[w][c]||0;if(!v)return;const y0=y(acc),y1=y(acc+v);g+=`<rect x="${x}" y="${y1}" width="${bi}" height="${Math.max(0,y0-y1-(acc?2:0))}" fill="${CV[c]}" rx="2"/>`;acc+=v});
+  g+=`<rect x="${p.l+i*bw}" y="${p.t}" width="${bw}" height="${Hh-p.t-p.b}" fill="transparent" data-i="${i}"/>`;
+  if(i%Math.ceil(wk.length/6)==0)g+=`<text x="${x+bi/2}" y="${Hh-8}" text-anchor="middle" font-size="12" fill="var(--mut)">${fd(w)}</text>`});
+ svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);svg.innerHTML=g;
+ svg.onmousemove=svg.ontouchstart=e=>{const t=e.target.dataset?.i,tip=$('tip');if(t==null){tip.style.display='none';return}
+  const w=wk[t];tip.innerHTML='Semana del '+fd(w)+': <b>'+nf.format(tt[t])+'</b>'+(list.length>1?'<br>'+list.map(c=>c+' '+nf.format(S[w][c]||0)).join(' · '):'');
+  tip.style.display='block';tip.style.left=Math.min(Math.max(p.l+(+t+.5)*bw,90),W-90)+'px';tip.style.top=y(tt[t])+'px'};
+ svg.onmouseleave=()=>$('tip').style.display='none';
+ svg.parentElement.querySelector('.leg')?.remove();
+ if(list.length>1)svg.insertAdjacentHTML('afterend','<div class="leg">'+C.map(c=>`<span style="--c:${CV[c]}">${c}</span>`).join('')+'</div>');
+}
+const live=location.protocol.startsWith('http')&&!/claude|anthropic|usercontent/.test(location.host);
+$('fil').addEventListener('click',e=>{const k=e.target.dataset?.k;if(k){sel=k;render()}});
+const ro=new ResizeObserver(draw);ro.observe($('wk'));
+$('frm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,body=new URLSearchParams(new FormData(f));let ok=false;
+ try{if(live){const r=await fetch('/reportar',{method:'POST',body});ok=r.ok}}catch(_){}
+ const m=$('okmsg');m.hidden=false;
+ m.textContent=ok?'Recibimos su reporte. Gracias: queda registrado en la bitácora pública.':(live?'No pudimos enviar el reporte. Intente de nuevo o use WhatsApp.':'Demostración: en esta vista el reporte no se envía a ningún servidor. En el sistema real queda en la bitácora pública.');
+ if((ok||!live)&&A){A.reportes.push({ciudad:f.ciudad.value,tipo:f.tipo.value,n:1});f.reset();render()}});
+$('load').addEventListener('click',()=>{try{const j=JSON.parse($('own').value);if(!j.porCiudad)throw 0;A=j;sel='total';show();$('lerr').textContent='Cargado.'}catch(_){$('lerr').textContent='El JSON no tiene la forma de /api/agregados.'}});
+(async()=>{try{if(live){const r=await fetch('/api/agregados');if(r.ok){const j=await r.json();if(j.porCiudad&&j.porCiudad.some(c=>+c.registrados>0)){j.demo=j.demo??false;A=j}}}}catch(_){}show()})();
+dane();
+apoyos();
+}
+</script>
+</body></html>

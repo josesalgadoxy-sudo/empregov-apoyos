@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel de operadores · Apoyos que se pueden seguir</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:#f4f5f7; color:#14181f; }
+  header { background:#0b3d6b; color:#fff; padding:12px 20px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:17px; margin:0; } header small { opacity:.8; }
+  main { display:grid; grid-template-columns: minmax(0,1.5fr) minmax(320px,1fr); gap:16px; padding:16px 20px; }
+  @media (max-width:900px){ main { grid-template-columns:1fr; } }
+  .card { background:#fff; border:1px solid #dfe3e8; border-radius:10px; padding:14px; }
+  .filtros { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+  input, select, button { font:inherit; padding:7px 9px; border:1px solid #b8c0cc; border-radius:6px; background:#fff; }
+  button { cursor:pointer; } button.p { background:#0b5cad; color:#fff; border-color:#0b5cad; font-weight:600; }
+  button.ok { background:#1a7f37; color:#fff; border-color:#1a7f37; } button.no { background:#fff; color:#b42318; border-color:#b42318; }
+  table { width:100%; border-collapse:collapse; } th, td { text-align:left; padding:7px 6px; border-bottom:1px solid #eef0f3; vertical-align:top; }
+  th { font-size:12px; color:#5b6472; font-weight:600; } tr.sel, tbody tr:hover { background:#eef5ff; cursor:pointer; }
+  .chip { display:inline-block; padding:1px 8px; border-radius:20px; font-size:12px; font-weight:600; white-space:nowrap; }
+  .registrada{background:#e8eefc;color:#213f8f}.en_revision{background:#fff4d6;color:#8a5a00}.posible_duplicado{background:#fde4e1;color:#a4251a}
+  .validada{background:#e0f2e6;color:#1a6b34}.rechazada{background:#eceef1;color:#4a5361}.apoyo_asignado{background:#e6f0ff;color:#0b5cad}.apoyo_entregado{background:#d4f5dd;color:#0f5c28}
+  .alerta { background:#fff4d6; border-left:4px solid #e0a100; padding:8px 10px; border-radius:6px; margin:8px 0; }
+  .kpis { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; } .kpis span { background:#fff; border:1px solid #dfe3e8; border-radius:8px; padding:6px 10px; cursor:pointer; }
+  .kpis b { font-size:16px; margin-right:4px; }
+  .ev { font-family:ui-monospace,monospace; font-size:12px; color:#4a5361; border-bottom:1px dashed #e3e6ea; padding:4px 0; }
+  h2 { font-size:15px; margin:4px 0 10px; } h3 { font-size:13px; margin:14px 0 6px; color:#4a5361; }
+  .fila { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin:6px 0; }
+  .muted { color:#6b7480; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Registro único de comerciantes afectados</h1>
+  <small>Manizales · Pereira · Cali — Panel de operadores (datos ficticios)</small>
+</header>
+<main>
+  <section class="card">
+    <div class="kpis" id="kpis"></div>
+    <div class="filtros">
+      <input id="q" placeholder="Buscar radicado, nombre o barrio" size="28">
+      <select id="ciudad"><option value="">Todas las ciudades</option><option>Manizales</option><option>Pereira</option><option>Cali</option></select>
+      <select id="estado"><option value="">Todos los estados</option>
+        <option value="registrada">Registrada</option><option value="en_revision">En revisión</option><option value="posible_duplicado">Posible duplicado</option>
+        <option value="validada">Validada</option><option value="apoyo_asignado">Apoyo asignado</option><option value="apoyo_entregado">Apoyo entregado</option><option value="rechazada">Rechazada</option>
+      </select>
+      <button class="p" id="buscar">Buscar</button>
+    </div>
+    <table><thead><tr><th>Radicado</th><th>Ciudad</th><th>Nombre</th><th>Actividad</th><th>Fuente</th><th>Estado</th></tr></thead><tbody id="filas"></tbody></table>
+  </section>
+  <section class="card" id="detalle"><p class="muted">Seleccione un registro para ver su trazabilidad, validarlo, asignar o entregar un apoyo.</p></section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ETQ = { registrada:'Registrada', en_revision:'En revisión', posible_duplicado:'Posible duplicado', validada:'Validada', rechazada:'Rechazada', apoyo_asignado:'Apoyo asignado', apoyo_entregado:'Apoyo entregado' };
+const chip = e => `<span class="chip ${e}">${ETQ[e] || e}</span>`;
+const PROGRAMAS = { Cali:['Cali Somos Todos','Fondo Solidario Cali'], Pereira:['Bono vendedores RUVIP Pereira'], Manizales:['ARP Manizales','Auxilio de arriendo Manizales'], _:['Plan Nacional de Reactivación','Aliados privados','MinTIC Apropiación'] };
+const MONTO_SUGERIDO = { 'Bono vendedores RUVIP Pereira': 1000000, 'Auxilio de arriendo Manizales': 357000, 'MinTIC Apropiación': 0 };
+const TIPOS = ['Transferencia','Capital semilla','Kit de inventario','Formación digital'];
+let actual = null;
+
+async function api(url, opt) { const r = await fetch(url, opt); if (!r.ok) throw new Error((await r.json()).error || r.status); return r.json(); }
+async function cargar() {
+  const p = new URLSearchParams({ q: $('#q').value, ciudad: $('#ciudad').value, estado: $('#estado').value });
+  const j = await api('/api/op/comerciantes?' + p);
+  $('#kpis').innerHTML = j.conteo.map(c => `<span data-e="${c.estado}"><b>${c.n}</b>${ETQ[c.estado] || c.estado}</span>`).join('');
+  document.querySelectorAll('#kpis span').forEach(s => s.onclick = () => { $('#estado').value = s.dataset.e; cargar(); });
+  $('#filas').innerHTML = j.filas.map(f => `<tr data-id="${f.id}" class="${f.id === actual ? 'sel' : ''}"><td><b>${esc(f.radicado)}</b>${f.alerta ? ' ⚠️' : ''}${f.vigencia === 'fallecido' ? ' ✝' : ''}</td><td>${esc(f.ciudad)}</td><td>${esc(f.nombre)}</td><td>${esc(f.actividad)}</td><td class="muted">${esc(f.fuente)}</td><td>${chip(f.estado)}</td></tr>`).join('');
+  document.querySelectorAll('#filas tr').forEach(tr => tr.onclick = () => ver(Number(tr.dataset.id)));
+}
+async function ver(id) {
+  actual = id;
+  document.querySelectorAll('#filas tr').forEach(tr => tr.classList.toggle('sel', Number(tr.dataset.id) === id));
+  const { c, apoyos, eventos, posibles } = await api('/api/op/comerciantes/' + id);
+  const progs = [...(PROGRAMAS[c.ciudad] || []), ...PROGRAMAS._];
+  $('#detalle').innerHTML = `
+    <h2>${esc(c.radicado)} ${chip(c.estado)}</h2>
+    <div><b>${esc(c.nombre)}</b> · cédula terminada en ${esc(c.doc_ult4)}</div>
+    <div>Vigencia: <b>${esc(c.vigencia || 'no_verificado')}</b>${c.vigencia_fuente ? ' <span class="muted">(' + esc(c.vigencia_fuente) + ')</span>' : ''}</div>
+    <div class="muted">${esc(c.ciudad)} · ${esc(c.barrio || '')} · ${esc(c.actividad)} · ${esc(c.perdida)} · ${c.personas_cargo ?? '?'} personas a cargo · ${esc(c.enfoque)} · fuente ${esc(c.fuente)}</div>
+    ${c.alerta ? `<div class="alerta">⚠️ ${esc(c.alerta)}</div>` : ''}
+    ${posibles.length ? `<h3>Posibles duplicados</h3>` + posibles.map(p => `<div class="fila">• <b>${esc(p.radicado)}</b> ${esc(p.ciudad)} · ${esc(p.fuente)} · regla <i>${esc(p.regla.replace('_',' '))}</i> (certeza ${esc(p.certeza)}${p.similitud ? ', ' + p.similitud : ''})</div>`).join('') : ''}
+    <h3>Verificación</h3>
+    <div class="fila"><button class="ok" data-est="validada">Validar</button><button data-est="en_revision">En revisión</button><button class="no" data-est="rechazada">Rechazar</button></div>
+    <h3>Apoyos</h3>
+    ${apoyos.length ? apoyos.map(a => `<div class="fila">• <b>${esc(a.tipo)}</b> · ${esc(a.programa)} · $${(a.monto||0).toLocaleString('es-CO')} · ${a.estado === 'entregado' ? `entregado ${esc(a.fecha_entregado)} · 📄 <a href="${esc(a.comprobante_url)}" target="_blank">${esc(a.comprobante_codigo)}</a>` : `asignado <button class="ok" data-entregar="${a.id}">Registrar entrega</button>`}</div>`).join('') : '<div class="muted">Sin apoyos todavía.</div>'}
+    ${['validada','apoyo_asignado','apoyo_entregado'].includes(c.estado) ? `
+    <div class="fila"><select id="ap-prog">${progs.map(p => `<option>${p}</option>`).join('')}</select>
+      <select id="ap-tipo">${TIPOS.map(t => `<option>${t}</option>`).join('')}</select>
+      <input id="ap-monto" type="number" step="1000" value="1000000" style="width:120px"><button class="p" id="ap-asignar">Asignar apoyo</button></div>` : '<div class="muted">Valide el registro para poder asignar apoyos.</div>'}
+    <h3>Trazabilidad (bitácora encadenada)</h3>
+    ${eventos.map(e => `<div class="ev">${esc(e.ts.slice(0,16).replace('T',' '))} · <b>${esc(e.tipo)}</b> ${esc(e.detalle)} · #${esc(e.hash.slice(0,10))}</div>`).join('')}`;
+  document.querySelectorAll('[data-est]').forEach(b => b.onclick = async () => { await api(`/api/op/comerciantes/${id}/estado`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ estado: b.dataset.est }) }); await cargar(); ver(id); });
+  document.querySelectorAll('[data-entregar]').forEach(b => b.onclick = async () => { await api(`/api/op/apoyos/${b.dataset.entregar}/entregar`, { method:'POST', headers:{'Content-Type':'application/json'}, body: '{}' }); await cargar(); ver(id); });
+  const prog = $('#ap-prog');
+  if (prog) { const fija = () => { if (MONTO_SUGERIDO[prog.value] !== undefined) $('#ap-monto').value = MONTO_SUGERIDO[prog.value]; }; prog.onchange = fija; fija(); }
+  const asg = $('#ap-asignar');
+  if (asg) asg.onclick = async () => {
+    const r = await api(`/api/op/comerciantes/${id}/apoyo`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ programa: $('#ap-prog').value, tipo: $('#ap-tipo').value, monto: $('#ap-monto').value }) });
+    if (r.alerta_doble) alert('Atención: ' + r.alerta_doble);
+    await cargar(); ver(id);
+  };
+}
+$('#buscar').onclick = cargar;
+$('#q').addEventListener('keydown', e => e.key === 'Enter' && cargar());
+['#ciudad','#estado'].forEach(s => $(s).onchange = cargar);
+cargar();
+</script>
+</body>
+</html>

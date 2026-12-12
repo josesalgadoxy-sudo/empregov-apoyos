@@ -1,0 +1,17 @@
+{
+  "name": "apoyos-que-se-pueden-seguir",
+  "version": "0.1.0",
+  "description": "Bot de WhatsApp por menús + registro único, detección de duplicados, trazabilidad y tablero público de apoyos a comerciantes informales (sismo 10-ago-2026, Manizales, Pereira, Cali). Prototipo GovTech Hackathon 2026.",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node --no-warnings src/server.js",
+    "seed": "node --no-warnings scripts/seed.js",
+    "test": "node --no-warnings --test test/*.test.js",
+    "demo": "node --no-warnings scripts/seed.js && node --no-warnings src/server.js"
+  },
+  "license": "MIT"
+}

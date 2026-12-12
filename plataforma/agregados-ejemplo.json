@@ -1,0 +1,746 @@
+{
+    "actualizado": "2026-12-12T20:43:03.144Z",
+    "k_min": 5,
+    "porCiudad": [
+        {
+            "ciudad": "Manizales",
+            "registrados": 203,
+            "validados": 160,
+            "personas_con_apoyo": 83,
+            "apoyos_entregados": 95,
+            "monto_entregado": 79500000,
+            "monto_pendiente": 19500000,
+            "duplicados_detenidos": 13,
+            "reportes": 18,
+            "dias_promedio_entrega": 35.7,
+            "cobertura": 40.9
+        },
+        {
+            "ciudad": "Pereira",
+            "registrados": 254,
+            "validados": 231,
+            "personas_con_apoyo": 143,
+            "apoyos_entregados": 165,
+            "monto_entregado": 149150000,
+            "monto_pendiente": 34050000,
+            "duplicados_detenidos": 24,
+            "reportes": 13,
+            "dias_promedio_entrega": 36.1,
+            "cobertura": 56.3
+        },
+        {
+            "ciudad": "Cali",
+            "registrados": 457,
+            "validados": 385,
+            "personas_con_apoyo": 216,
+            "apoyos_entregados": 237,
+            "monto_entregado": 188250000,
+            "monto_pendiente": 56300000,
+            "duplicados_detenidos": 38,
+            "reportes": 39,
+            "dias_promedio_entrega": 34.7,
+            "cobertura": 47.3
+        }
+    ],
+    "porPrograma": [
+        {
+            "ciudad": "Cali",
+            "programa": "Fondo Solidario Cali",
+            "tipo": "Kit de inventario",
+            "n": 88,
+            "monto": 106300000
+        },
+        {
+            "ciudad": "Pereira",
+            "programa": "Reapertura Pereira",
+            "tipo": "Capital semilla",
+            "n": 56,
+            "monto": 83500000
+        },
+        {
+            "ciudad": "Cali",
+            "programa": "Fondo Solidario Cali",
+            "tipo": "Transferencia",
+            "n": 76,
+            "monto": 59550000
+        },
+        {
+            "ciudad": "Pereira",
+            "programa": "Reapertura Pereira",
+            "tipo": "Kit de inventario",
+            "n": 59,
+            "monto": 52750000
+        },
+        {
+            "ciudad": "Manizales",
+            "programa": "Reapertura Manizales",
+            "tipo": "Capital semilla",
+            "n": 30,
+            "monto": 44600000
+        },
+        {
+            "ciudad": "Manizales",
+            "programa": "Reapertura Manizales",
+            "tipo": "Transferencia",
+            "n": 33,
+            "monto": 22950000
+        },
+        {
+            "ciudad": "Cali",
+            "programa": "Plan Nacional de Reactivación",
+            "tipo": "Transferencia",
+            "n": 15,
+            "monto": 15000000
+        },
+        {
+            "ciudad": "Pereira",
+            "programa": "Plan Nacional de Reactivación",
+            "tipo": "Transferencia",
+            "n": 10,
+            "monto": 9950000
+        },
+        {
+            "ciudad": "Manizales",
+            "programa": "Plan Nacional de Reactivación",
+            "tipo": "Transferencia",
+            "n": 9,
+            "monto": 9000000
+        },
+        {
+            "ciudad": "Cali",
+            "programa": "Aliados privados",
+            "tipo": "Kit de inventario",
+            "n": 12,
+            "monto": 7400000
+        },
+        {
+            "ciudad": "Manizales",
+            "programa": "Aliados privados",
+            "tipo": "Kit de inventario",
+            "n": 5,
+            "monto": 2950000
+        },
+        {
+            "ciudad": "Pereira",
+            "programa": "Aliados privados",
+            "tipo": "Kit de inventario",
+            "n": 5,
+            "monto": 2950000
+        },
+        {
+            "ciudad": "Cali",
+            "programa": "MinTIC Apropiación",
+            "tipo": "Formación digital",
+            "n": 46,
+            "monto": 0
+        },
+        {
+            "ciudad": "Manizales",
+            "programa": "MinTIC Apropiación",
+            "tipo": "Formación digital",
+            "n": 18,
+            "monto": 0
+        },
+        {
+            "ciudad": "Pereira",
+            "programa": "MinTIC Apropiación",
+            "tipo": "Formación digital",
+            "n": 35,
+            "monto": 0
+        }
+    ],
+    "porMes": [
+        {
+            "mes": "2026-08",
+            "ciudad": "Cali",
+            "n": 1,
+            "monto": 750000
+        },
+        {
+            "mes": "2026-08",
+            "ciudad": "Manizales",
+            "n": 2,
+            "monto": 1250000
+        },
+        {
+            "mes": "2026-09",
+            "ciudad": "Cali",
+            "n": 63,
+            "monto": 53850000
+        },
+        {
+            "mes": "2026-09",
+            "ciudad": "Manizales",
+            "n": 31,
+            "monto": 27700000
+        },
+        {
+            "mes": "2026-09",
+            "ciudad": "Pereira",
+            "n": 43,
+            "monto": 46600000
+        },
+        {
+            "mes": "2026-10",
+            "ciudad": "Cali",
+            "n": 94,
+            "monto": 79000000
+        },
+        {
+            "mes": "2026-10",
+            "ciudad": "Manizales",
+            "n": 36,
+            "monto": 25500000
+        },
+        {
+            "mes": "2026-10",
+            "ciudad": "Pereira",
+            "n": 68,
+            "monto": 57100000
+        },
+        {
+            "mes": "2026-11",
+            "ciudad": "Cali",
+            "n": 62,
+            "monto": 43950000
+        },
+        {
+            "mes": "2026-11",
+            "ciudad": "Manizales",
+            "n": 22,
+            "monto": 19800000
+        },
+        {
+            "mes": "2026-11",
+            "ciudad": "Pereira",
+            "n": 41,
+            "monto": 33600000
+        },
+        {
+            "mes": "2026-12",
+            "ciudad": "Cali",
+            "n": 17,
+            "monto": 10700000
+        },
+        {
+            "mes": "2026-12",
+            "ciudad": "Manizales",
+            "n": 4,
+            "monto": 5250000
+        },
+        {
+            "mes": "2026-12",
+            "ciudad": "Pereira",
+            "n": 13,
+            "monto": 11850000
+        }
+    ],
+    "porSemana": [
+        {
+            "semana": "2026-34",
+            "desde": "2026-08-30",
+            "ciudad": "Cali",
+            "n": 1,
+            "monto": 750000
+        },
+        {
+            "semana": "2026-34",
+            "desde": "2026-08-26",
+            "ciudad": "Manizales",
+            "n": 1,
+            "monto": 600000
+        },
+        {
+            "semana": "2026-35",
+            "desde": "2026-09-04",
+            "ciudad": "Cali",
+            "n": 5,
+            "monto": 5500000
+        },
+        {
+            "semana": "2026-35",
+            "desde": "2026-08-31",
+            "ciudad": "Manizales",
+            "n": 4,
+            "monto": 3750000
+        },
+        {
+            "semana": "2026-35",
+            "desde": "2026-09-06",
+            "ciudad": "Pereira",
+            "n": 1,
+            "monto": 1500000
+        },
+        {
+            "semana": "2026-36",
+            "desde": "2026-09-08",
+            "ciudad": "Cali",
+            "n": 14,
+            "monto": 11400000
+        },
+        {
+            "semana": "2026-36",
+            "desde": "2026-09-09",
+            "ciudad": "Manizales",
+            "n": 8,
+            "monto": 7500000
+        },
+        {
+            "semana": "2026-36",
+            "desde": "2026-09-07",
+            "ciudad": "Pereira",
+            "n": 7,
+            "monto": 8300000
+        },
+        {
+            "semana": "2026-37",
+            "desde": "2026-09-15",
+            "ciudad": "Cali",
+            "n": 15,
+            "monto": 12450000
+        },
+        {
+            "semana": "2026-37",
+            "desde": "2026-09-14",
+            "ciudad": "Manizales",
+            "n": 7,
+            "monto": 5000000
+        },
+        {
+            "semana": "2026-37",
+            "desde": "2026-09-14",
+            "ciudad": "Pereira",
+            "n": 16,
+            "monto": 17500000
+        },
+        {
+            "semana": "2026-38",
+            "desde": "2026-09-21",
+            "ciudad": "Cali",
+            "n": 20,
+            "monto": 17350000
+        },
+        {
+            "semana": "2026-38",
+            "desde": "2026-09-21",
+            "ciudad": "Manizales",
+            "n": 12,
+            "monto": 11000000
+        },
+        {
+            "semana": "2026-38",
+            "desde": "2026-09-21",
+            "ciudad": "Pereira",
+            "n": 13,
+            "monto": 12550000
+        },
+        {
+            "semana": "2026-39",
+            "desde": "2026-09-28",
+            "ciudad": "Cali",
+            "n": 22,
+            "monto": 18100000
+        },
+        {
+            "semana": "2026-39",
+            "desde": "2026-09-30",
+            "ciudad": "Manizales",
+            "n": 8,
+            "monto": 7550000
+        },
+        {
+            "semana": "2026-39",
+            "desde": "2026-09-28",
+            "ciudad": "Pereira",
+            "n": 13,
+            "monto": 11900000
+        },
+        {
+            "semana": "2026-40",
+            "desde": "2026-10-05",
+            "ciudad": "Cali",
+            "n": 21,
+            "monto": 16650000
+        },
+        {
+            "semana": "2026-40",
+            "desde": "2026-10-05",
+            "ciudad": "Manizales",
+            "n": 7,
+            "monto": 3600000
+        },
+        {
+            "semana": "2026-40",
+            "desde": "2026-10-05",
+            "ciudad": "Pereira",
+            "n": 16,
+            "monto": 19550000
+        },
+        {
+            "semana": "2026-41",
+            "desde": "2026-10-12",
+            "ciudad": "Cali",
+            "n": 25,
+            "monto": 21550000
+        },
+        {
+            "semana": "2026-41",
+            "desde": "2026-10-13",
+            "ciudad": "Manizales",
+            "n": 5,
+            "monto": 2850000
+        },
+        {
+            "semana": "2026-41",
+            "desde": "2026-10-12",
+            "ciudad": "Pereira",
+            "n": 18,
+            "monto": 11950000
+        },
+        {
+            "semana": "2026-42",
+            "desde": "2026-10-20",
+            "ciudad": "Cali",
+            "n": 18,
+            "monto": 13650000
+        },
+        {
+            "semana": "2026-42",
+            "desde": "2026-10-21",
+            "ciudad": "Manizales",
+            "n": 7,
+            "monto": 5700000
+        },
+        {
+            "semana": "2026-42",
+            "desde": "2026-10-19",
+            "ciudad": "Pereira",
+            "n": 20,
+            "monto": 14500000
+        },
+        {
+            "semana": "2026-43",
+            "desde": "2026-10-26",
+            "ciudad": "Cali",
+            "n": 19,
+            "monto": 17900000
+        },
+        {
+            "semana": "2026-43",
+            "desde": "2026-10-26",
+            "ciudad": "Manizales",
+            "n": 11,
+            "monto": 7650000
+        },
+        {
+            "semana": "2026-43",
+            "desde": "2026-10-26",
+            "ciudad": "Pereira",
+            "n": 8,
+            "monto": 5950000
+        },
+        {
+            "semana": "2026-44",
+            "desde": "2026-11-02",
+            "ciudad": "Cali",
+            "n": 17,
+            "monto": 14100000
+        },
+        {
+            "semana": "2026-44",
+            "desde": "2026-11-02",
+            "ciudad": "Manizales",
+            "n": 5,
+            "monto": 6350000
+        },
+        {
+            "semana": "2026-44",
+            "desde": "2026-11-03",
+            "ciudad": "Pereira",
+            "n": 11,
+            "monto": 8450000
+        },
+        {
+            "semana": "2026-45",
+            "desde": "2026-11-09",
+            "ciudad": "Cali",
+            "n": 8,
+            "monto": 5650000
+        },
+        {
+            "semana": "2026-45",
+            "desde": "2026-11-09",
+            "ciudad": "Manizales",
+            "n": 6,
+            "monto": 2450000
+        },
+        {
+            "semana": "2026-45",
+            "desde": "2026-11-09",
+            "ciudad": "Pereira",
+            "n": 7,
+            "monto": 9000000
+        },
+        {
+            "semana": "2026-46",
+            "desde": "2026-11-16",
+            "ciudad": "Cali",
+            "n": 18,
+            "monto": 10550000
+        },
+        {
+            "semana": "2026-46",
+            "desde": "2026-11-21",
+            "ciudad": "Manizales",
+            "n": 4,
+            "monto": 3600000
+        },
+        {
+            "semana": "2026-46",
+            "desde": "2026-11-16",
+            "ciudad": "Pereira",
+            "n": 12,
+            "monto": 10000000
+        },
+        {
+            "semana": "2026-47",
+            "desde": "2026-11-23",
+            "ciudad": "Cali",
+            "n": 16,
+            "monto": 10800000
+        },
+        {
+            "semana": "2026-47",
+            "desde": "2026-11-23",
+            "ciudad": "Manizales",
+            "n": 6,
+            "monto": 6650000
+        },
+        {
+            "semana": "2026-47",
+            "desde": "2026-11-25",
+            "ciudad": "Pereira",
+            "n": 8,
+            "monto": 4250000
+        },
+        {
+            "semana": "2026-48",
+            "desde": "2026-11-30",
+            "ciudad": "Cali",
+            "n": 12,
+            "monto": 7500000
+        },
+        {
+            "semana": "2026-48",
+            "desde": "2026-12-03",
+            "ciudad": "Manizales",
+            "n": 1,
+            "monto": 1500000
+        },
+        {
+            "semana": "2026-48",
+            "desde": "2026-11-30",
+            "ciudad": "Pereira",
+            "n": 13,
+            "monto": 12900000
+        },
+        {
+            "semana": "2026-49",
+            "desde": "2026-12-08",
+            "ciudad": "Cali",
+            "n": 6,
+            "monto": 4350000
+        },
+        {
+            "semana": "2026-49",
+            "desde": "2026-12-08",
+            "ciudad": "Manizales",
+            "n": 3,
+            "monto": 3750000
+        },
+        {
+            "semana": "2026-49",
+            "desde": "2026-12-11",
+            "ciudad": "Pereira",
+            "n": 2,
+            "monto": 850000
+        }
+    ],
+    "porActividad": [
+        {
+            "actividad": "Vendedor estacionario",
+            "registrados": 220,
+            "con_apoyo": 95
+        },
+        {
+            "actividad": "Vendedor ambulante",
+            "registrados": 209,
+            "con_apoyo": 95
+        },
+        {
+            "actividad": "Venta de comida",
+            "registrados": 202,
+            "con_apoyo": 98
+        },
+        {
+            "actividad": "Otro oficio",
+            "registrados": 109,
+            "con_apoyo": 53
+        },
+        {
+            "actividad": "Tienda o microcomercio",
+            "registrados": 89,
+            "con_apoyo": 40
+        },
+        {
+            "actividad": "Emprendimiento en casa",
+            "registrados": 85,
+            "con_apoyo": 37
+        }
+    ],
+    "porEnfoque": [
+        {
+            "enfoque": "Ninguno",
+            "registrados": 275,
+            "con_apoyo": 135
+        },
+        {
+            "enfoque": "Mujer cabeza de hogar",
+            "registrados": 217,
+            "con_apoyo": 103
+        },
+        {
+            "enfoque": "Persona mayor",
+            "registrados": 119,
+            "con_apoyo": 53
+        },
+        {
+            "enfoque": "Persona con discapacidad",
+            "registrados": 102,
+            "con_apoyo": 36
+        },
+        {
+            "enfoque": "Joven (18 a 28)",
+            "registrados": 101,
+            "con_apoyo": 46
+        },
+        {
+            "enfoque": "Comunidad étnica",
+            "registrados": 100,
+            "con_apoyo": 45
+        }
+    ],
+    "porFuente": [
+        {
+            "fuente": "whatsapp",
+            "n": 522
+        },
+        {
+            "fuente": "censo_cali_fuae",
+            "n": 247
+        },
+        {
+            "fuente": "censo_pereira",
+            "n": 131
+        },
+        {
+            "fuente": "censo_manizales",
+            "n": 89
+        }
+    ],
+    "embudo": {
+        "registrados": 914,
+        "validados": 776,
+        "asignados": 544,
+        "entregados": 418
+    },
+    "reportes": [
+        {
+            "ciudad": "Cali",
+            "tipo": "Entrega incompleta",
+            "n": 9
+        },
+        {
+            "ciudad": "Cali",
+            "tipo": "Otro",
+            "n": 9
+        },
+        {
+            "ciudad": "Cali",
+            "tipo": "Alguien no afectado recibió",
+            "n": 8
+        },
+        {
+            "ciudad": "Cali",
+            "tipo": "Me cobraron por inscribirme",
+            "n": 8
+        },
+        {
+            "ciudad": "Manizales",
+            "tipo": "Otro",
+            "n": 6
+        },
+        {
+            "ciudad": "Cali",
+            "tipo": "Pagué y no me llegó",
+            "n": 5
+        },
+        {
+            "ciudad": "Manizales",
+            "tipo": "Me cobraron por inscribirme",
+            "n": 5
+        },
+        {
+            "ciudad": "Manizales",
+            "tipo": "Alguien no afectado recibió",
+            "n": 4
+        },
+        {
+            "ciudad": "Pereira",
+            "tipo": "Me cobraron por inscribirme",
+            "n": 4
+        },
+        {
+            "ciudad": "Pereira",
+            "tipo": "Otro",
+            "n": 3
+        },
+        {
+            "ciudad": "Pereira",
+            "tipo": "Pagué y no me llegó",
+            "n": 3
+        },
+        {
+            "ciudad": "Manizales",
+            "tipo": "Pagué y no me llegó",
+            "n": 2
+        },
+        {
+            "ciudad": "Pereira",
+            "tipo": "Alguien no afectado recibió",
+            "n": 2
+        },
+        {
+            "ciudad": "Manizales",
+            "tipo": "Entrega incompleta",
+            "n": 1
+        },
+        {
+            "ciudad": "Pereira",
+            "tipo": "Entrega incompleta",
+            "n": 1
+        }
+    ],
+    "duplicadosPorRegla": {
+        "misma_cedula_otra_ciudad": 21,
+        "misma_cedula_misma_ciudad": 54,
+        "en_revision_por_similitud": 17
+    },
+    "monto_evitado_estimado": 62912475,
+    "bitacora": {
+        "ok": true,
+        "eventos": 3153,
+        "ultimo_hash": "b5ddf4fcd3657a046004f972d762c9ae2f314691e95b8678cc11a462949b6791"
+    },
+    "contexto": null
+}

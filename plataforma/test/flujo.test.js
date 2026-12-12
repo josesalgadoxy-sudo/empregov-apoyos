@@ -1,0 +1,89 @@
+const test = require('node:test');
+const assert = require('node:assert');
+process.env.DB_PATH = require('node:path').join(require('node:os').tmpdir(), `apoyos-test-${process.pid}.db`);
+const store = require('../src/db');
+const bot = require('../src/bot/flujo');
+
+const hablar = (tel, ...textos) => textos.map(t => bot.procesar({ usuario: 'u' + tel, telefono: tel, texto: t })).pop();
+const todo = r => r.map(m => m.cuerpo).join('\n');
+
+test('registro completo por WhatsApp con números y botones', () => {
+  hablar('3001112233', 'hola', '4', 'si', '3', 'Ana Prueba Ficticia', '1012345678', '2', 'p_2', 'Comuna 20', '4', '1');
+  const r = hablar('3001112233', 'ok');
+  assert.match(todo(r), /Quedó registrado/);
+  const rad = todo(r).match(/\*(CLO-[A-Z0-9]{5})\*/)[1];
+  const c = store.consultarPorRadicado(rad).c;
+  assert.equal(c.ciudad, 'Cali');
+  assert.equal(c.actividad, 'Vendedor estacionario');
+  assert.equal(c.enfoque, 'Mujer cabeza de hogar');
+  assert.notEqual(c.doc_hash, '1012345678'); // la cédula no se guarda en claro
+  assert.equal(store.descifrar(c.tel_cifrado), '3001112233');
+});
+
+test('misma cédula desde otro teléfono: el bot no deja registrar de nuevo', () => {
+  const r = hablar('3109998877', 'hola', '4', 'si', '1', 'Ana Prueba F', '1012345678');
+  assert.match(todo(r), /ya está registrada/);
+});
+
+test('duplicado entre fuentes (censo de otra ciudad) queda marcado', () => {
+  const r = store.crearComerciante({ ciudad: 'Pereira', nombre: 'Ana Prueba Ficticia', cedula: '1012345678', actividad: 'Otro oficio', perdida: 'x', fuente: 'censo_pereira' });
+  assert.equal(r.estado, 'posible_duplicado');
+});
+
+test('consulta, entrega y comprobante', () => {
+  const c = store.db.prepare("SELECT * FROM comerciantes WHERE fuente='whatsapp'").get();
+  store.cambiarEstado(c.id, 'validada');
+  const ap = store.asignarApoyo(c.id, { programa: 'Fondo Solidario Cali', tipo: 'Transferencia', monto: 800000 });
+  store.entregarApoyo(ap.id, 'op');
+  // Mismo teléfono del registro: responde directo con la cédula
+  const r = hablar('3001112233', 'menu', '1', '1012345678');
+  assert.match(todo(r), /Apoyos ENTREGADOS/);
+  assert.match(todo(r), /Comprobante FSC-\d+/);
+  assert.match(todo(r), /más de un censo/); // también está en el censo de Pereira
+  // Otro teléfono: exige el nombre
+  const r2 = hablar('3000000000', 'menu', '1', '1012345678', 'Pedro Gomez');
+  assert.match(todo(r2), /no coincide/);
+  const r3 = hablar('3000000000', 'Ana Prueba');
+  assert.match(todo(r3), /Transferencia por \$800\.000/);
+  // Cédula que no está en ningún censo
+  const r4 = hablar('3000000000', 'menu', '1', '99887766');
+  assert.match(todo(r4), /No encontramos esa cédula/);
+});
+
+test('reporte anónimo y cifras', () => {
+  const r = hablar('3005556666', 'menu', '2', '2', '1', 'Me pidieron 50 mil para inscribirme');
+  assert.match(todo(r), /REP-/);
+  const r2 = hablar('3005556666', '3', 'Cali');
+  assert.match(todo(r2), /1 ya recibieron apoyo/);
+});
+
+test('bitácora encadenada detecta alteraciones', () => {
+  assert.equal(store.verificarBitacora().ok, true);
+  store.db.prepare("UPDATE bitacora SET detalle = '{\"monto\":1}' WHERE tipo = 'apoyo_entregado'").run();
+  assert.equal(store.verificarBitacora().ok, false);
+});
+
+test('similitud de nombres', () => {
+  assert.ok(store.similitud('José Gómez Rojas', 'Jose Gomez Roja') > 0.88);
+  assert.ok(store.similitud('José Gómez Rojas', 'María López Díaz') < 0.5);
+});
+
+test('cruce interno: misma cédula con otro nombre y otro teléfono, teléfono con varias cédulas', () => {
+  const a = store.crearComerciante({ ciudad: 'Cali', nombre: 'Pedro Prueba Uno', cedula: '1099000001', telefono: '3150000001', actividad: 'Otro oficio', perdida: 'x', fuente: 'censo_cali_fuae' });
+  assert.equal(a.alerta, null);
+  const b = store.crearComerciante({ ciudad: 'Cali', nombre: 'Rosa Distinta Nombre', cedula: '1099000001', telefono: '3150000002', actividad: 'Otro oficio', perdida: 'x', fuente: 'censo_cali_fuae' });
+  assert.match(b.alerta, /otro nombre/);
+  assert.match(b.alerta, /otro teléfono/);
+  const c = store.crearComerciante({ ciudad: 'Cali', nombre: 'Tercera Persona Ficticia', cedula: '1099000003', telefono: '3150000001', actividad: 'Venta de comida', perdida: 'x', fuente: 'censo_cali_fuae' });
+  assert.match(c.alerta, /teléfono está asociado a otra cédula/);
+  const t = require('../src/publico').trazabilidad();
+  assert.ok(!JSON.stringify(t).includes('RU-'));
+  assert.ok('telefono_varias_cedulas' in t.total.alertas && 'cedula_nombre_distinto' in t.total.alertas);
+});
+
+test('supresión de celdas pequeñas con supresión complementaria', () => {
+  const { supGrupo } = require('../src/publico');
+  assert.deepEqual(supGrupo([3, 40, 12, 0]), ['<5', 40, 'oculto', 0]);
+  assert.deepEqual(supGrupo([3, 2, 40]), ['<5', '<5', 40]);
+  assert.deepEqual(supGrupo([30, 40]), [30, 40]);
+});
