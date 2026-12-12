@@ -37,9 +37,18 @@ docs/         Documentación del reto, decisiones, privacidad, cruce, fuentes y 
 - [Cruce de cédula, teléfono y nombre](docs/cruce-y-alertas.md)
 - [Privacidad y supresión de grupos menores de 5](docs/privacidad.md)
 - [Cifras reales y fuentes](docs/fuentes.md)
+- [Fuentes de Croma y cruces de información](docs/fuentes-y-cruces-croma.md): método del equipo con DANE, SECOP II, datos.gov.co y páginas oficiales
 - [Decisiones del equipo](docs/decisiones.md)
 - [Estado y pendientes](docs/estado.md)
 - [Esquema de datos y API](plataforma/ESQUEMA.md)
+
+## Entregables del reto
+
+| Entregable | Estado |
+| --- | --- |
+| Video de pitch y demo (1 a 1,5 min) | Pendiente |
+| Publicación en LinkedIn o X | Pendiente |
+| Repositorio en GitHub (opcional) | Este repositorio |
 
 ## Cómo correrlo
 
