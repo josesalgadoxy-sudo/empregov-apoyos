@@ -11,6 +11,9 @@ function conNumeros(cuerpo, opciones) {
 }
 
 function aPayload(to, m) {
+  if (m.tipo === 'documento') {
+    return { messaging_product: 'whatsapp', to, type: 'document', document: { link: m.url, filename: m.nombre, caption: corta(m.cuerpo, 1024) } };
+  }
   if (m.tipo === 'botones' && m.opciones.length <= 3) {
     return {
       messaging_product: 'whatsapp', to, type: 'interactive',
