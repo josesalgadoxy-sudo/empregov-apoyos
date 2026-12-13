@@ -104,3 +104,14 @@ test('supresión de celdas pequeñas con supresión complementaria', () => {
   assert.deepEqual(supGrupo([3, 2, 40]), ['<5', '<5', 40]);
   assert.deepEqual(supGrupo([30, 40]), [30, 40]);
 });
+
+test('trazabilidad cuenta confirmaciones del paso 5 con supresión', () => {
+  const t = require('../src/publico').trazabilidad();
+  for (const c of t.ciudades) {
+    assert.ok('confirmo_recibido' in c && 'dice_no_recibido' in c);
+    for (const p of c.programas) assert.ok('dice_no_recibido' in p);
+  }
+  assert.ok(typeof t.total.confirmo_recibido === 'number' && t.total.confirmo_recibido >= 1);
+  const cali = t.ciudades.find(c => c.ciudad === 'Cali');
+  assert.ok(['<5', 'oculto', 0].includes(cali.confirmo_recibido) || cali.confirmo_recibido >= 5);
+});
