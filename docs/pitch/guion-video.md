@@ -1,43 +1,50 @@
 # Guion del video: pitch y demo (1 min 20 s)
 
-Reto "Apoyos que se pueden seguir" · GovTech Hackathon 2026 · equipo EmpreGov
+Reto "Apoyos que se pueden seguir" · GovTech Hackathon 2026 · equipo EmpreGov · producto: **Colombia Solidaria**
 
-**Formato:** horizontal 16:9, voz en off de Jose, subtítulos quemados (mucha gente ve sin sonido). Unas 200 palabras de narración a ritmo tranquilo dan entre 75 y 85 segundos.
+**Base lista:** [demo-colombia-solidaria.mp4](demo-colombia-solidaria.mp4) (1 min 20 s, sin audio, 1440×900). Es la grabación de la web pública con rótulos ya puestos. Falta grabar la voz encima y, si se quiere, intercalar el bot de WhatsApp (toma 4).
 
-**Regla de honestidad:** cada vez que salga una persona o el tablero de trazabilidad, en pantalla va el rótulo **"Datos de demostración: persona inventada"**. Las cifras del tablero de perfiles son reales y se dice la fuente.
+**Regla de honestidad:** las cifras de ayudas y los contratos son reales y tienen fuente. **Las personas que se consultan por cédula son ficticias** (Luz Marina, cédula 1088000001). El video lo dice en voz y en rótulo.
 
-| # | Tiempo | Qué se ve (toma) | Qué se dice (voz en off) | Rótulo en pantalla |
+| # | Tiempo | Qué se ve | Voz en off | Rótulo |
 | --- | --- | --- | --- | --- |
-| 1 | 0:00–0:10 | Primer plano del celular con WhatsApp abierto. Fondo: un puesto callejero (foto propia o de banco libre, sin caras). | "El 10 de agosto un sismo golpeó a Manizales, Pereira y Cali. Luz Marina vende en el centro de Pereira y quedó en el censo de vendedores informales. Su pregunta es simple: ¿ya me pagaron?" | "Luz Marina es un personaje de demostración" |
-| 2 | 0:10–0:22 | Tablero de perfiles, pestaña "Quiero vigilar el dinero" (captura 05). Zoom al titular. | "Hoy esa respuesta no existe en ningún lado. Juntamos las cifras oficiales, la mayoría con Croma: al menos 23.706 hogares damnificados ya cobraron el apoyo nacional. Pero de los 4.020 vendedores informales de Pereira, nadie ha publicado cuántos cobraron." | "Fuentes: Alcaldía de Cali (30-nov), Alcaldía de Pereira (7-oct y 10-sep)" |
-| 3 | 0:22–0:40 | Grabación de pantalla del bot (capturas 01 y 02): escribe "hola", toca 1, escribe la cédula, el bot pide nombre, responde "Apoyos ENTREGADOS" con el enlace al comprobante. | "Por eso hicimos un bot de WhatsApp por menús, sin apps ni contraseñas. Luz Marina escribe su cédula y el bot le dice si su apoyo fue entregado, cuándo y dónde, con el enlace al comprobante oficial. Nosotros no generamos recibos: los emite la entidad." | "WhatsApp: +1 555 630 2013 (número de prueba de Meta)" |
-| 4 | 0:40–0:50 | Bot con cédula que no aparece (capturas 04 y 04b): "Enviar solicitud". | "Si no aparece en el censo, el bot no la deja sola: arma una solicitud de inclusión con los campos del Registro Único de Damnificados y la dirige a su alcaldía." | "Solicitud, no inscripción" |
-| 5 | 0:50–1:03 | Tablero de trazabilidad (captura 09) y luego perfil "Entidad de control", Pereira (captura 06), con el paso 3 "Por aclarar" resaltado. | "Detrás, cruzamos cédula, teléfono y nombre para detectar duplicados y fallecidos, y seguimos cada apoyo en cinco pasos: anuncio, lista, contrato, dinero entregado y confirmación del damnificado. Así salen cosas como un contrato del operador que figura por cero pesos en SECOP." | Sobre la trazabilidad: "Datos de demostración". Sobre control: "Dato real: SECOP II" |
-| 6 | 1:03–1:12 | Perfil "Quiero saber de mi ayuda" (captura 07) en un celular y una laptop lado a lado. | "Tres miradas, un mismo dato: el ciudadano veedor, la entidad de control y el damnificado. Todo agregado, sin datos personales, conforme a la Ley 1581." | "Cédula convertida en hash · grupos menores de 5 suprimidos" |
-| 7 | 1:12–1:20 | Pantalla final: logo/nombre EmpreGov, enlace al repositorio y número de WhatsApp. | "EmpreGov: apoyos que se pueden seguir. Que cada peso del sismo llegue, y que se pueda ver." | "github.com/josesalgadoxy-sudo/empregov-apoyos" |
+| 1 | 0:00–0:08 | Panel institucional: 53.932 registrados, al menos 23.706 entregadas (44 %). | "Después del sismo del 10 de agosto, Cali y Pereira tienen 53.932 hogares en sus listas de damnificados. Según las propias alcaldías, al menos 23.706 ya cobraron. ¿Y los demás?" | "Cifras oficiales con fuente · Alcaldías de Cali y Pereira" |
+| 2 | 0:08–0:20 | Se escribe la cédula 1088000001 y aparece la línea de tiempo de 5 pasos. | "Colombia Solidaria sigue cada ayuda en cinco pasos: registro, validación, asignación, entrega y verificación. Se consulta solo con la cédula, una a la vez. Luz Marina, una persona ficticia de la demo, ya recibió su millón de pesos; falta que ella lo confirme." | "Demostración: personas ficticias" → "Luz Marina (persona ficticia): 4 de 5 pasos" |
+| 3 | 0:20–0:27 | Vista "Así lo ve el damnificado en su celular". | "Y ella ve exactamente lo mismo en su celular." | (ninguno) |
+| 4 | opcional, 5 s | Bot de WhatsApp (capturas `b02-cinco-pasos.png` y `b03-confirma.png`, o grabación del WhatsApp real). | "O por WhatsApp, donde el bot le muestra los mismos cinco pasos y le pregunta: ¿ya la recibió?" | "WhatsApp +1 555 630 2013 (número de prueba)" |
+| 5 | 0:27–0:34 | Ruta del dinero: contratos de los operadores en SECOP II. | "Con Croma seguimos la ruta del dinero: los contratos de los operadores en SECOP II. El de Pereira para vendedores informales figura por cero pesos. No prueba nada malo, pero alguien lo tiene que aclarar." | "Contratos reales en SECOP II, consultados con Croma" |
+| 6 | 0:34–0:53 | Veeduría (preguntas con gráfico) y Entidad de control, Pereira, con los 5 pasos por ayuda. | "El ciudadano veedor tiene preguntas frecuentes con su gráfico y su fuente. La entidad de control ve, ciudad por ciudad, en qué paso se queda cada ayuda." | "Veeduría" · "Entidad de control: cada ayuda en 5 pasos" |
+| 7 | 0:53–1:12 | Celular: Mi ayuda, ¿Puedo recibir un apoyo? y Derecho de petición. | "Y si alguien no aparece en el censo, no lo dejamos solo: le decimos qué apoyos hay en su ciudad y le armamos un derecho de petición para su alcaldía, que radica él mismo. En WhatsApp se lo entregamos en Word, con los canales para radicarlo." | (ninguno) |
+| 8 | 1:12–1:20 | Cierre sobre el celular o tarjeta final con el enlace. | "Colombia Solidaria, de EmpreGov: ayudas que se pueden seguir, de la lista a la entrega, sin publicar un solo dato personal." | "github.com/josesalgadoxy-sudo/empregov-apoyos" |
 
-## Cómo grabarlo rápido
+Son unas 210 palabras: a ritmo tranquilo caben en 1 min 20 s. Si se agrega la toma 4, el video queda en 1 min 25 s, dentro del límite de 1,5 min.
 
-1. **Grabación de pantalla:** en Windows, `Win + Alt + R` (Xbox Game Bar) graba la ventana activa. En el celular, la grabación de pantalla nativa.
-2. **Bot:** lo más confiable es grabar el WhatsApp real desde un número autorizado. Si el túnel o el token fallan, use el simulador en `/simulador` con el teléfono `3005550101` y la cédula `1088000001` (nombre "Luz Ospina"); para la cédula que no aparece, teléfono `3009998877` y cédula `1088999999`.
-3. **Si no hay nada en vivo:** arme el video solo con las capturas de `docs/capturas/respaldo/` y un zoom lento (efecto Ken Burns) en Clipchamp, que viene gratis en Windows.
-4. **Voz:** grábela aparte con el celular en un cuarto sin eco y péguela encima. Lea el texto de la columna central; si pasa de 1:30, quite la toma 6.
-5. **Subtítulos:** Clipchamp los genera solos en español (Subtítulos automáticos). Revise "RUVIP", "Croma" y "SECOP".
+## Cómo terminarlo
 
-## Respaldo para el jurado
+1. Abrir `demo-colombia-solidaria.mp4` en Clipchamp (viene gratis con Windows).
+2. Grabar la voz con el celular en un cuarto sin eco, leyendo la columna "Voz en off", e importarla.
+3. Opcional: intercalar en 0:27 las capturas del bot (`docs/capturas/respaldo/b02-cinco-pasos.png` y `b03-confirma.png`), 2,5 s cada una.
+4. Agregar una tarjeta final de 3 s con el enlace al repositorio.
+5. Subtítulos automáticos en español; revisar "Croma", "SECOP", "RUVIP".
+6. Exportar en 1080p.
 
-Si el túnel se cae durante la evaluación, todas las pantallas están en [docs/capturas/respaldo/](../capturas/respaldo/), tomadas el 13-dic-2026 con la plataforma corriendo y los datos de demostración cargados.
+## Respaldo si el túnel se cae
+
+La web pública no depende del PC: https://claude.ai/artifact/HCnmL5oFudVCDH7w9CX4vA. El bot sí. Todas las pantallas están en [docs/capturas/respaldo/](../capturas/respaldo/), tomadas el 13-dic-2026:
 
 | Archivo | Qué muestra |
 | --- | --- |
-| `01-bot-menu.png` | Menú del bot |
-| `02-bot-luz-marina-entregado.png` | Consulta de Luz Marina (persona inventada): apoyo entregado con enlace al comprobante simulado |
-| `03-bot-cifras-oficiales.png` | Opción 3: cifras oficiales de la ciudad |
-| `04-bot-cedula-no-encontrada.png` | Cédula que no está en los censos |
-| `04b-bot-solicitud-inclusion.png` | Inicio de la solicitud de inclusión (autorización Ley 1581) |
-| `05-tablero-veeduria.png` | Perfil veedor: 8 preguntas frecuentes con gráfico y fuente (cifras reales) |
-| `06-tablero-control-pereira.png` | Perfil entidad de control, Pereira: flujo de 5 pasos (cifras reales) |
-| `07-tablero-cedula-encontrada.png` | Perfil damnificado: cédula encontrada (banco inventado) |
-| `08-tablero-cedula-no-encontrada.png` | Perfil damnificado: cédula no encontrada, salida al bot |
-| `09-trazabilidad.png` | Trazabilidad del registro único (datos de demostración, ~1.000 personas ficticias) |
-| `10-tablero-publico.png` | Tablero público con cifras reales y fuentes |
+| `w01-panel.png` | Panel institucional con cifras oficiales |
+| `w02-traza-luz.png`, `w03-timeline.png` | Consulta por cédula de Luz Marina (ficticia) y línea de tiempo de 5 pasos |
+| `w04-celular-modal.png` | Lo que ve el damnificado en su celular |
+| `w05-traza-1144.png` | Otra persona ficticia (1144000006) |
+| `w06-no-encontrada.png` | Cédula que no está en los censos: salida al bot y derecho de petición |
+| `w07-secop.png` | Contratos de los operadores en SECOP II |
+| `w08-veeduria.png` | Veeduría: preguntas frecuentes con gráfico |
+| `w09-control.png` | Entidad de control, Pereira |
+| `w10-fuentes.png` | Fuentes |
+| `m01-inicio.png` a `m04-carta.png` | Vista del celular: Mi ayuda, ¿Puedo recibir un apoyo? y Derecho de petición |
+| `b01-menu.png` | Bot: menú |
+| `b02-cinco-pasos.png` | Bot: los mismos 5 pasos de Luz Marina |
+| `b03-confirma.png` | Bot: la persona confirma que recibió la ayuda (paso 5) |
+| `b04-peticion-inicio.png`, `b05-peticion-word.png` | Bot: quien no está en el censo recibe el derecho de petición en Word y dónde radicarlo |
