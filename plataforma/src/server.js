@@ -165,6 +165,12 @@ ${apoyos ? `<div class="caja"><b>Apoyos</b><ul>${apoyos}</ul></div>` : ''}<p><a 
     // --- Repositorio SIMULADO de comprobantes de la entidad competente ---
     // En producción el enlace apunta al sistema oficial del programa; este sistema solo lo busca y lo entrega.
     let mc;
+    // Derecho de petición en Word: enlace aleatorio que vence en 24 h; no se guarda en disco.
+    if ((mc = p.match(/^\/peticion\/([A-Za-z0-9_-]{20,40})\.docx$/))) {
+      const f = require('./peticion').obtener(mc[1]);
+      if (!f) return enviar(res, 404, 'El enlace venció o no existe. Pida la carta de nuevo por WhatsApp.', 'text/plain; charset=utf-8');
+      return enviar(res, 200, f.buf, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', { 'Content-Disposition': `attachment; filename="${f.nombreArchivo}"`, 'Cache-Control': 'no-store' });
+    }
     if ((mc = p.match(/^\/comprobante\/([A-Z0-9-]{3,40})$/i))) {
       const a = store.db.prepare(`SELECT a.*, c.radicado, c.ciudad FROM apoyos a JOIN comerciantes c ON c.id = a.comerciante_id WHERE a.comprobante_codigo = ?`).get(mc[1]);
       if (!a) return enviar(res, 404, paginaLiviana('Comprobante', '<h1>Comprobante no encontrado</h1>'), 'text/html; charset=utf-8');

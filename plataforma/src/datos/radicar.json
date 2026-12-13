@@ -1,0 +1,26 @@
+{
+  "nota": "Canales oficiales para radicar un derecho de petición en cada alcaldía. Son los mismos datos de la web Colombia Solidaria (pestaña Derecho de petición), consultados en las páginas oficiales el 13-dic-2026.",
+  "destinatario": { "Cali": "Alcaldía de Santiago de Cali", "Pereira": "Alcaldía de Pereira", "Manizales": "Alcaldía de Manizales" },
+  "ciudades": {
+    "Cali": { "fuente": "https://www.cali.gov.co/participacion/publicaciones/161722/tu-solicitud-es-importante-accede-al-boton-pqrsd-para-conocerla/", "canales": [
+      ["Por internet", "Botón \"PQRSD\" (radicación en línea) en www.cali.gov.co, las 24 horas.", "https://www.cali.gov.co/participacion/publicaciones/135304/canal-virtual-de-atencion-al-ciudadano/"],
+      ["Por correo", "contactenos@cali.gov.co, las 24 horas."],
+      ["En persona", "Ventanilla Única del Centro Administrativo Municipal (CAM), Avenida 2 Norte # 10-70, sótano 1, lunes a viernes de 8:00 a.m. a 4:30 p.m. También en la Ventanilla Única del C.A.L.I. de su comuna y en el Centro Comercial Aristi."],
+      ["Por teléfono (orientación)", "Línea 195 o 01 8000 222 195, lunes a viernes de 8:00 a.m. a 4:30 p.m."]]},
+    "Pereira": { "fuente": "https://www.pereira.gov.co/publicaciones/11200/radicar-pqrsd/", "canales": [
+      ["Por internet", "Formulario \"Radicar PQRSD\" en www.pereira.gov.co.", "https://www.pereira.gov.co/publicaciones/11200/radicar-pqrsd/"],
+      ["Por correo", "contactenos@pereira.gov.co"],
+      ["En persona", "Sede principal de la Alcaldía, Carrera 7 No. 18-55, lunes a jueves de 7:00 a.m. a 12:00 m. y de 1:00 a 4:00 p.m.; viernes de 7:00 a.m. a 3:00 p.m."],
+      ["Por teléfono (orientación)", "(606) 324 8000 o (606) 324 8179."]]},
+    "Manizales": { "fuente": "https://manizales.gov.co/atencion-ciudadania/puntos-de-atencion/", "canales": [
+      ["Por internet", "Ventanilla virtual ventanilla.manizales.gov.co (la Alcaldía pide radicar ahí toda petición).", "https://ventanilla.manizales.gov.co/"],
+      ["En persona", "Ventanilla Única del Centro Administrativo Municipal (CAM), Calle 19 No. 21-44, lunes a jueves de 7:00 a.m. a 12:00 m. y de 1:30 a 4:30 p.m.; viernes de 7:00 a.m. a 3:00 p.m."],
+      ["Por teléfono (orientación)", "Conmutador (606) 892 8000."]]}
+  },
+  "pide": [
+    "Que me informen si estoy incluido(a) como beneficiario(a) de los apoyos para damnificados y comerciantes afectados por el sismo.",
+    "Si estoy incluido(a): en qué estado está mi pago, cuánto me corresponde, y cuándo y dónde puedo cobrarlo.",
+    "Si no estoy incluido(a): las razones, los requisitos que no cumplo y qué debo hacer para que revisen mi caso.",
+    "Cómo y dónde puedo inscribirme en los registros de afectados por el sismo, y qué documentos debo llevar."
+  ]
+}

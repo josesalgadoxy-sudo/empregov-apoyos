@@ -65,13 +65,16 @@ Personas contadas por cédula (seudónimo). Celdas de 1 a 4 salen como `"<5"` y 
 ### GET /api/publico/bitacora?ref=<radicado>
 Devuelve los eventos de ese radicado y de los demás registros de la misma persona (cruce interno por cédula), cada uno con `hash_prev`, `hash` y `hash_ok`, más `todos_ok` y `cadena_global`. Si no lo encuentra: `encontrado: false`.
 
-## Solicitudes de inclusión (v3, 13-dic)
+## Derecho de petición (v4, 13-dic)
 
-Si la cédula no está en ningún censo, el bot ofrece enviar una **solicitud de inclusión** a la alcaldía del municipio. También se abre escribiendo "No aparezco en el censo", que es el texto del enlace wa.me de la página de consulta. Las 8 preguntas siguen los campos del censo de damnificados (RUD): municipio, nombre, cédula, afectación (vivienda, negocio o ambos), tenencia, personas en el hogar, actividad y barrio o comuna.
+Si la cédula no está en ningún censo, el bot **no** envía nada a la alcaldía: le arma a la persona un **derecho de petición** en Word para que ella misma lo radique. También se abre escribiendo "No aparezco en el censo" (texto del enlace wa.me de la página de consulta).
 
-- Queda en `comerciantes` con `fuente = 'solicitud_whatsapp'`. Las columnas nuevas son `afectacion`, `tenencia` y `entidad_destino` ("Alcaldía de X · Gestión del Riesgo de Desastres"); las bases ya creadas las reciben por migración automática.
-- Pasa por el mismo cruce interno (cédula, teléfono, nombre y fallecido). Si hay alerta, queda en `en_revision`. El funcionario la valida o la rechaza en `/operador`, con el filtro "Solo solicitudes de inclusión".
-- `/api/trazabilidad` no las cuenta en `en_censo` ni en `unicos_tras_cruce`. Van aparte en `solicitudes_inclusion`, con supresión de grupos menores de 5.
+- Hace 4 preguntas: municipio, nombre completo, cédula y barrio. El municipio decide a qué alcaldía va dirigida la carta.
+- `src/peticion.js` llena la carta (art. 23 de la Constitución y Ley 1755 de 2015, plazo de 15 días hábiles) y `src/docx.js` arma el .docx sin dependencias. El archivo vive solo en memoria 24 horas y se descarga en `/peticion/<token>.docx`; WhatsApp lo manda como documento.
+- Después manda dónde radicarla, en línea y presencial, según `src/datos/radicar.json` (los mismos canales de la web, sección "¿Cómo radicar?").
+- No se guardan nombre, cédula ni barrio: la sesión se borra al terminar y no se crea ningún registro en `comerciantes`. En la bitácora solo queda el evento `peticion_generada` con la ciudad, sin datos personales.
+- La línea de notificación de la carta queda en blanco para que la persona ponga su correo o dirección.
+- Las solicitudes de inclusión anteriores (`fuente = 'solicitud_whatsapp'`) siguen excluidas de `en_censo` y se cuentan en `solicitudes_inclusion`.
 
 ## Paso 5, Verificación (13-dic)
 

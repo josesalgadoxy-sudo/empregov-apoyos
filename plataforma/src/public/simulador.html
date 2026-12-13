@@ -61,6 +61,11 @@ function pintar(m, aviso) {
   const numerado = (m.tipo === 'lista' || (m.tipo === 'botones' && m.opciones.length > 3));
   const cuerpo = numerado ? m.cuerpo + '\n\n' + m.opciones.map((o, i) => `*${i+1}.* ${o.titulo}`).join('\n') : m.cuerpo;
   burbuja(cuerpo, 'bot' + (aviso ? ' aviso' : ''));
+  if (m.tipo === 'documento') {
+    const a = document.createElement('a');
+    a.href = m.url; a.textContent = '📎 ' + m.nombre; a.className = 'm bot'; a.style.display = 'block';
+    chat.appendChild(a); abajo();
+  }
   if (m.opciones) {
     const box = document.createElement('div');
     box.className = 'ops' + (numerado ? ' lista' : '');
