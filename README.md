@@ -18,6 +18,8 @@ Corre en un PC con un túnel gratuito de cloudflared, así que la dirección cam
 - Trazabilidad: https://surveys-michel-indices-suited.trycloudflare.com/trazabilidad
 - Simulador del bot: https://surveys-michel-indices-suited.trycloudflare.com/simulador
 
+Si el túnel no responde, todas las pantallas están en [docs/capturas/respaldo/](docs/capturas/respaldo/) (13-dic-2026).
+
 ## El flujo en cinco pasos
 
 | Paso | Qué pasa | Dónde está |
@@ -75,8 +77,8 @@ La consulta por cédula usa `datos/banco-ficticio.json`. Ese banco es **inventad
 
 | Entregable | Estado |
 | --- | --- |
-| Video de pitch y demo (1 a 1,5 min) | Pendiente |
-| Publicación en LinkedIn o X | Pendiente |
+| Video de pitch y demo (1 a 1,5 min) | Guion y tomas listos: [docs/pitch/guion-video.md](docs/pitch/guion-video.md); falta grabarlo |
+| Publicación en LinkedIn o X | Borradores listos: [docs/pitch/post-redes.md](docs/pitch/post-redes.md); falta publicar |
 | Repositorio en GitHub (opcional) | Este repositorio |
 
 ## Cómo correrlo
