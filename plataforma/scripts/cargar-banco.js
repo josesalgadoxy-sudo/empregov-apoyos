@@ -5,9 +5,12 @@ const store = require('../src/db');
 const banco = require('../src/datos/banco-ficticio.json');
 const ts = f => (f || '2026-09-01') + 'T15:00:00Z';
 let n = 0;
-for (const p of banco.personas) {
+for (const [i, p] of banco.personas.entries()) {
   if (store.registrosPorCedula(p.cedula).length) continue;
-  const c = store.crearComerciante({ ciudad: p.ciudad, nombre: p.nombre, cedula: p.cedula, telefono: p.telefono, actividad: 'Otro oficio', perdida: 'Afectado por el sismo', fuente: 'banco_ficticio', enfoque: 'Ninguno', consentimiento: true }, { ts: '2026-08-25 15:00:00' });
+  // Mismo ID que muestra la página web (CS-000001 es la primera persona del banco) y el nombre del censo de origen.
+  const radicado = 'CS-' + String(i + 1).padStart(6, '0');
+  if (store.db.prepare('SELECT 1 FROM comerciantes WHERE radicado = ?').get(radicado)) continue;
+  const c = store.crearComerciante({ radicado, ciudad: p.ciudad, nombre: p.nombre, cedula: p.cedula, telefono: p.telefono, actividad: 'Otro oficio', perdida: 'Afectado por el sismo', fuente: 'banco_ficticio:' + p.censo, enfoque: 'Ninguno', consentimiento: true }, { ts: '2026-08-25 15:00:00' });
   const apoyo = { programa: `${p.programa} (${p.ciudad})`, tipo: 'Transferencia', monto: p.monto || 0, lugar: p.canal || p.ciudad };
   if (p.estado === 'entregado') {
     store.cambiarEstado(c.id, 'validada', 'verificador', '2026-09-01T15:00:00Z');

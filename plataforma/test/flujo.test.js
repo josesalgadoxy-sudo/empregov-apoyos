@@ -50,14 +50,18 @@ test('consulta, entrega y comprobante', () => {
   store.entregarApoyo(ap.id, 'op');
   // Mismo teléfono del registro: responde directo con la cédula
   const r = hablar('3001112233', 'menu', '1', '1012345678');
-  assert.match(todo(r), /Apoyos ENTREGADOS/);
+  assert.match(todo(r), /✅ 4\. Entrega: /);
   assert.match(todo(r), /Comprobante FSC-\d+/);
   assert.match(todo(r), /más de un censo/); // también está en el censo de Pereira
   // Otro teléfono: exige el nombre
   const r2 = hablar('3000000000', 'menu', '1', '1012345678', 'Pedro Gomez');
   assert.match(todo(r2), /no coincide/);
   const r3 = hablar('3000000000', 'Ana Prueba');
-  assert.match(todo(r3), /Transferencia por \$800\.000/);
+  assert.match(todo(r3), /Fondo Solidario Cali · \$800\.000/);
+  // Paso 5: la persona confirma que la recibió
+  const r5 = hablar('3000000000', '1');
+  assert.match(todo(r5), /Verificación/);
+  assert.ok(store.db.prepare("SELECT 1 FROM bitacora WHERE tipo = 'confirmacion'").get());
   // Cédula que no está en ningún censo
   const r4 = hablar('3000000000', 'menu', '1', '99887766');
   assert.match(todo(r4), /No encontramos esa cédula/);
@@ -99,4 +103,15 @@ test('supresión de celdas pequeñas con supresión complementaria', () => {
   assert.deepEqual(supGrupo([3, 40, 12, 0]), ['<5', 40, 'oculto', 0]);
   assert.deepEqual(supGrupo([3, 2, 40]), ['<5', '<5', 40]);
   assert.deepEqual(supGrupo([30, 40]), [30, 40]);
+});
+
+test('trazabilidad cuenta confirmaciones del paso 5 con supresión', () => {
+  const t = require('../src/publico').trazabilidad();
+  for (const c of t.ciudades) {
+    assert.ok('confirmo_recibido' in c && 'dice_no_recibido' in c);
+    for (const p of c.programas) assert.ok('dice_no_recibido' in p);
+  }
+  assert.ok(typeof t.total.confirmo_recibido === 'number' && t.total.confirmo_recibido >= 1);
+  const cali = t.ciudades.find(c => c.ciudad === 'Cali');
+  assert.ok(['<5', 'oculto', 0].includes(cali.confirmo_recibido) || cali.confirmo_recibido >= 5);
 });

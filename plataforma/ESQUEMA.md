@@ -72,3 +72,13 @@ Si la cédula no está en ningún censo, el bot ofrece enviar una **solicitud de
 - Queda en `comerciantes` con `fuente = 'solicitud_whatsapp'`. Las columnas nuevas son `afectacion`, `tenencia` y `entidad_destino` ("Alcaldía de X · Gestión del Riesgo de Desastres"); las bases ya creadas las reciben por migración automática.
 - Pasa por el mismo cruce interno (cédula, teléfono, nombre y fallecido). Si hay alerta, queda en `en_revision`. El funcionario la valida o la rechaza en `/operador`, con el filtro "Solo solicitudes de inclusión".
 - `/api/trazabilidad` no las cuenta en `en_censo` ni en `unicos_tras_cruce`. Van aparte en `solicitudes_inclusion`, con supresión de grupos menores de 5.
+
+## Paso 5, Verificación (13-dic)
+
+Si una ayuda figura como entregada, el bot le pregunta a la persona si ya la recibió. Su respuesta queda en la bitácora como evento `confirmacion` con `{recibido: true|false, canal: 'whatsapp'}`. Si responde que no, además se crea un reporte del tipo "Figura entregado y no lo recibí".
+
+`/api/trazabilidad` cuenta la última respuesta de cada persona, por ciudad y en el total:
+- `confirmo_recibido`: personas que dijeron que sí la recibieron.
+- `dice_no_recibido`: personas que dijeron que no, aunque la entidad la registró como entregada.
+
+En cada programa aparece `dice_no_recibido`. Todo lleva supresión de grupos menores de 5.
