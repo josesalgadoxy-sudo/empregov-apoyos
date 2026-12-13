@@ -192,9 +192,11 @@ ${apoyos ? `<div class="caja"><b>Apoyos</b><ul>${apoyos}</ul></div>` : ''}<p><a 
         const ciudad = url.searchParams.get('ciudad'), estado = url.searchParams.get('estado'), q = url.searchParams.get('q');
         if (ciudad) { where.push('c.ciudad = ?'); args.push(ciudad); }
         if (estado) { where.push('c.estado = ?'); args.push(estado); }
+        const fuente = url.searchParams.get('fuente');
+        if (fuente) { where.push('c.fuente = ?'); args.push(fuente); }
         if (q) { where.push('(c.radicado LIKE ? OR c.nombre LIKE ? OR c.barrio LIKE ?)'); args.push(`%${q}%`, `%${q}%`, `%${q}%`); }
         const filas = store.db.prepare(`SELECT c.id, c.radicado, c.vigencia, c.regla_dup, c.fuente, c.ciudad, c.nombre, c.doc_ult4, c.actividad, c.perdida, c.barrio,
-            c.personas_cargo, c.enfoque, c.estado, c.alerta, c.creado, d.radicado duplicado_de_radicado,
+            c.personas_cargo, c.enfoque, c.afectacion, c.tenencia, c.entidad_destino, c.estado, c.alerta, c.creado, d.radicado duplicado_de_radicado,
             (SELECT COUNT(*) FROM apoyos a WHERE a.comerciante_id = c.id) n_apoyos
           FROM comerciantes c LEFT JOIN comerciantes d ON d.id = c.duplicado_de
           ${where.length ? 'WHERE ' + where.join(' AND ') : ''} ORDER BY c.id DESC LIMIT 300`).all(...args);
@@ -203,7 +205,7 @@ ${apoyos ? `<div class="caja"><b>Apoyos</b><ul>${apoyos}</ul></div>` : ''}<p><a 
       }
       let m;
       if ((m = p.match(/^\/api\/op\/comerciantes\/(\d+)$/)) && req.method === 'GET') {
-        const c = store.db.prepare('SELECT id, radicado, vigencia, vigencia_fuente, regla_dup, fuente, ciudad, nombre, doc_ult4, actividad, perdida, barrio, personas_cargo, enfoque, estado, alerta, creado, duplicado_de FROM comerciantes WHERE id = ?').get(Number(m[1]));
+        const c = store.db.prepare('SELECT id, radicado, vigencia, vigencia_fuente, regla_dup, fuente, ciudad, nombre, doc_ult4, actividad, perdida, barrio, personas_cargo, enfoque, afectacion, tenencia, entidad_destino, estado, alerta, creado, duplicado_de FROM comerciantes WHERE id = ?').get(Number(m[1]));
         if (!c) return enviar(res, 404, { error: 'no existe' });
         const apoyos = store.db.prepare('SELECT * FROM apoyos WHERE comerciante_id = ? ORDER BY id').all(c.id);
         const eventos = store.db.prepare('SELECT ts, tipo, detalle, hash FROM bitacora WHERE ref = ? ORDER BY id').all(c.radicado);

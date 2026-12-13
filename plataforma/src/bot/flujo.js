@@ -10,12 +10,17 @@ const MENU = [
   { id: 'm_consulta', titulo: '¿Ya me entregaron el apoyo?' },
   { id: 'm_reporte', titulo: 'Reportar un problema' },
   { id: 'm_cifras', titulo: 'Ver cifras de mi ciudad' },
-  { id: 'm_registro', titulo: 'No aparezco en el censo' },
+  { id: 'm_registro', titulo: 'No aparezco en el censo' }, // genera una solicitud de inclusión a la alcaldía
 ];
 const CIUDADES = store.CIUDADES.map(c => ({ id: 'c_' + c, titulo: c }));
 const ACTIVIDADES = [
   'Vendedor ambulante', 'Vendedor estacionario', 'Tienda o microcomercio', 'Venta de comida', 'Emprendimiento en casa', 'Otro oficio',
 ].map((t, i) => ({ id: 'a_' + i, titulo: t }));
+// Campos de la solicitud de inclusión, parametrizados con base en el censo de damnificados (RUD de la UNGRD).
+const AFECTACION = ['Vivienda', 'Negocio o puesto', 'Vivienda y negocio'].map((t, i) => ({ id: 'af_' + i, titulo: t }));
+const TENENCIA = ['Propia', 'Arriendo', 'Familiar o prestada', 'Otra'].map((t, i) => ({ id: 't_' + i, titulo: t }));
+const NO_ENCONTRADO = [{ id: 'solicitar', titulo: 'Enviar solicitud' }, { id: 'volver', titulo: 'Volver al menú' }];
+const ENTIDAD = ciudad => `Alcaldía de ${ciudad} · Gestión del Riesgo de Desastres`;
 const PERDIDAS = [
   'Perdí mi punto de venta', 'Perdí mercancía', 'Perdí ambos', 'Me tocó moverme de zona', 'Bajaron mis ventas',
 ].map((t, i) => ({ id: 'p_' + i, titulo: t }));
@@ -134,12 +139,20 @@ function cifrasCiudad(ciudad) {
  * @param {{usuario: string, telefono?: string, texto: string}} m
  * @returns {Array} mensajes a enviar
  */
+function iniciarSolicitud(ir) {
+  return ir('reg_consentimiento', {},
+    botones('Si el sismo lo afectó y no aparece en el censo, podemos enviar una *solicitud de inclusión* a la alcaldía de su municipio para que la revise y valide. Son 8 preguntas cortas.\nUsamos sus datos *solo* para esa solicitud, según la Ley 1581 de 2012. Su cédula y su teléfono se guardan cifrados y nunca se publican. Puede pedir que los borremos cuando quiera.\n\n¿Acepta?', SI_NO));
+}
+
 function procesar({ usuario, telefono, texto }) {
   const entrada = String(texto || '').trim();
   const s = cargarSesion(usuario);
   const d = s.datos;
   const ir = (estado, datos, ...msgs) => { guardarSesion(usuario, estado, datos); return msgs; };
   const low = store.normalizarNombre(entrada);
+
+  // Enlace directo desde la página de consulta (wa.me/...?text=No aparezco en el censo).
+  if (/^(no aparezco|solicitud|solicitar inclusion)/.test(low)) return iniciarSolicitud(ir);
 
   // Palabras de escape en cualquier momento.
   if (['menu', 'inicio', 'hola', 'buenas', 'buenos dias', 'buenas tardes', 'cancelar', '0'].includes(low) || s.estado === 'inicio') {
@@ -150,10 +163,7 @@ function procesar({ usuario, telefono, texto }) {
     case 'menu': {
       const o = elegir(entrada, MENU);
       if (!o) return ir('menu', d, txt('No entendí. Responda con un número del 1 al 4.'), menuPrincipal());
-      if (o.id === 'm_registro') {
-        return ir('reg_consentimiento', {},
-          botones('Si usted fue afectado pero no aparece en el censo de su alcaldía, podemos dejar su caso para que un funcionario lo revise. Necesitamos algunos datos. Los usamos *solo* para gestionar su apoyo, según la Ley 1581 de 2012. Su cédula y su teléfono se guardan cifrados y nunca se publican. Puede pedir que los borremos cuando quiera.\n\n¿Acepta?', SI_NO));
-      }
+      if (o.id === 'm_registro') return iniciarSolicitud(ir);
       if (o.id === 'm_consulta') {
         return ir('con_cedula', {}, txt('Escriba su número de *cédula*, solo los números. La usamos solo para buscarlo en los censos de las alcaldías; no queda guardada.'));
       }
@@ -163,66 +173,66 @@ function procesar({ usuario, telefono, texto }) {
       return ir('cif_ciudad', {}, botones('¿De qué ciudad quiere ver las cifras?', CIUDADES));
     }
 
-    // ---------- Registro ----------
+    // ---------- Solicitud de inclusión en el censo (va a la alcaldía del municipio) ----------
     case 'reg_consentimiento': {
       const o = elegir(entrada, SI_NO);
       if (!o) return ir(s.estado, d, botones('Toque una opción: 1 Sí, acepto · 2 No acepto', SI_NO));
       if (o.id === 'no') return ir('menu', {}, txt('Entendido, no guardamos nada. Si cambia de opinión, escriba *menu*.'), menuPrincipal());
-      return ir('reg_ciudad', { consentimiento: true }, botones('¿En qué ciudad trabaja?', CIUDADES));
+      return ir('reg_ciudad', { consentimiento: true }, botones('1/8 · ¿En qué municipio lo afectó el sismo?', CIUDADES));
     }
     case 'reg_ciudad': {
       const o = elegir(entrada, CIUDADES);
       if (!o) return ir(s.estado, d, botones('Elija 1 Manizales, 2 Pereira o 3 Cali.', CIUDADES));
-      return ir('reg_nombre', { ...d, ciudad: o.titulo }, txt('Escriba su *nombre completo*.'));
+      return ir('reg_nombre', { ...d, ciudad: o.titulo }, txt('2/8 · Escriba su *nombre completo*, como aparece en su cédula.'));
     }
     case 'reg_nombre': {
       if (entrada.length < 5 || !/[a-záéíóúñ]{2,}\s+[a-záéíóúñ]{2,}/i.test(entrada)) return ir(s.estado, d, txt('Escriba nombre y apellido, por ejemplo: *María Pérez*.'));
-      return ir('reg_cedula', { ...d, nombre: entrada.replace(/\s+/g, ' ') }, txt('Escriba su número de *cédula*, solo los números.'));
+      return ir('reg_cedula', { ...d, nombre: entrada.replace(/\s+/g, ' ') }, txt('3/8 · Escriba su número de *cédula*, solo los números.'));
     }
     case 'reg_cedula': {
       const ced = entrada.replace(/\D/g, '');
       if (ced.length < 6 || ced.length > 10) return ir(s.estado, d, txt('La cédula debe tener entre 6 y 10 números. Intente de nuevo.'));
-      // Detección temprana: si ya existe, no se registra de nuevo.
+      // Si ya está en un censo o ya pidió inclusión, no se crea otra solicitud.
       const previo = store.db.prepare('SELECT radicado, ciudad FROM comerciantes WHERE doc_hash = ? ORDER BY id LIMIT 1').get(store.seudonimo(ced));
       if (previo) {
         return ir('menu', {}, txt(`Esa cédula ya está registrada con la solicitud *${previo.radicado}* (${previo.ciudad}). No necesita registrarse otra vez. Use la opción 1 para consultarla.`), menuPrincipal());
       }
-      return ir('reg_actividad', { ...d, cedula: ced }, lista('¿A qué se dedica?', ACTIVIDADES));
+      return ir('reg_afectacion', { ...d, cedula: ced }, botones('4/8 · ¿Qué afectó el sismo?', AFECTACION));
     }
-    case 'reg_actividad': {
-      const o = elegir(entrada, ACTIVIDADES);
-      if (!o) return ir(s.estado, d, lista('Elija un número de la lista.', ACTIVIDADES));
-      return ir('reg_perdida', { ...d, actividad: o.titulo }, lista('¿Qué le pasó con el sismo?', PERDIDAS));
+    case 'reg_afectacion': {
+      const o = elegir(entrada, AFECTACION);
+      if (!o) return ir(s.estado, d, botones('Elija 1 Vivienda, 2 Negocio o 3 Vivienda y negocio.', AFECTACION));
+      return ir('reg_tenencia', { ...d, afectacion: o.titulo }, botones('5/8 · El lugar afectado es…', TENENCIA));
     }
-    case 'reg_perdida': {
-      const o = elegir(entrada, PERDIDAS);
-      if (!o) return ir(s.estado, d, lista('Elija un número de la lista.', PERDIDAS));
-      return ir('reg_barrio', { ...d, perdida: o.titulo }, txt('¿En qué *barrio o comuna* vende? (no ponga su dirección)'));
-    }
-    case 'reg_barrio': {
-      if (entrada.length < 2) return ir(s.estado, d, txt('Escriba el nombre del barrio o la comuna.'));
-      return ir('reg_cargo', { ...d, barrio: entrada.slice(0, 60) }, txt('¿Cuántas personas dependen de su negocio, contándose usted? Escriba un número.'));
+    case 'reg_tenencia': {
+      const o = elegir(entrada, TENENCIA);
+      if (!o) return ir(s.estado, d, lista('Elija un número de la lista.', TENENCIA));
+      return ir('reg_cargo', { ...d, tenencia: o.titulo }, txt('6/8 · ¿Cuántas personas viven en su hogar, contándose usted? Escriba un número.'));
     }
     case 'reg_cargo': {
       const n = parseInt(entrada, 10);
       if (!(n >= 1 && n <= 20)) return ir(s.estado, d, txt('Escriba un número entre 1 y 20.'));
-      return ir('reg_enfoque', { ...d, personas_cargo: n }, lista('¿Alguna de estas aplica para usted? Nos ayuda a priorizar.', ENFOQUES));
+      return ir('reg_actividad', { ...d, personas_cargo: n }, lista('7/8 · ¿A qué se dedica?', ACTIVIDADES));
     }
-    case 'reg_enfoque': {
-      const o = elegir(entrada, ENFOQUES);
-      if (!o) return ir(s.estado, d, lista('Elija un número de la lista.', ENFOQUES));
-      const nd = { ...d, enfoque: o.titulo };
-      const resumen = `Revise sus datos:\n• Ciudad: ${nd.ciudad}\n• Nombre: ${nd.nombre}\n• Cédula: terminada en ${nd.cedula.slice(-4)}\n• Actividad: ${nd.actividad}\n• Situación: ${nd.perdida}\n• Barrio: ${nd.barrio}\n• Personas a cargo: ${nd.personas_cargo}\n• Prioridad: ${nd.enfoque}\n\n¿Está bien?`;
+    case 'reg_actividad': {
+      const o = elegir(entrada, ACTIVIDADES);
+      if (!o) return ir(s.estado, d, lista('Elija un número de la lista.', ACTIVIDADES));
+      return ir('reg_barrio', { ...d, actividad: o.titulo }, txt('8/8 · ¿En qué *barrio o comuna* fue la afectación? (no ponga su dirección)'));
+    }
+    case 'reg_barrio': {
+      if (entrada.length < 2) return ir(s.estado, d, txt('Escriba el nombre del barrio o la comuna.'));
+      const nd = { ...d, barrio: entrada.slice(0, 60) };
+      const resumen = `Revise su solicitud para la *${ENTIDAD(nd.ciudad)}*:\n• Municipio: ${nd.ciudad}\n• Nombre: ${nd.nombre}\n• Cédula: terminada en ${nd.cedula.slice(-4)}\n• Afectación: ${nd.afectacion}\n• Tenencia: ${nd.tenencia}\n• Personas en el hogar: ${nd.personas_cargo}\n• Actividad: ${nd.actividad}\n• Barrio o comuna: ${nd.barrio}\n\n¿La enviamos?`;
       return ir('reg_confirmar', nd, botones(resumen, CONFIRMAR));
     }
     case 'reg_confirmar': {
       const o = elegir(entrada, CONFIRMAR);
-      if (!o) return ir(s.estado, d, botones('Toque 1 si está bien o 2 para empezar de nuevo.', CONFIRMAR));
-      if (o.id === 'corregir') return ir('reg_ciudad', { consentimiento: true }, botones('Empecemos de nuevo. ¿En qué ciudad trabaja?', CIUDADES));
-      const r = store.crearComerciante({ ...d, telefono, fuente: 'whatsapp' });
-      const extra = r.estado === 'registrada' ? '' : '\nEncontramos un registro parecido; un funcionario lo revisará antes de seguir.';
+      if (!o) return ir(s.estado, d, botones('Toque 1 para enviarla o 2 para empezar de nuevo.', CONFIRMAR));
+      if (o.id === 'corregir') return ir('reg_ciudad', { consentimiento: true }, botones('Empecemos de nuevo. ¿En qué municipio lo afectó el sismo?', CIUDADES));
+      const entidad = ENTIDAD(d.ciudad);
+      const r = store.crearComerciante({ ...d, telefono, perdida: d.afectacion, enfoque: 'No informado', entidad_destino: entidad, fuente: 'solicitud_whatsapp' });
       return ir('menu', {},
-        txt(`✅ ¡Listo! Quedó registrado.\nSu número de solicitud es:\n\n*${r.radicado}*\n\nGuárdelo. Con él puede consultar en qué va su solicitud por aquí o en la página web.${extra}\nLe avisaremos por este chat cuando haya novedades.`),
+        txt(`✅ Solicitud enviada a la *${entidad}*.\nSu número de solicitud es:\n\n*${r.radicado}*\n\nGuárdelo. Un funcionario revisará sus datos y decidirá si lo incluye en el censo de damnificados. Esto todavía *no* es una inscripción ni le asigna un apoyo.\nLe avisaremos por este chat cuando cambie el estado. Puede consultarlo con la opción 1.`),
         menuPrincipal());
     }
 
@@ -232,7 +242,7 @@ function procesar({ usuario, telefono, texto }) {
       if (ced.length < 6 || ced.length > 10) return ir(s.estado, d, txt('La cédula debe tener entre 6 y 10 números. Intente de nuevo, o escriba *menu*.'));
       const regs = store.registrosPorCedula(ced);
       if (!regs.length) {
-        return ir('menu', {}, txt('No encontramos esa cédula en los censos de Manizales, Pereira ni Cali.\nSi fue afectado por el sismo, elija la opción 4 *No aparezco en el censo* para que revisen su caso.'), menuPrincipal());
+        return ir('con_no_encontrado', {}, botones('No encontramos esa cédula en los censos de Manizales, Pereira ni Cali.\nSi el sismo lo afectó, podemos enviar una *solicitud de inclusión* a la alcaldía de su municipio para que la revisen. ¿Quiere enviarla?', NO_ENCONTRADO));
       }
       // Verificación: el número de WhatsApp coincide con el del censo, o la persona confirma su nombre.
       const tel = telefono ? store.seudonimo(telefono) : null;
@@ -240,6 +250,11 @@ function procesar({ usuario, telefono, texto }) {
         return ir('menu', {}, txt(textoConsolidado(regs)), menuPrincipal());
       }
       return ir('con_nombre', { ced, intentos: 0 }, txt('Para proteger sus datos, escriba su *primer nombre y primer apellido*, como aparecen en su cédula.'));
+    }
+    case 'con_no_encontrado': {
+      const o = elegir(entrada, NO_ENCONTRADO);
+      if (o && o.id === 'solicitar') return iniciarSolicitud(ir);
+      return ir('menu', {}, menuPrincipal());
     }
     case 'con_nombre': {
       const regs = store.registrosPorCedula(d.ced);

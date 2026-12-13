@@ -64,3 +64,11 @@ Personas contadas por cédula (seudónimo). Celdas de 1 a 4 salen como `"<5"` y 
 
 ### GET /api/publico/bitacora?ref=<radicado>
 Devuelve los eventos de ese radicado y de los demás registros de la misma persona (cruce interno por cédula), cada uno con `hash_prev`, `hash` y `hash_ok`, más `todos_ok` y `cadena_global`. Si no lo encuentra: `encontrado: false`.
+
+## Solicitudes de inclusión (v3, 13-dic)
+
+Si la cédula no está en ningún censo, el bot ofrece enviar una **solicitud de inclusión** a la alcaldía del municipio. También se abre escribiendo "No aparezco en el censo", que es el texto del enlace wa.me de la página de consulta. Las 8 preguntas siguen los campos del censo de damnificados (RUD): municipio, nombre, cédula, afectación (vivienda, negocio o ambos), tenencia, personas en el hogar, actividad y barrio o comuna.
+
+- Queda en `comerciantes` con `fuente = 'solicitud_whatsapp'`. Las columnas nuevas son `afectacion`, `tenencia` y `entidad_destino` ("Alcaldía de X · Gestión del Riesgo de Desastres"); las bases ya creadas las reciben por migración automática.
+- Pasa por el mismo cruce interno (cédula, teléfono, nombre y fallecido). Si hay alerta, queda en `en_revision`. El funcionario la valida o la rechaza en `/operador`, con el filtro "Solo solicitudes de inclusión".
+- `/api/trazabilidad` no las cuenta en `en_censo` ni en `unicos_tras_cruce`. Van aparte en `solicitudes_inclusion`, con supresión de grupos menores de 5.

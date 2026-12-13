@@ -126,14 +126,15 @@ function cruceInterno(ciudad) {
   };
 }
 
-const METRICAS = ['en_censo', 'unicos_tras_cruce', ...ALERTAS.map(a => 'alertas.' + a), 'asignados', 'entregados', 'entregados_con_comprobante', 'consultados_por_bot'];
+const METRICAS = ['en_censo', 'unicos_tras_cruce', 'solicitudes_inclusion', ...ALERTAS.map(a => 'alertas.' + a), 'asignados', 'entregados', 'entregados_con_comprobante', 'consultados_por_bot'];
 
 function contarCiudad(ciudad) {
   const n = (sql, ...p) => get(sql, ...p).n;
   return {
     ciudad,
-    en_censo: n('SELECT COUNT(*) n FROM comerciantes WHERE ciudad = ?', ciudad),
-    unicos_tras_cruce: n('SELECT COUNT(DISTINCT doc_hash) n FROM comerciantes WHERE ciudad = ?', ciudad),
+    en_censo: n("SELECT COUNT(*) n FROM comerciantes WHERE ciudad = ? AND fuente != 'solicitud_whatsapp'", ciudad),
+    unicos_tras_cruce: n("SELECT COUNT(DISTINCT doc_hash) n FROM comerciantes WHERE ciudad = ? AND fuente != 'solicitud_whatsapp'", ciudad),
+    solicitudes_inclusion: n("SELECT COUNT(*) n FROM comerciantes WHERE ciudad = ? AND fuente = 'solicitud_whatsapp'", ciudad),
     alertas: {
       fallecido: n("SELECT COUNT(DISTINCT doc_hash) n FROM comerciantes WHERE ciudad = ? AND vigencia = 'fallecido'", ciudad),
       duplicado_mismo_municipio: n("SELECT COUNT(*) n FROM comerciantes WHERE ciudad = ? AND regla_dup = 'misma_cedula_mismo_municipio'", ciudad),
@@ -167,7 +168,7 @@ function trazabilidad() {
     if (ks.length === 1) total[m] = suma; else (total[ks[0]] ||= {})[ks[1]] = suma;
   }
   // Personas únicas en todo el registro (una persona en dos ciudades cuenta una vez).
-  total.unicos_tras_cruce = get('SELECT COUNT(DISTINCT doc_hash) n FROM comerciantes').n;
+  total.unicos_tras_cruce = get("SELECT COUNT(DISTINCT doc_hash) n FROM comerciantes WHERE fuente != 'solicitud_whatsapp'").n;
   const ciudades = crudo.map(c => ({ ...c, alertas: { ...c.alertas }, programas: programasCiudad(c.ciudad) }));
   // Supresión: entre ciudades para cada métrica (el total se publica), dentro de cada ciudad entre alertas y entre programas.
   for (const m of METRICAS) supMetrica(ciudades, m);

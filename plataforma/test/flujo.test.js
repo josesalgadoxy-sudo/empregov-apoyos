@@ -8,16 +8,29 @@ const hablar = (tel, ...textos) => textos.map(t => bot.procesar({ usuario: 'u' +
 const todo = r => r.map(m => m.cuerpo).join('\n');
 
 test('registro completo por WhatsApp con números y botones', () => {
-  hablar('3001112233', 'hola', '4', 'si', '3', 'Ana Prueba Ficticia', '1012345678', '2', 'p_2', 'Comuna 20', '4', '1');
+  hablar('3001112233', 'hola', '4', 'si', '3', 'Ana Prueba Ficticia', '1012345678', '2', 't_1', '4', '2', 'Comuna 20');
   const r = hablar('3001112233', 'ok');
-  assert.match(todo(r), /Quedó registrado/);
+  assert.match(todo(r), /Solicitud enviada a la \*Alcaldía de Cali/);
   const rad = todo(r).match(/\*(CLO-[A-Z0-9]{5})\*/)[1];
   const c = store.consultarPorRadicado(rad).c;
   assert.equal(c.ciudad, 'Cali');
   assert.equal(c.actividad, 'Vendedor estacionario');
-  assert.equal(c.enfoque, 'Mujer cabeza de hogar');
+  assert.equal(c.afectacion, 'Negocio o puesto');
+  assert.equal(c.tenencia, 'Arriendo');
+  assert.equal(c.personas_cargo, 4);
+  assert.equal(c.fuente, 'solicitud_whatsapp');
+  assert.match(c.entidad_destino, /Alcaldía de Cali/);
   assert.notEqual(c.doc_hash, '1012345678'); // la cédula no se guarda en claro
   assert.equal(store.descifrar(c.tel_cifrado), '3001112233');
+});
+
+test('cédula que no está en el censo: el bot ofrece la solicitud de inclusión', () => {
+  let r = hablar('3015550000', 'hola', '1', '1099999999');
+  assert.match(todo(r), /solicitud de inclusión/);
+  r = hablar('3015550000', '1');
+  assert.match(todo(r), /Acepta/);
+  r = hablar('3017770000', 'No aparezco en el censo');
+  assert.match(todo(r), /8 preguntas/);
 });
 
 test('misma cédula desde otro teléfono: el bot no deja registrar de nuevo', () => {
@@ -31,7 +44,7 @@ test('duplicado entre fuentes (censo de otra ciudad) queda marcado', () => {
 });
 
 test('consulta, entrega y comprobante', () => {
-  const c = store.db.prepare("SELECT * FROM comerciantes WHERE fuente='whatsapp'").get();
+  const c = store.db.prepare("SELECT * FROM comerciantes WHERE fuente='solicitud_whatsapp'").get();
   store.cambiarEstado(c.id, 'validada');
   const ap = store.asignarApoyo(c.id, { programa: 'Fondo Solidario Cali', tipo: 'Transferencia', monto: 800000 });
   store.entregarApoyo(ap.id, 'op');

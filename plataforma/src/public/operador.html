@@ -41,6 +41,7 @@
     <div class="filtros">
       <input id="q" placeholder="Buscar radicado, nombre o barrio" size="28">
       <select id="ciudad"><option value="">Todas las ciudades</option><option>Manizales</option><option>Pereira</option><option>Cali</option></select>
+      <select id="fuente"><option value="">Censos y solicitudes</option><option value="solicitud_whatsapp">Solo solicitudes de inclusión</option></select>
       <select id="estado"><option value="">Todos los estados</option>
         <option value="registrada">Registrada</option><option value="en_revision">En revisión</option><option value="posible_duplicado">Posible duplicado</option>
         <option value="validada">Validada</option><option value="apoyo_asignado">Apoyo asignado</option><option value="apoyo_entregado">Apoyo entregado</option><option value="rechazada">Rechazada</option>
@@ -63,7 +64,7 @@ let actual = null;
 
 async function api(url, opt) { const r = await fetch(url, opt); if (!r.ok) throw new Error((await r.json()).error || r.status); return r.json(); }
 async function cargar() {
-  const p = new URLSearchParams({ q: $('#q').value, ciudad: $('#ciudad').value, estado: $('#estado').value });
+  const p = new URLSearchParams({ q: $('#q').value, ciudad: $('#ciudad').value, estado: $('#estado').value, fuente: $('#fuente').value });
   const j = await api('/api/op/comerciantes?' + p);
   $('#kpis').innerHTML = j.conteo.map(c => `<span data-e="${c.estado}"><b>${c.n}</b>${ETQ[c.estado] || c.estado}</span>`).join('');
   document.querySelectorAll('#kpis span').forEach(s => s.onclick = () => { $('#estado').value = s.dataset.e; cargar(); });
@@ -80,6 +81,7 @@ async function ver(id) {
     <div><b>${esc(c.nombre)}</b> · cédula terminada en ${esc(c.doc_ult4)}</div>
     <div>Vigencia: <b>${esc(c.vigencia || 'no_verificado')}</b>${c.vigencia_fuente ? ' <span class="muted">(' + esc(c.vigencia_fuente) + ')</span>' : ''}</div>
     <div class="muted">${esc(c.ciudad)} · ${esc(c.barrio || '')} · ${esc(c.actividad)} · ${esc(c.perdida)} · ${c.personas_cargo ?? '?'} personas a cargo · ${esc(c.enfoque)} · fuente ${esc(c.fuente)}</div>
+    ${c.entidad_destino ? `<div class="fila">📨 <b>Solicitud de inclusión</b> para <b>${esc(c.entidad_destino)}</b> · afectación: ${esc(c.afectacion || '?')} · tenencia: ${esc(c.tenencia || '?')} · ${c.personas_cargo ?? '?'} personas en el hogar. Valídela o recházela con los botones de estado.</div>` : ''}
     ${c.alerta ? `<div class="alerta">⚠️ ${esc(c.alerta)}</div>` : ''}
     ${posibles.length ? `<h3>Posibles duplicados</h3>` + posibles.map(p => `<div class="fila">• <b>${esc(p.radicado)}</b> ${esc(p.ciudad)} · ${esc(p.fuente)} · regla <i>${esc(p.regla.replace('_',' '))}</i> (certeza ${esc(p.certeza)}${p.similitud ? ', ' + p.similitud : ''})</div>`).join('') : ''}
     <h3>Verificación</h3>
@@ -105,7 +107,7 @@ async function ver(id) {
 }
 $('#buscar').onclick = cargar;
 $('#q').addEventListener('keydown', e => e.key === 'Enter' && cargar());
-['#ciudad','#estado'].forEach(s => $(s).onchange = cargar);
+['#ciudad','#estado','#fuente'].forEach(s => $(s).onchange = cargar);
 cargar();
 </script>
 </body>

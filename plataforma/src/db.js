@@ -41,6 +41,9 @@ CREATE TABLE IF NOT EXISTS comerciantes (
   vigencia TEXT NOT NULL DEFAULT 'no_verificado', -- vigente | fallecido | no_verificado (cruce con registros públicos)
   vigencia_fuente TEXT,
   consentimiento INTEGER NOT NULL DEFAULT 0,
+  afectacion TEXT,                   -- solicitud de inclusión: Vivienda | Negocio | Vivienda y negocio
+  tenencia TEXT,                     -- solicitud de inclusión: Propia | Arriendo | Familiar o prestada | Otra
+  entidad_destino TEXT,              -- a quién va la solicitud de inclusión (alcaldía del municipio)
   creado TEXT NOT NULL DEFAULT (datetime('now')),
   actualizado TEXT NOT NULL DEFAULT (datetime('now'))
 );
@@ -98,6 +101,12 @@ CREATE TABLE IF NOT EXISTS sesiones_bot (
   actualizado TEXT NOT NULL DEFAULT (datetime('now'))
 );
 `);
+// Migración suave para bases creadas antes de las solicitudes de inclusión.
+{
+  const cols = new Set(db.prepare('PRAGMA table_info(comerciantes)').all().map(c => c.name));
+  for (const c of ['afectacion', 'tenencia', 'entidad_destino']) if (!cols.has(c)) db.exec(`ALTER TABLE comerciantes ADD COLUMN ${c} TEXT`);
+}
+
 
 const CIUDADES = ['Manizales', 'Pereira', 'Cali'];
 const PREFIJO = { Manizales: 'MZL', Pereira: 'PEI', Cali: 'CLO' };
@@ -246,11 +255,11 @@ function crearComerciante(d, { ts } = {}) {
   }
   const creado = ts || new Date().toISOString().replace('T', ' ').slice(0, 19);
   const info = db.prepare(`INSERT INTO comerciantes
-    (radicado, fuente, ciudad, nombre, doc_hash, doc_ult4, tel_hash, tel_cifrado, actividad, perdida, barrio, personas_cargo, enfoque, estado, duplicado_de, alerta, nombre_norm, regla_dup, vigencia, vigencia_fuente, consentimiento, creado, actualizado)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(
+    (radicado, fuente, ciudad, nombre, doc_hash, doc_ult4, tel_hash, tel_cifrado, actividad, perdida, barrio, personas_cargo, enfoque, estado, duplicado_de, alerta, nombre_norm, regla_dup, vigencia, vigencia_fuente, consentimiento, afectacion, tenencia, entidad_destino, creado, actualizado)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(
     radicado, d.fuente || 'whatsapp', d.ciudad, d.nombre, doc_hash, doc_ult4, tel_hash, d.telefono ? cifrar(String(d.telefono).replace(/\D/g, '')) : null, d.actividad, d.perdida,
-    d.barrio || null, d.personas_cargo ?? null, d.enfoque || 'Ninguno', estado, duplicado_de, alerta, nombre_norm, regla_dup, vig.estado, vig.fuente, d.consentimiento ? 1 : 0, creado, creado);
-  registrarEvento('registro', radicado, d.ciudad, { fuente: d.fuente || 'whatsapp', estado, ...(regla_dup ? { alerta: regla_dup } : {}), ...(vig.estado === 'fallecido' ? { vigencia: 'fallecido' } : {}) }, ts && ts.replace(' ', 'T') + 'Z');
+    d.barrio || null, d.personas_cargo ?? null, d.enfoque || 'Ninguno', estado, duplicado_de, alerta, nombre_norm, regla_dup, vig.estado, vig.fuente, d.consentimiento ? 1 : 0, d.afectacion || null, d.tenencia || null, d.entidad_destino || null, creado, creado);
+  registrarEvento('registro', radicado, d.ciudad, { fuente: d.fuente || 'whatsapp', estado, ...(d.entidad_destino ? { entidad: d.entidad_destino } : {}), ...(regla_dup ? { alerta: regla_dup } : {}), ...(vig.estado === 'fallecido' ? { vigencia: 'fallecido' } : {}) }, ts && ts.replace(' ', 'T') + 'Z');
   return { id: Number(info.lastInsertRowid), radicado, estado, alerta, vigencia: vig.estado, duplicados: dups };
 }
 
