@@ -13,7 +13,7 @@ const wa = require('./channels/whatsapp');
 const publico = require('./publico');
 
 const PORT = Number(process.env.PORT || 3000);
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'apoyos2026';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || require('crypto').randomBytes(9).toString('base64url');
 const PUB = path.join(__dirname, 'public');
 
 // Notificaciones pendientes para el simulador (por teléfono).

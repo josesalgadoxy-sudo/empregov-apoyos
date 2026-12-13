@@ -105,4 +105,6 @@ Para conectar WhatsApp con el número de prueba gratuito de Meta, siga [platafor
 
 ## Licencia y aviso
 
+Código bajo licencia MIT (ver `LICENSE`).
+
 Prototipo de hackathon. No es un sitio oficial de ninguna entidad pública. Los comprobantes no los genera el sistema: solo se enlazan los que emite la entidad competente.
