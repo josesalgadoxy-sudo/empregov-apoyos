@@ -60,7 +60,12 @@ function elegir(entrada, opciones) {
   const n = parseInt(t, 10);
   if (String(n) === t && n >= 1 && n <= opciones.length) return opciones[n - 1];
   const norm = store.normalizarNombre(t);
-  return opciones.find(o => store.normalizarNombre(o.titulo) === norm) || null;
+  if (!norm) return null;
+  const exacta = opciones.find(o => store.normalizarNombre(o.titulo) === norm || store.normalizarNombre(o.id) === norm);
+  if (exacta) return exacta;
+  // "Sí", "si", "No" escritos a mano: vale si solo una opción empieza por esa palabra.
+  const empiezan = opciones.filter(o => store.normalizarNombre(o.titulo).split(' ')[0] === norm);
+  return empiezan.length === 1 ? empiezan[0] : null;
 }
 
 function cargarSesion(usuario) {

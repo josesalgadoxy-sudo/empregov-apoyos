@@ -127,3 +127,10 @@ test('trazabilidad cuenta confirmaciones del paso 5 con supresión', () => {
   const cali = t.ciudades.find(c => c.ciudad === 'Cali');
   assert.ok(['<5', 'oculto', 0].includes(cali.confirmo_recibido) || cali.confirmo_recibido >= 5);
 });
+
+test('acepta "Sí" o "No" escritos a mano, con o sin tilde', () => {
+  let r = hablar('3017770001', 'No aparezco en el censo', 'Sí');
+  assert.match(todo(r), /1\/4/);
+  r = hablar('3017770002', 'No aparezco en el censo', 'NO');
+  assert.match(todo(r), /no guardamos nada/);
+});
