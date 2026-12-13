@@ -25,8 +25,8 @@ function cifrasOficiales(ciudad) {
     t += ` (corte ${fecha(p.corte)}; fuente: ${p.fuente})`;
     lineas.push(t);
   }
-  const al = D.alertas.filter(a => a.ciudad === ciudad && a.nivel === 'alta');
-  if (al.length) lineas.push('', '⚠️ ' + al.map(a => a.titulo).join('. ') + '.');
+  const al = (D.por_aclarar || []).filter(a => a.ciudad === ciudad);
+  if (al.length) lineas.push('', '🔎 Datos por aclarar con ' + al[0].entidad + ': ' + al.map(a => a.titulo).join('. ') + '.');
   lineas.push('', 'Son cifras agregadas de la alcaldía; no son datos personales. El detalle y las fuentes están en el tablero público.');
   return lineas.join('\n');
 }

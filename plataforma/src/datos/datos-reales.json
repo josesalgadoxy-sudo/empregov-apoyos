@@ -1,6 +1,6 @@
 {
  "corte": "2026-12-12",
- "nota": "Solo datos reales con fuente. Extraídos con el conector Croma (DANE, SECOP II, lectura de páginas oficiales) el 12-dic-2026, más fuentes oficiales fuera de Croma indicadas en cada fila. Nada personal: todo es agregado.",
+ "nota": "Solo datos oficiales con fuente, consultados con el conector Croma (DANE, SECOP II, páginas de las alcaldías) el 12-dic-2026. Los datos van desde el 10-sep hasta el 30-nov de 2026 según la fuente. No se usa prensa. Nada personal: todo es agregado.",
  "dane": {
   "fuente": "DANE, Censo 2018 (CNPV) e IPM municipal 2018, vía Croma (dane_census_municipalities, dane_municipal_ipm)",
   "url": "https://www.dane.gov.co/files/investigaciones/condiciones_vida/pobreza/2018/informacion-censal/anexo-censal-pobreza-municipal-2018.xlsx",
@@ -161,8 +161,9 @@
   "pagados_hogares": 23706,
   "pagados_calculo": "18.012 (Cali) + 5.694 (Pereira)",
   "monto_aprobado_millones": 80243,
-  "monto_calculo": "$56.737,8 M + $7.210,4 M + $3.038,4 M + $4.020 M + $5.981,8 M + $3.254,6 M (montos calculados con el valor unitario oficial)",
-  "nota": "Los 23.706 hogares son un piso: Cali solo cuenta a quienes cobraron dos pagos. Los cortes están hasta dos meses separados. El apoyo UNGRD es para hogares damnificados en general, no solo comerciantes informales."
+  "monto_calculo": "Cali UNGRD $63.948,2 M (18.012 pagados + 2.289 aprobados × $3.150.000) + Pereira UNGRD $9.236,4 M (8.792 × $1.050.543) + Pereira vendedores $4.020 M (4.020 × $1.000.000, anunciado) + Manizales arriendo $3.038,4 M (8.511 × $357.000)",
+  "nota": "Los 23.706 hogares son un piso: Cali solo cuenta a quienes cobraron dos pagos. Los cortes están hasta dos meses separados. El apoyo UNGRD es para hogares damnificados en general, no solo comerciantes informales.",
+  "monto_nota": "Suma hecha por nosotros: techo teórico. No incluye Cali Somos Todos ($10.300 M) ni el apoyo a comerciantes formales de Pereira."
  },
  "secop": {
   "fuente": "SECOP II vía Croma (secop_contract), consultado el 12-dic-2026; mismo dato en la API pública de datos.gov.co (conjunto jbjy-vk9h)",
@@ -217,107 +218,6 @@
    "Un contrato de Pereira para los comerciantes formales"
   ]
  },
- "alertas": [
-  {
-   "nivel": "alta",
-   "ciudad": "Pereira",
-   "titulo": "El operador de la ayuda a vendedores tiene contrato por $0",
-   "detalle": "El boletín anuncia 4.020 × $1.000.000 = $4.020 millones (cálculo propio). El contrato del operador Apostar (CO1.PCCNTR.9915421) vale $0 en SECOP. El dinero puede pagarse por otra vía, pero no se ve en SECOP.",
-   "fuentes": [
-    "pei-ruvip",
-    "CO1.PCCNTR.9915421"
-   ]
-  },
-  {
-   "nivel": "alta",
-   "ciudad": "Pereira",
-   "titulo": "No hay cifra oficial de vendedores que cobraron",
-   "detalle": "Prensa: más de 1.280 cobraron (secretario de Gobierno, 17-sep); el alcalde dijo \"cerca de 5.000\" (12-nov) y \"5.100 pequeños comerciantes\" (11-nov). La lista oficial es de 4.020. Las cifras no cuadran.",
-   "fuentes": [
-    "pei-ruvip",
-    "prensa"
-   ]
-  },
-  {
-   "nivel": "media",
-   "ciudad": "Manizales",
-   "titulo": "El contrato de la Cruz Roja alcanza para 1.655 subsidios más de los reportados",
-   "detalle": "$3.629.262.000 ÷ $357.000 = 10.166 subsidios exactos (cálculo propio) frente a 8.511 entregados. El contrato incluye comerciantes y el balance no los separa.",
-   "fuentes": [
-    "man-arriendo",
-    "CO1.PCCNTR.9960741"
-   ]
-  },
-  {
-   "nivel": "media",
-   "ciudad": "Cali",
-   "titulo": "Dos cifras de pagos sin corte comparable",
-   "detalle": "La página \"Apoyos económicos\" dice 9.025 familias y $9.476 millones; el informe dice 18.012 hogares con dos pagos. Ninguna aclara a qué pago ni a qué corte corresponde. Se usa solo el informe.",
-   "fuentes": [
-    "cali-rud"
-   ]
-  },
-  {
-   "nivel": "media",
-   "ciudad": "Pereira",
-   "titulo": "El último dato oficial de pagos es del 7 de octubre",
-   "detalle": "La Gobernación abrió el 2.º y 3.er pago el 10-dic sin cifras. El corte tiene más de dos meses.",
-   "fuentes": [
-    "pei-ungrd"
-   ]
-  },
-  {
-   "nivel": "baja",
-   "ciudad": "Cali",
-   "titulo": "No se sabe si el contrato de Corpovalle es parte de Cali Somos Todos",
-   "detalle": "Cali Somos Todos: $10.300 millones, ejecución inicial de $7.359 millones. Contrato con Corpovalle: $3.808 millones para reactivación. No se encontró en SECOP un contrato con el nombre del programa.",
-   "fuentes": [
-    "cali-semilla",
-    "CO1.PCCNTR.10132919"
-   ]
-  },
-  {
-   "nivel": "baja",
-   "ciudad": "Cali",
-   "titulo": "Unas 4.000 familias esperan entrar al RUD",
-   "detalle": "Procuraduría, según El Tiempo (10-dic). Solo contexto: no entra a los totales.",
-   "fuentes": [
-    "prensa"
-   ]
-  }
- ],
- "prensa": [
-  {
-   "ciudad": "Pereira",
-   "dato": "Más de 1.280 vendedores habían cobrado",
-   "quien": "Secretario de Gobierno",
-   "fecha": "2026-09-17"
-  },
-  {
-   "ciudad": "Pereira",
-   "dato": "Cerca de 5.000 / 5.100 pequeños comerciantes",
-   "quien": "Alcalde",
-   "fecha": "2026-11-12"
-  },
-  {
-   "ciudad": "Manizales",
-   "dato": "Cerca de 200 comercios con apoyo",
-   "quien": "Alcalde",
-   "fecha": "2026-12-10"
-  },
-  {
-   "ciudad": "Nacional",
-   "dato": "Fondo Milagro: $624.656 millones aprobados frente a $7.440 millones en procesos contractuales. Sin verificar",
-   "quien": "Prensa",
-   "fecha": "2026-11"
-  },
-  {
-   "ciudad": "Nacional",
-   "dato": "UNGRD, Resolución 0765: $343.515 millones girados a fondos territoriales; a Cali le corresponden $65.302 millones. Pagos por Gane-SuperGIROS y Movii",
-   "quien": "El País y La FM",
-   "fecha": "2026-12-11"
-  }
- ],
  "duplicados": {
   "estado": "Sin cruce cargado",
   "metodo": "Cada alcaldía calcula HMAC-SHA256 de TIPO|NUMERO con una clave común en custodia; un custodio neutral cruza y publica solo conteos; 1 a 4 se publica como <5. Duplicado = misma persona en el mismo tipo de apoyo en dos ciudades.",
@@ -329,5 +229,102 @@
   "Listas reales hasheadas de las tres alcaldías",
   "Un dato oficial de Pereira posterior al 7-oct y de vendedores que cobraron",
   "Que Cali separe comerciantes formales e informales"
+ ],
+ "consultado": "2026-12-12",
+ "por_aclarar": [
+  {
+   "id": "pei-apostar",
+   "ciudad": "Pereira",
+   "tipo": "Diferencia entre fuentes",
+   "titulo": "El contrato del operador de la ayuda a vendedores figura por $0 en SECOP",
+   "que_sabemos": "La Alcaldía anunció $1.000.000 para cada uno de los 4.020 vendedores del registro de vendedores informales: unos $4.020 millones (suma nuestra). El contrato con Apostar (CO1.PCCNTR.9915421) para entregar esas ayudas figura por $0 y terminó el 6-dic-2026. El 26-oct se agregaron 99 vendedores.",
+   "explicacion": "El dinero puede salir del presupuesto de la Alcaldía y el contrato cubrir solo la operación, o el valor no se actualizó en SECOP.",
+   "entidad": "Alcaldía de Pereira",
+   "pedir": "De dónde salió el dinero y cuántos vendedores cobraron, con fecha.",
+   "fuentes": [
+    "pei-ruvip",
+    "CO1.PCCNTR.9915421"
+   ]
+  },
+  {
+   "id": "pei-ruvip-cobros",
+   "ciudad": "Pereira",
+   "tipo": "Dato no publicado",
+   "titulo": "No encontramos cuántos vendedores informales ya cobraron",
+   "que_sabemos": "La lista oficial tiene 4.020 vendedores. En las fuentes oficiales revisadas al 12-dic no aparece cuántos cobraron.",
+   "explicacion": "La entrega puede estar en curso y la cifra no se ha publicado.",
+   "entidad": "Alcaldía de Pereira",
+   "pedir": "Conteo de vendedores que cobraron, por fecha.",
+   "fuentes": [
+    "pei-ruvip"
+   ]
+  },
+  {
+   "id": "pei-corte",
+   "ciudad": "Pereira",
+   "tipo": "Dato no publicado",
+   "titulo": "El último dato oficial de pagos a hogares es del 7 de octubre",
+   "que_sabemos": "5.694 hogares cobraron el primer pago y 3.098 estaban pendientes. No encontramos cifras de los pagos siguientes.",
+   "explicacion": "Los pagos siguientes los maneja la UNGRD y la Alcaldía puede no haberlos reportado.",
+   "entidad": "Alcaldía de Pereira y UNGRD",
+   "pedir": "Hogares que cobraron cada pago, con fecha.",
+   "fuentes": [
+    "pei-ungrd"
+   ]
+  },
+  {
+   "id": "man-cruzroja",
+   "ciudad": "Manizales",
+   "tipo": "Diferencia entre fuentes",
+   "titulo": "El contrato de arriendos con la Cruz Roja y el balance no se pueden comparar",
+   "que_sabemos": "El contrato (CO1.PCCNTR.9960741) vale $3.629.262.000, lo que alcanza para 10.166 subsidios de $357.000 (suma nuestra). El balance del 9-nov reporta 8.511 entregados.",
+   "explicacion": "El contrato es un techo para septiembre y octubre e incluye a comerciantes; el balance no los separa y puede faltar el cierre.",
+   "entidad": "Alcaldía de Manizales",
+   "pedir": "Balance final del contrato, separado por familias y comerciantes.",
+   "fuentes": [
+    "man-arriendo",
+    "CO1.PCCNTR.9960741"
+   ]
+  },
+  {
+   "id": "man-arp",
+   "ciudad": "Manizales",
+   "tipo": "Dato no publicado",
+   "titulo": "No hay cifra exacta de Aportes para la Recuperación Patrimonial entregados",
+   "que_sabemos": "La Alcaldía habla de \"más de 100 entregas\" para 2.661 inmuebles que lo requieren (17-nov).",
+   "explicacion": "Es un programa por etapas que sigue en entrega.",
+   "entidad": "Alcaldía de Manizales",
+   "pedir": "Número exacto de aportes entregados y monto, con fecha.",
+   "fuentes": [
+    "man-arp"
+   ]
+  },
+  {
+   "id": "cali-paginas",
+   "ciudad": "Cali",
+   "tipo": "Diferencia entre fuentes",
+   "titulo": "Dos páginas de la Alcaldía muestran cifras de pagos distintas",
+   "que_sabemos": "La página \"Apoyos económicos\" dice 9.025 familias y $9.476 millones, sin fecha. El informe de 4 meses dice 18.012 hogares con dos pagos al 30-nov.",
+   "explicacion": "La página puede estar desactualizada o contar solo un pago.",
+   "entidad": "Alcaldía de Cali",
+   "pedir": "Qué pago y qué fecha cuenta cada cifra.",
+   "fuentes": [
+    "cali-rud"
+   ]
+  },
+  {
+   "id": "cali-corpovalle",
+   "ciudad": "Cali",
+   "tipo": "Dato no publicado",
+   "titulo": "No sabemos si el contrato con Corpovalle es parte de Cali Somos Todos",
+   "que_sabemos": "Cali Somos Todos: $10.300 millones y 867 negocios. Contrato con Corpovalle (CO1.PCCNTR.10132919): $3.808 millones para reactivación, en ejecución hasta el 31-dic. No encontramos en SECOP un contrato con el nombre del programa.",
+   "explicacion": "El programa puede ejecutarse con aliados privados (Cámara de Comercio, Fundación WWB) fuera de SECOP.",
+   "entidad": "Alcaldía de Cali",
+   "pedir": "Qué contratos financian Cali Somos Todos.",
+   "fuentes": [
+    "cali-semilla",
+    "CO1.PCCNTR.10132919"
+   ]
+  }
  ]
 }
