@@ -57,8 +57,8 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ETQ = { registrada:'Registrada', en_revision:'En revisión', posible_duplicado:'Posible duplicado', validada:'Validada', rechazada:'Rechazada', apoyo_asignado:'Apoyo asignado', apoyo_entregado:'Apoyo entregado' };
 const chip = e => `<span class="chip ${e}">${ETQ[e] || e}</span>`;
-const PROGRAMAS = { Cali:['Cali Somos Todos','Fondo Solidario Cali'], Pereira:['Bono vendedores RUVIP Pereira'], Manizales:['ARP Manizales','Auxilio de arriendo Manizales'], _:['Plan Nacional de Reactivación','Aliados privados','MinTIC Apropiación'] };
-const MONTO_SUGERIDO = { 'Bono vendedores RUVIP Pereira': 1000000, 'Auxilio de arriendo Manizales': 357000, 'MinTIC Apropiación': 0 };
+const PROGRAMAS = { Cali:['Cali Somos Todos','Fondo Solidario Cali'], Pereira:['Bono vendedores RUVIP Pereira'], Manizales:['ARP Manizales','Auxilio de arriendo Manizales'], _:['Plan Nacional de Reactivación','Aliados privados','Formación digital (ejemplo)'] };
+const MONTO_SUGERIDO = { 'Bono vendedores RUVIP Pereira': 1000000, 'Auxilio de arriendo Manizales': 357000, 'Formación digital (ejemplo)': 0 };
 const TIPOS = ['Transferencia','Capital semilla','Kit de inventario','Formación digital'];
 let actual = null;
 

@@ -34,7 +34,7 @@ const PROGRAMAS = {
   Cali: [['Cali Somos Todos', 'Capital semilla', 2000000], ['Fondo Solidario Cali', 'Transferencia', 800000]],
   Pereira: [['Bono vendedores RUVIP Pereira', 'Transferencia', 1000000], ['Bono vendedores RUVIP Pereira', 'Transferencia', 1000000]],
   Manizales: [['ARP Manizales', 'Capital semilla', 5000000], ['Auxilio de arriendo Manizales', 'Transferencia', 357000]],
-  _nac: [['Plan Nacional de Reactivación', 'Transferencia', 1000000], ['Aliados privados', 'Kit de inventario', 600000], ['MinTIC Apropiación', 'Formación digital', 0]],
+  _nac: [['Plan Nacional de Reactivación', 'Transferencia', 1000000], ['Aliados privados', 'Kit de inventario', 600000], ['Formación digital (ejemplo)', 'Formación digital', 0]],
 };
 const REPORTES = ['Me cobraron por inscribirme', 'Pagué y no me llegó', 'Alguien no afectado recibió', 'Entrega incompleta', 'Otro'];
 
@@ -135,12 +135,12 @@ const ciclo = p => {
   acciones.push({ t: tAsig, f: () => { ref.id = store.asignarApoyo(p.id, { programa, tipo, monto, lugar: `Punto de entrega ${p.barrio}`, operador: 'operador' }, iso(tAsig)).id; } });
   const tEnt = horaHabil(tAsig + entre(2, 25) * 864e5);
   if (tEnt < FIN && rnd() < 0.86) acciones.push({ t: tEnt, f: () => store.entregarApoyo(ref.id, 'operador', iso(tEnt)) });
-  // Segundo apoyo: formación digital MinTIC para una parte
+  // Segundo apoyo: formación digital (programa de ejemplo) para una parte
   if (rnd() < 0.18) {
     const t2 = horaHabil(tEnt + entre(5, 20) * 864e5);
     const r2 = {};
     if (t2 < FIN) {
-      acciones.push({ t: t2, f: () => { r2.id = store.asignarApoyo(p.id, { programa: 'MinTIC Apropiación', tipo: 'Formación digital', monto: 0, lugar: `Punto Vive Digital ${p.ciudad}` }, iso(t2)).id; } });
+      acciones.push({ t: t2, f: () => { r2.id = store.asignarApoyo(p.id, { programa: 'Formación digital (ejemplo)', tipo: 'Formación digital', monto: 0, lugar: `Punto Vive Digital ${p.ciudad}` }, iso(t2)).id; } });
       const t3 = horaHabil(t2 + entre(3, 15) * 864e5);
       if (t3 < FIN) acciones.push({ t: t3, f: () => store.entregarApoyo(r2.id, 'operador', iso(t3)) });
     }

@@ -191,7 +191,7 @@ function procesar({ usuario, telefono, texto }) {
 
   // Palabras de escape en cualquier momento.
   if (['menu', 'inicio', 'hola', 'buenas', 'buenos dias', 'buenas tardes', 'cancelar', '0'].includes(low) || s.estado === 'inicio') {
-    return ir('menu', {}, menuPrincipal('👋 Hola. Este es el WhatsApp de *Colombia Solidaria*, para seguir las ayudas por el sismo del 10 de agosto en Manizales, Pereira y Cali. Si usted está en el censo de su alcaldía, aquí puede saber en qué va su ayuda.\nEs gratis. Nadie le puede cobrar por esto.'));
+    return ir('menu', {}, menuPrincipal('👋 Hola. Este es el WhatsApp de *Colombia Solidaria* (prototipo de hackathon, no es un canal oficial), para seguir las ayudas por el sismo del 10 de agosto en Manizales, Pereira y Cali. Si usted está en el censo de su alcaldía, aquí puede saber en qué va su ayuda.\nEs gratis. Nadie le puede cobrar por esto.'));
   }
 
   switch (s.estado) {

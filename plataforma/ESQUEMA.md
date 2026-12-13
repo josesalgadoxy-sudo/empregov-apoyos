@@ -34,7 +34,7 @@ Toda la API pública es agregada. **No se exportan registros individuales** (Ley
 - **actividad:** Vendedor ambulante, Vendedor estacionario, Tienda o microcomercio, Venta de comida, Emprendimiento en casa, Otro oficio
 - **perdida:** Perdí mi punto de venta, Perdí mercancía, Perdí ambos, Me tocó moverme de zona, Bajaron mis ventas
 - **enfoque:** Mujer cabeza de hogar, Persona con discapacidad, Comunidad étnica, Joven (18 a 28), Persona mayor, Ninguno
-- **programa:** Fondo Solidario Cali, Reapertura Manizales, Reapertura Pereira, Plan Nacional de Reactivación, Aliados privados, MinTIC Apropiación
+- **programa:** Fondo Solidario Cali, Reapertura Manizales, Reapertura Pereira, Plan Nacional de Reactivación, Aliados privados, Formación digital (ejemplo)
 - **tipo de apoyo:** Transferencia, Capital semilla, Kit de inventario, Formación digital (monto 0)
 - **estado del apoyo:** asignado, entregado
 - **tipo de reporte:** Me cobraron por inscribirme, Pagué y no me llegó, Alguien no afectado recibió, Entrega incompleta, Otro
