@@ -6,6 +6,11 @@ Prototipo para el reto **"Apoyos que se pueden seguir"** del GovTech Hackathon 2
 
 No inscribe personas nuevas. Toma las listas que ya existen, las cruza, y permite seguir cada auxilio de principio a fin. Todo lo que publica es agregado y no contiene datos personales (Ley 1581 de 2012).
 
+## Pruébelo
+
+- **Web (punto de entrada):** https://claude.ai/artifact/HCnmL5oFudVCDH7w9CX4vA. Abrirla desde el computador muestra la versión web (panel, veeduría, entidad de control y fuentes); desde el celular muestra la consulta del damnificado. En el computador, el botón «Ver lo que esta persona ve en su celular» abre esa vista. Cédulas de prueba (personas ficticias): 1088000001, 1144000006, 1053000002. Código en [`tableros/boceto/`](tableros/boceto/).
+- **Bot de WhatsApp:** +1 555 630 2013 (número de prueba de Meta; solo responde a números autorizados).
+
 > **Datos:** las cifras de las páginas públicas son reales y cada una lleva su fuente. Las personas que se cargan en la plataforma son **ficticias** (`npm run seed`). La verificación de vigencia de cédulas es **simulada**; la entidad competente activaría el adaptador real.
 
 ![Trazabilidad con datos de demostración](docs/capturas/trazabilidad-demo.png)
