@@ -13,7 +13,10 @@ const wa = require('./channels/whatsapp');
 const publico = require('./publico');
 
 const PORT = Number(process.env.PORT || 3000);
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || require('crypto').randomBytes(9).toString('base64url');
+// Sin ADMIN_PASSWORD no hay clave conocida: se genera una aleatoria en cada arranque (se avisa en consola, sin mostrarla).
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD && process.env.ADMIN_PASSWORD !== 'cambie-esta-clave'
+  ? process.env.ADMIN_PASSWORD
+  : (console.warn('ADMIN_PASSWORD no definida: /operador queda cerrado hasta que la ponga en configuracion.env'), require('node:crypto').randomBytes(24).toString('hex'));
 const PUB = path.join(__dirname, 'public');
 
 // Notificaciones pendientes para el simulador (por teléfono).

@@ -37,7 +37,7 @@ npm test                 # pruebas del flujo del bot
 `scripts/cargar-banco.js` carga `src/datos/banco-ficticio.json`, un banco de **personas inventadas** para probar la consulta por cédula. `scripts/actualizar-secop.js` refresca el contraste con SECOP II.
 - `/simulador` simulador de WhatsApp para la demo
 - `/consulta` y `/reportar` páginas livianas para celulares de gama baja
-- `/operador` panel de operadores (usuario `operador`, clave `ADMIN_PASSWORD` de su `.env`)
+- `/operador` panel de operadores (usuario `operador`, clave `ADMIN_PASSWORD`, defínala en `configuracion.env`; si falta, se genera una aleatoria y el panel queda cerrado)
 - `/api/agregados`, `/api/publico/bitacora`, `/datos-abiertos.csv` datos públicos agregados
 
 ## Conectar WhatsApp gratis (número de prueba de Meta)
