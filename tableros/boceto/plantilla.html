@@ -424,9 +424,8 @@ body.movil .web{display:none}body:not(.movil)>.app{display:none}
    <div class="chart" id="chart" role="status" aria-live="polite"></div>
   </div>
   <h3 class="sec">Explore los datos</h3>
-  <p class="muted" style="margin:0">Filtre por ciudad y tipo de ayuda. Barra punteada: la entidad no publica ese dato.</p>
+  <p class="muted" style="margin:0">Apoyos a hogares damnificados. Filtre por ciudad; barra punteada: la entidad no publica ese dato.</p>
   <div class="pill" id="f-ciudad" aria-label="Ciudad"></div>
-  <div class="pill" id="f-tipo" aria-label="Tipo de ayuda"></div>
   <div class="minis" id="ex-kpis"></div>
   <div class="cards" id="ex-prog"></div>
   <h3 class="sec">Lo que todavía no cuadra</h3>
@@ -624,11 +623,10 @@ let faqSel=0;
 function pintaFaq(){$('#faq').innerHTML=FAQ.map((x,i)=>`<button type="button" aria-pressed="${i===faqSel}" data-i="${i}"><span class="n">${i+1}</span>${esc(x.q)}</button>`).join('');
  const r=FAQ[faqSel].f(),p=$('#chart');p.innerHTML=`<div class="fade"><h3>${esc(r.t)}</h3>${r.h}<div class="src"><b>Fuente:</b> ${r.s}</div></div>`;grow(p);spin(p)}
 $('#faq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;faqSel=+b.dataset.i;pintaFaq();if(innerWidth<1100)$('#chart').scrollIntoView({behavior:'smooth',block:'start'})});
-let fc='Todas',ft='Todos';
+let fc='Todas',ft='hog';
 const acl=a=>`<div class="card"><span class="tag ${a.tipo==='Dato no publicado'?'t-sd':'t-wa'}">${esc(a.tipo)}</span><h4 style="margin-top:8px">${esc(a.titulo)}</h4><div class="meta">${esc(a.ciudad)} · ${esc(a.entidad)}</div><p>${esc(a.que_sabemos)}</p><p><b>Explicación posible:</b> ${esc(a.explicacion)}</p><p><b>Qué pedir a ${esc(a.entidad)}:</b> ${esc(a.pedir)}</p></div>`;
 function pintaEx(){
  $('#f-ciudad').innerHTML=['Todas',...CIU].map(c=>`<button type="button" aria-pressed="${c===fc}" data-c="${c}">${c==='Todas'?'Todas las ciudades':c}</button>`).join('');
- $('#f-tipo').innerHTML=['Todos','hog'].map(t=>`<button type="button" aria-pressed="${t===ft}" data-t="${t}">${t==='Todos'?'Todos los tipos':TIPO[t]}</button>`).join('');
  const L=D.programas.filter(p=>(fc==='Todas'||p.ciudad===fc)&&(ft==='Todos'||tipoDe(p)===ft));
  const reg=L.filter(p=>p.registrados!=null&&p.pagados!=null);
  $('#ex-kpis').innerHTML=`<div><b>${L.length}</b><span>programas</span></div><div><b>${reg.length?n(reg.reduce((a,p)=>a+p.pagados,0)):'—'}</b><span>entregas con lista conocida</span></div><div><b>${reg.length?n(reg.reduce((a,p)=>a+p.registrados,0)):'—'}</b><span>en esas listas</span></div><div><b>${L.filter(p=>p.pagados==null).length}</b><span>sin cifra de entregas</span></div>`;
@@ -638,7 +636,6 @@ function pintaEx(){
  $('#ex-acl').innerHTML=D.por_aclarar.filter(a=>fc==='Todas'||a.ciudad===fc).map(acl).join('')||'<p class="muted">Nada por aclarar en esta ciudad.</p>';
  grow($('#ex-prog'))}
 $('#f-ciudad').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCiudad(b.dataset.c==='Todas'?'todas':b.dataset.c)});
-$('#f-tipo').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ft=b.dataset.t;pintaEx()}});
 
 /* ---------- Entidad de control ---------- */
 let rg='Pereira';
