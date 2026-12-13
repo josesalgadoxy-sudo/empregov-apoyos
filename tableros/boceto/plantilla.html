@@ -202,6 +202,7 @@ footer{margin:24px 0 10px;font-size:13px;color:var(--mut);text-align:center}
 
 /* ---- combinación: vistas web, app móvil y lógica de los tableros anteriores ---- */
 :root{--ok:var(--green);--li:var(--line);--gr:var(--mut);--warn:var(--orange);--c1:var(--blue);--c2:light-dark(#0f8b8d,#3cc6c8);--c3:var(--orange);--c4:var(--purple)}
+.pctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.csel{padding:4px 6px 4px 8px}.csel .av{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}.csel select{border:0;background:transparent;font-weight:700;font-size:16px;min-height:40px;padding:0 6px;cursor:pointer}
 body.movil .web{display:none}body:not(.movil) .app{display:none}
 [hidden]{display:none!important}
 .view{padding:24px}
@@ -324,14 +325,13 @@ body.movil .web{display:none}body:not(.movil) .app{display:none}
   <a class="t" href="#veeduria" data-v="veeduria"><svg class="i"><use href="#i-people"/></svg>Veeduría</a>
   <a class="t" href="#control" data-v="control"><svg class="i"><use href="#i-bars"/></svg>Entidad de control</a>
   <a class="t" href="#fuentes" data-v="fuentes"><svg class="i"><use href="#i-doc"/></svg>Fuentes</a>
-  <span class="who"><span class="av" id="av">3C</span><select id="vista" aria-label="Ciudad que se muestra"><option value="todas">Las 3 ciudades</option><option>Cali</option><option>Pereira</option><option>Manizales</option></select></span>
  </nav>
 
  <!-- Panel institucional -->
  <div class="view" id="v-panel">
   <div class="phead">
    <div><h2 style="font-size:clamp(26px,3vw,36px)">Panel de Control Institucional</h2><div class="muted" style="font-size:17px;margin-top:6px">Seguimiento de las ayudas por el sismo del 10 de agosto, de la lista a la entrega</div></div>
-   <div class="chip-corte"><svg class="i" style="width:18px;height:18px"><use href="#i-clock"/></svg><span id="corte"></span></div>
+   <div class="pctl"><label class="chip-corte csel"><span class="av" id="av">3C</span><select id="vista" aria-label="Ciudad que se muestra"><option value="todas">Las 3 ciudades</option><option>Cali</option><option>Pereira</option><option>Manizales</option></select></label><div class="chip-corte"><svg class="i" style="width:18px;height:18px"><use href="#i-clock"/></svg><span id="corte"></span></div></div>
   </div>
   <div class="kpis" id="kpis"></div>
   <div class="flow" id="flow" aria-hidden="true"></div>
