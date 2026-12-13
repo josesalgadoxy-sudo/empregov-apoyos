@@ -203,6 +203,29 @@ footer{margin:24px 0 10px;font-size:13px;color:var(--mut);text-align:center}
 /* ---- combinación: vistas web, app móvil y lógica de los tableros anteriores ---- */
 :root{--ok:var(--green);--li:var(--line);--gr:var(--mut);--warn:var(--orange);--c1:var(--blue);--c2:light-dark(#0f8b8d,#3cc6c8);--c3:var(--orange);--c4:var(--purple)}
 .pctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.csel{padding:4px 6px 4px 8px}.csel .av{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}.csel select{border:0;background:transparent;font-weight:700;font-size:16px;min-height:40px;padding:0 6px;cursor:pointer}
+.mtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--bg);border-radius:14px;padding:4px}
+.mtabs button{border:0;background:transparent;border-radius:10px;padding:8px 6px;font-weight:700;font-size:14px;line-height:1.2;min-height:48px;cursor:pointer;color:var(--mut)}
+.mtabs button[aria-selected=true]{background:var(--card);color:var(--navy);box-shadow:0 1px 3px #0f2a5c26}
+:root[data-theme=dark] .mtabs button[aria-selected=true]{color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mtabs button[aria-selected=true]{color:var(--ink)}}
+.mpanel{display:flex;flex-direction:column;gap:16px}
+.pq{font-weight:700;margin:0 0 8px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.pasito{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;font-weight:800;margin-right:6px;flex:none}
+.opciones{display:grid;gap:8px}
+.opciones button{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:700;cursor:pointer;min-height:48px}
+.opciones button small{display:block;font-weight:400;color:var(--mut);font-size:13.5px}
+.opciones button[aria-pressed=true]{border-color:var(--blue);background:var(--blue-s)}
+.progreso{display:flex;gap:6px;margin-bottom:10px}.progreso i{flex:1;height:6px;border-radius:3px;background:var(--line)}.progreso i.on{background:var(--blue)}
+.resumen{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.resumen span{background:var(--blue-s);border-radius:999px;padding:4px 10px;font-size:13.5px}
+.resul{border:2px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;font-size:14.5px}
+.resul.si{border-color:var(--green);background:var(--green-s)}.resul.no{border-color:var(--red);background:var(--red-s)}.resul.nose{border-color:var(--orange);background:var(--orange-s)}
+.resul .sello{font-weight:800;font-size:16px}
+.resul blockquote{margin:8px 0 0;padding:6px 10px;border-left:3px solid var(--line);background:var(--card);border-radius:8px;font-size:14px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:12px;margin:6px 0;cursor:pointer;font-size:15px}
+.app .checks input{width:22px;height:22px;flex:none;margin-top:1px;padding:0}
+.app textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;line-height:1.45;background:var(--bg);color:var(--ink);resize:vertical}
+.donde{display:grid;gap:8px}.donde div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px}.donde b{display:block}
+.sec2{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:0 16px;min-height:44px;font-weight:700;cursor:pointer}
 body.movil .web{display:none}body:not(.movil) .app{display:none}
 [hidden]{display:none!important}
 .view{padding:24px}
@@ -299,11 +322,36 @@ body.movil .web{display:none}body:not(.movil) .app{display:none}
 <!-- ===== App del damnificado (solo cuando se entra desde el celular) ===== -->
 <main class="app" id="app" aria-label="Consulta de mi ayuda">
  <div class="ph-head"><svg class="logo" viewBox="30 10 505 690" aria-hidden="true"><use href="#logo"/></svg>Colombia Solidaria<a href="#panel" id="a-web">Versión web</a></div>
- <div><div class="hola" id="m-hola">Consulta tu ayuda</div><div class="muted" id="m-sub" style="font-size:15px">Escribe tu cédula y te decimos en qué va tu apoyo por el sismo.</div></div>
- <form id="fm" autocomplete="off"><input id="mc" inputmode="numeric" maxlength="14" placeholder="Número de cédula" aria-label="Número de cédula"><button class="btn">Consultar</button></form>
- <div class="aviso">Demostración con personas <b>ficticias</b>. Pruebe: <span id="m-ej"></span>. Tu cédula se convierte en un código antes de buscar.</div>
- <div id="m-out" role="status" aria-live="polite"></div>
- <section><h3 style="font-size:19px;margin-bottom:10px">Qué ayudas hay en tu ciudad</h3><div id="m-cajas" style="display:grid;gap:8px"></div></section>
+ <div class="mtabs" role="tablist" aria-label="Qué quiere hacer">
+  <button role="tab" id="mt-consulta" aria-controls="mp-consulta" aria-selected="true">Mi ayuda</button>
+  <button role="tab" id="mt-puedo" aria-controls="mp-puedo" aria-selected="false" tabindex="-1">¿Puedo recibir un apoyo?</button>
+  <button role="tab" id="mt-carta" aria-controls="mp-carta" aria-selected="false" tabindex="-1">Derecho de petición</button>
+ </div>
+
+ <section class="mpanel" id="mp-consulta" role="tabpanel" aria-labelledby="mt-consulta">
+  <div><div class="hola" id="m-hola">Consulta tu ayuda</div><div class="muted" id="m-sub" style="font-size:15px">Escribe tu cédula y te decimos en qué va tu apoyo por el sismo.</div></div>
+  <form id="fm" autocomplete="off"><input id="mc" inputmode="numeric" maxlength="14" placeholder="Número de cédula" aria-label="Número de cédula"><button class="btn">Consultar</button></form>
+  <div class="aviso">Demostración con personas <b>ficticias</b>. Pruebe: <span id="m-ej"></span>. Tu cédula se convierte en un código antes de buscar.</div>
+  <div id="m-out" role="status" aria-live="polite"></div>
+  <section><h3 style="font-size:19px;margin-bottom:10px">Qué ayudas hay en tu ciudad</h3><div id="m-cajas" style="display:grid;gap:8px"></div></section>
+ </section>
+
+ <section class="mpanel" id="mp-puedo" role="tabpanel" aria-labelledby="mt-puedo" hidden>
+  <div><div class="hola">¿Puedo recibir un apoyo?</div><div class="muted" style="font-size:15px">Cuatro preguntas, sin datos personales. Comparamos tus respuestas con lo que publicaron las alcaldías. Es una orientación: solo la alcaldía decide quién recibe el apoyo.</div></div>
+  <div id="wiz"></div>
+ </section>
+
+ <section class="mpanel" id="mp-carta" role="tabpanel" aria-labelledby="mt-carta" hidden>
+  <div><div class="hola">Derecho de petición</div><div class="muted" style="font-size:15px">Es gratis, no necesita abogado y puede ser verbal o escrito. La alcaldía debe responder dentro de los <b>15 días</b> siguientes a recibirlo; si pide documentos o información, dentro de <b>10 días</b> (Ley 1755 de 2015, artículos 13 a 16).</div></div>
+  <div><p class="pq"><span class="pasito">1</span>¿A qué alcaldía le escribe?</p><div class="opciones" id="cCiudad"></div></div>
+  <div><p class="pq"><span class="pasito">2</span>¿Qué quiere pedir? <span class="muted small">(puede marcar varias)</span></p><div class="checks" id="cPide"></div></div>
+  <div><p class="pq"><span class="pasito">3</span>¿Cómo lo afectó el sismo?</p><div class="opciones" id="cAfecta"></div></div>
+  <div><p class="pq"><span class="pasito">4</span>Su carta <span class="muted small">Llene lo que está entre [corchetes].</span></p>
+   <textarea id="cTexto" rows="16" readonly aria-label="Carta de derecho de petición"></textarea>
+   <p style="margin:8px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" class="btn" id="cCopiar">Copiar carta</button><span id="cCopiado" class="muted small" role="status"></span></p></div>
+  <div><p class="pq"><span class="pasito">5</span>¿Dónde la entrego?</p><div class="donde" id="cDonde"></div><p class="muted small" id="cFuente" style="margin:8px 0 0"></p></div>
+ </section>
+
  <a class="wa" href="https://wa.me/15556302013?text=Hola%2C%20quiero%20consultar%20mi%20ayuda" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Consultar por WhatsApp</a>
  <div class="ficti">Prototipo EmpreGov. «Colombia Solidaria» es un nombre de demostración, no una página oficial. El recibo siempre lo da la entidad.</div>
 </main>
@@ -617,14 +665,137 @@ function movil(r){
  <ol class="vsteps">${ps.slice(0,4).map((p,i)=>`<li class="${p.s}"><span class="st ${p.s}">${p.s==='cur'?'':ICON[p.s]}</span><span><b>${T4[i]}</b><small>${esc(p.s==='todo'?'Pendiente':p.d)}</small></span></li>`).join('')}</ol>
  <div class="info"><span class="n">i</span><span>${{entregado:'Tu ayuda figura como entregada. Te pediremos por WhatsApp que confirmes que la recibiste.',aprobado_pendiente_cobro:'Tu ayuda está aprobada. Te notificaremos cuando se confirme la entrega.',inscrito_sin_aprobar:'Estás inscrito. Te avisaremos cuando la entidad apruebe tu ayuda.',en_revision:'Hay un dato por revisar en tu registro. La alcaldía te contactará.',sin_apoyo:'Estás en el censo pero no tienes apoyo asignado. Puedes pedir revisión por WhatsApp.'}[e]||''}</span></div>
  <p style="margin:12px 0 0;font-size:14.5px"><a href="${esc(r.enlace)}" target="_blank" rel="noopener">Ver la información oficial de la entidad</a>. El recibo lo da la entidad.</p>
+ <p><button type="button" class="sec2" data-ir="carta" data-c="${esc(r.ciudad)}">Preguntarle por escrito a la Alcaldía de ${esc(r.ciudad)}</button></p>
  <p class="ficti" style="margin-top:8px">Persona ficticia de prueba.</p>`}
 let intentos=0;
 $('#fm').addEventListener('submit',async ev=>{ev.preventDefault();const v=$('#mc').value.replace(/[\s.]/g,'');
  if(!/^\d{6,12}$/.test(v)){$('#m-out').innerHTML='<p class="aviso">Escribe solo los números de la cédula (6 a 12 dígitos).</p>';return}
  if(++intentos>10){$('#m-out').innerHTML='<p class="aviso">Demasiadas consultas seguidas. Recarga la página para seguir.</p>';return}
  const i=await buscar(v);
- if(i<0){$('#m-hola').textContent='No encontramos tu cédula';$('#m-out').innerHTML=`<div class="ok-box no"><span class="dot">?</span><span><b>No apareces en los censos</b><br><span class="small">Puedes pedir que te revisen.</span></span></div><p style="font-size:14.5px">Escríbele al bot de WhatsApp: te hará las preguntas del Registro Único de Damnificados y enviará una <b>solicitud de inclusión</b> a tu alcaldía. No es una inscripción ni garantiza un apoyo.</p><a class="wa" href="${WAURL}" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Pedir revisión por WhatsApp</a>`;return}
+ if(i<0){$('#m-hola').textContent='No encontramos tu cédula';$('#m-out').innerHTML=`<div class="ok-box no"><span class="dot">?</span><span><b>No apareces en los censos</b><br><span class="small">Puedes pedir que te revisen.</span></span></div><p style="font-size:14.5px">Escríbele al bot de WhatsApp: te hará las preguntas del Registro Único de Damnificados y enviará una <b>solicitud de inclusión</b> a tu alcaldía. No es una inscripción ni garantiza un apoyo.</p><p style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="sec2" data-ir="puedo">¿Puedo recibir un apoyo?</button><button type="button" class="sec2" data-ir="carta">Escribir un derecho de petición</button></p><a class="wa" href="${WAURL}" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Pedir revisión por WhatsApp</a>`;return}
  movil(B.registros[i])});
+
+/* ---------- App: pestañas ---------- */
+const MT=['consulta','puedo','carta'];
+function abrirM(t,foco){MT.forEach(x=>{const on=x===t;const b=$('#mt-'+x);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#mp-'+x).hidden=!on});if(foco)$('#mt-'+t).focus();scrollTo(0,0)}
+MT.forEach((t,i)=>{$('#mt-'+t).addEventListener('click',()=>abrirM(t));$('#mt-'+t).addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();abrirM(MT[(i+d+MT.length)%MT.length],true)}})});
+$('#app').addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(!b)return;if(b.dataset.c)elegirCiudad(b.dataset.c);abrirM(b.dataset.ir,true)});
+
+/* ---------- App: ¿Puedo recibir un apoyo? (reglas fijas con las fuentes oficiales, sin IA) ---------- */
+const PASOS=[
+ {k:'ciudad',q:'¿En qué ciudad vive?',ops:[['Cali','Cali'],['Pereira','Pereira'],['Manizales','Manizales']]},
+ {k:'oficio',q:'¿A qué se dedica?',ops:[['informal','Vendedor informal','Ventas en la calle o sin registro'],['formal','Comerciante formal','Negocio con registro mercantil'],['otro','Otro trabajo']]},
+ {k:'vivienda',q:'¿Cómo quedó su vivienda tras el sismo?',ops:[['destruida','Destruida o inhabitable','No se puede vivir en ella'],['danos','Con daños','Pero se puede vivir'],['sin','Sin daños']]},
+ {k:'registro',q:'¿Está inscrito en algún registro de la alcaldía por el sismo?',ops:[['rud','Registro de damnificados','RUD'],['ruvip','Registro de vendedores informales','RUVIP (Pereira)'],['no','No estoy inscrito'],['nose','No sé']]}];
+const BOL={cali:{t:'Alcaldía de Cali, boletín del 5-dic-2026',u:'https://www.cali.gov.co/boletines/publicaciones/195855/a-partir-del-9-de-diciembre-se-podra-reclamar-el-tercer-pago-del-apoyo-economico-a-damnificados-por-el-sismo-en-puntos-gane-supergiros/'},
+ caliInf:{t:'Alcaldía de Cali, informe de gestión de 4 meses',u:'https://transparenciaenlaemergencia.ia.cali.gov.co/informe'},
+ pei11375:{t:'Alcaldía de Pereira, publicación 11375 (7-oct-2026)',u:'https://www.pereira.gov.co/publicaciones/11375'},
+ pei11309:{t:'Alcaldía de Pereira, publicación 11309 (10-sep-2026)',u:'https://www.pereira.gov.co/publicaciones/11309'},
+ manBal:{t:'Alcaldía de Manizales, balance del 9-nov-2026',u:'https://centrodeinformacion.manizales.gov.co/tres-meses-despues-del-sismo-del-10-de-agosto-asi-va-la-recuperacion-de-manizales/'},
+ manArp:{t:'Alcaldía de Manizales, 19-nov-2026',u:'https://centrodeinformacion.manizales.gov.co/manizales-continua-con-los-aportes-para-la-recuperacion-patrimonial-a-propietarios-de-viviendas-y-comerciantes-afectados-por-el-sismo/'}};
+function evaluar(r){const L=[],add=(apoyo,res,razon,cita,b)=>L.push({apoyo,res,razon,cita,b});
+ const enRUD=r.registro==='rud',nose=r.registro==='nose';
+ if(r.ciudad==='Cali'){
+  add('Apoyo económico de la UNGRD a hogares damnificados ($1.050.000 por pago)',r.vivienda==='sin'?'no':enRUD?'si':nose?'nose':'no',
+   r.vivienda==='sin'?'Es para hogares damnificados; usted dice que su vivienda no tuvo daños.':enRUD?'Está en el registro de damnificados; falta que cumpla los requisitos de la UNGRD, que la alcaldía verifica.':nose?'Primero averigüe si su hogar está en el registro de damnificados (RUD).':'Se entrega a hogares del registro de damnificados, y usted dice que no está inscrito.',
+   'destinado a los hogares damnificados por el sismo que cumplen con los requisitos establecidos por la Unidad Nacional para la Gestión del Riesgo de Desastres (UNGRD)',BOL.cali);
+  add('Cali Somos Todos, capital semilla en especie para negocios',r.oficio==='formal'?'si':'no',r.oficio==='formal'?'Es para negocios afectados; la alcaldía pide registro mercantil.':'La alcaldía pide registro mercantil, así que un negocio informal o sin negocio no parece cumplir.',null,BOL.caliInf)}
+ if(r.ciudad==='Pereira'){
+  add('Apoyo económico de la UNGRD ($1.050.543 por hogar)',enRUD&&r.vivienda==='destruida'?'si':nose?'nose':'no',
+   enRUD&&r.vivienda==='destruida'?'Está en el registro de damnificados y su vivienda quedó destruida o inhabitable.':nose?'Averigüe si su hogar quedó en el registro de damnificados con corte al 24 de agosto.':!enRUD?'Es para hogares del registro de damnificados, y usted dice que no está inscrito.':'Solo cubre viviendas destruidas o inhabitables.',
+   'cuya vivienda presentó condición de destrucción o inhabitabilidad',BOL.pei11375);
+  add('Subsidio a vendedores informales del RUVIP ($1.000.000)',r.oficio!=='informal'?'no':r.registro==='ruvip'?'si':nose?'nose':'no',
+   r.oficio!=='informal'?'Es solo para vendedores informales.':r.registro==='ruvip'?'Es vendedor informal y está en el RUVIP.':nose?'Averigüe si está en el registro de vendedores informales (RUVIP).':'Es para vendedores registrados en el RUVIP.',
+   'destinado a 4.020 vendedores informales registrados en el RUVIP impactados por la calamidad',BOL.pei11309);
+  add('Apoyo a comerciantes formales (hasta $5.000.000)',r.oficio==='formal'?'si':'no',r.oficio==='formal'?'Es para comerciantes formales de la ciudad.':'Es solo para comerciantes formales.',
+   'un apoyo directo de hasta $5.000.000 de pesos para 1.400 comerciantes formales de la ciudad',BOL.pei11309)}
+ if(r.ciudad==='Manizales'){
+  add('Subsidio municipal de arrendamiento ($357.000 al mes)',r.vivienda==='destruida'?'si':r.vivienda==='danos'?'nose':'no',
+   r.vivienda==='destruida'?'Su vivienda no se puede habitar, y el subsidio es para tener dónde vivir mientras se define su situación.':r.vivienda==='danos'?'Depende de la evaluación técnica de su vivienda.':'Es para familias que necesitan otro lugar para vivir.',
+   'Este aporte permite que las familias beneficiarias cuenten con un lugar para vivir mientras se define la situación de sus viviendas.',BOL.manBal);
+  add('Aportes para la Recuperación Patrimonial (ARP)',r.vivienda==='sin'&&r.oficio!=='formal'?'no':'nose',
+   r.vivienda==='sin'&&r.oficio!=='formal'?'Es para inmuebles con daños, y usted dice que su vivienda no tuvo daños.':'Es para propietarios de viviendas o locales con daños; depende de que sea propietario y de la valoración técnica.',
+   'estrategia de apoyo económico dirigida a propietarios de viviendas y comerciantes cuyos inmuebles presentaron daños por el movimiento telúrico',BOL.manArp)}
+ return L}
+const resp={};let wp=0;
+const SELLO={si:'Podría aplicar',no:'Por lo que respondió, no parece aplicar',nose:'Con lo publicado no se puede saber'};
+function pintarWiz(){
+ const bar=`<div class="progreso" aria-hidden="true">${PASOS.map((_,i)=>`<i class="${i<=wp?'on':''}"></i>`).join('')}</div>`;
+ const resumen=PASOS.filter(p=>resp[p.k]).map(p=>`<span>${esc(p.ops.find(o=>o[0]===resp[p.k])[1])}</span>`).join('');
+ if(wp<PASOS.length){const p=PASOS[wp];
+  $('#wiz').innerHTML=`${bar}<p class="muted small" style="margin:0">Paso ${wp+1} de ${PASOS.length}</p><h3 style="margin:2px 0 10px;font-size:19px" tabindex="-1" id="wizQ">${esc(p.q)}</h3>
+   <div class="opciones">${p.ops.map((o,i)=>`<button type="button" data-o="${i}" aria-pressed="${resp[p.k]===o[0]}">${esc(o[1])}${o[2]?`<small>${esc(o[2])}</small>`:''}</button>`).join('')}</div>
+   ${wp?'<p><button type="button" class="sec2" id="wizAtras">Atrás</button></p>':''}${resumen?`<div class="resumen">${resumen}</div>`:''}`;return}
+ const L=evaluar(resp);
+ $('#wiz').innerHTML=`${bar}<h3 style="margin:0;font-size:19px" tabindex="-1" id="wizQ">Lo que encontramos en ${esc(resp.ciudad)}</h3><div class="resumen">${resumen}</div>
+  ${L.map(v=>`<div class="resul ${v.res}"><div class="sello">${SELLO[v.res]}</div><b>${esc(v.apoyo)}</b><p style="margin:4px 0">${esc(v.razon)}</p>${v.cita?`<blockquote>«${esc(v.cita)}»</blockquote>`:''}<div class="small" style="margin-top:6px">Fuente: <a href="${esc(v.b.u)}" target="_blank" rel="noopener">${esc(v.b.t)}</a></div></div>`).join('')}
+  <p class="muted small">Es una orientación, no una decisión oficial. Si cree que cumple y no lo incluyeron, pregúntele a la alcaldía por escrito.</p>
+  <p style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" data-ir="carta" data-c="${esc(resp.ciudad)}">Escribirle a la Alcaldía de ${esc(resp.ciudad)}</button><button type="button" class="sec2" id="wizAtras">Cambiar respuestas</button></p>`}
+$('#wiz').addEventListener('click',e=>{const o=e.target.closest('[data-o]');
+ if(o){const p=PASOS[wp];resp[p.k]=p.ops[o.dataset.o][0];wp++;pintarWiz();$('#wizQ').focus();return}
+ if(e.target.closest('#wizAtras')){wp=Math.max(0,wp-1);pintarWiz();$('#wizQ').focus()}});
+pintarWiz();
+
+/* ---------- App: derecho de petición (sin IA, sin datos personales) ---------- */
+const RADICAR={
+ Cali:{fuente:'https://www.cali.gov.co/participacion/publicaciones/161722/tu-solicitud-es-importante-accede-al-boton-pqrsd-para-conocerla/',canales:[
+  ['Por internet','Botón "PQRSD" (radicación en línea) en www.cali.gov.co, las 24 horas.','https://www.cali.gov.co/participacion/publicaciones/135304/canal-virtual-de-atencion-al-ciudadano/'],
+  ['Por correo','contactenos@cali.gov.co, las 24 horas.'],
+  ['En persona','Ventanilla Única del Centro Administrativo Municipal (CAM), Avenida 2 Norte # 10-70, sótano 1, lunes a viernes de 8:00 a.m. a 4:30 p.m. También en la Ventanilla Única del C.A.L.I. de su comuna y en el Centro Comercial Aristi.'],
+  ['Por teléfono (orientación)','Línea 195 o 01 8000 222 195, lunes a viernes de 8:00 a.m. a 4:30 p.m.']]},
+ Pereira:{fuente:'https://www.pereira.gov.co/publicaciones/11200/radicar-pqrsd/',canales:[
+  ['Por internet','Formulario "Radicar PQRSD" en www.pereira.gov.co.','https://www.pereira.gov.co/publicaciones/11200/radicar-pqrsd/'],
+  ['Por correo','contactenos@pereira.gov.co'],
+  ['En persona','Sede principal de la Alcaldía, Carrera 7 No. 18-55, lunes a jueves de 7:00 a.m. a 12:00 m. y de 1:00 a 4:00 p.m.; viernes de 7:00 a.m. a 3:00 p.m.'],
+  ['Por teléfono (orientación)','(606) 324 8000 o (606) 324 8179.']]},
+ Manizales:{fuente:'https://manizales.gov.co/atencion-ciudadania/puntos-de-atencion/',canales:[
+  ['Por internet','Ventanilla virtual ventanilla.manizales.gov.co (la Alcaldía pide radicar ahí toda petición). Se puede radicar de forma anónima.','https://ventanilla.manizales.gov.co/'],
+  ['En persona','Ventanilla Única del Centro Administrativo Municipal (CAM), Calle 19 No. 21-44, lunes a jueves de 7:00 a.m. a 12:00 m. y de 1:30 a 4:30 p.m.; viernes de 7:00 a.m. a 3:00 p.m.'],
+  ['Por teléfono (orientación)','Conmutador (606) 892 8000.']]}};
+const PIDE=[
+ ['si','Saber si estoy en la lista de beneficiarios','Que me informen si estoy incluido(a) como beneficiario(a) de los apoyos para damnificados y comerciantes afectados por el sismo.',true],
+ ['pago','Saber cuándo, cuánto y dónde me pagan','Si estoy incluido(a): en qué estado está mi pago, cuánto me corresponde, y cuándo y dónde puedo cobrarlo.',true],
+ ['porque','Saber por qué no me incluyeron','Si no estoy incluido(a): las razones, los requisitos que no cumplo y qué debo hacer para que revisen mi caso.',true],
+ ['inscribir','Saber cómo inscribirme','Cómo y dónde puedo inscribirme en los registros de afectados por el sismo, y qué documentos debo llevar.',false],
+ ['lista','Pedir información pública de los pagos','Información pública y agregada, sin datos personales de terceros, sobre cuántas personas han recibido cada apoyo, cuánto dinero se ha pagado y con qué fecha de corte.',false]];
+const AFECTA=[['vivienda','Mi vivienda','el sismo dañó mi vivienda'],['negocio','Mi negocio','el sismo afectó mi negocio'],['puesto','Mi puesto de venta','el sismo afectó mi puesto de venta informal']];
+const carta={ciudad:'Cali',pide:new Set(PIDE.filter(p=>p[3]).map(p=>p[0])),afecta:new Set()};
+$('#cCiudad').innerHTML=CIU.map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('');
+$('#cPide').innerHTML=PIDE.map(p=>`<label><input type="checkbox" value="${p[0]}" ${p[3]?'checked':''}><span>${esc(p[1])}</span></label>`).join('');
+$('#cAfecta').innerHTML=AFECTA.map(a=>`<button type="button" data-a="${a[0]}" aria-pressed="false">${esc(a[1])}</button>`).join('');
+function elegirCiudad(c){if(CIU.includes(c)){carta.ciudad=c;pintarCarta()}}
+$('#cCiudad').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){e.stopPropagation();elegirCiudad(b.dataset.c)}});
+$('#cPide').addEventListener('change',e=>{e.target.checked?carta.pide.add(e.target.value):carta.pide.delete(e.target.value);pintarCarta()});
+$('#cAfecta').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const k=b.dataset.a;carta.afecta.has(k)?carta.afecta.delete(k):carta.afecta.add(k);pintarCarta()});
+function textoCarta(){const c=carta.ciudad,pide=PIDE.filter(p=>carta.pide.has(p[0]));const af=AFECTA.filter(a=>carta.afecta.has(a[0])).map(a=>a[2]);
+ const motivo=af.length?`Soy afectado(a) por el sismo del 10 de agosto de 2026: ${af.join(', ')}. [Si quiere, agregue detalles].`:'[Cuente en pocas palabras cómo lo afectó el sismo: su vivienda, su negocio o su puesto de venta].';
+ return `[Ciudad y fecha]
+
+Señores
+Alcaldía de ${c==='Cali'?'Santiago de Cali':c}
+Asunto: Derecho de petición — apoyos por el sismo del 10 de agosto de 2026
+
+Yo, [Su nombre completo], identificado(a) con [tipo y número de documento], en ejercicio del derecho de petición (artículo 23 de la Constitución y Ley 1755 de 2015), respetuosamente solicito:
+
+${pide.length?pide.map((p,i)=>`${i+1}. ${p[2]}`).join('\n'):'[Marque arriba qué quiere pedir]'}
+
+Motivo: ${motivo}
+
+Recibiré respuesta en: [Su dirección, correo o teléfono].
+
+Atentamente,
+
+[Firma]
+[Su nombre completo]`}
+function pintarCarta(){
+ [...$('#cCiudad').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===carta.ciudad));
+ [...$('#cAfecta').children].forEach(b=>b.setAttribute('aria-pressed',carta.afecta.has(b.dataset.a)));
+ $('#cTexto').value=textoCarta();$('#cCopiado').textContent='';
+ const r=RADICAR[carta.ciudad];
+ $('#cDonde').innerHTML=r.canales.map(([t,d,u])=>`<div><b>${esc(t)}</b>${esc(d)}${u?` <a href="${esc(u)}" target="_blank" rel="noopener">Abrir</a>`:''}</div>`).join('');
+ $('#cFuente').innerHTML=`Pida siempre el número de radicado: con él puede reclamar si no le responden a tiempo. Fuente: <a href="${esc(r.fuente)}" target="_blank" rel="noopener">página oficial de la Alcaldía de ${esc(carta.ciudad)}</a>, consultada el 13-dic-2026.`}
+$('#cCopiar').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#cTexto').value);$('#cCopiado').textContent='Copiada.'}catch{$('#cTexto').select();$('#cCopiado').textContent='Seleccione el texto y cópielo.'}});
+pintarCarta();
 
 /* ---------- Rutas: web o celular ---------- */
 let verCelular=null;
