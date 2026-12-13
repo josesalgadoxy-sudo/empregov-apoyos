@@ -14,3 +14,5 @@ Registro de lo que se decidió durante el hackathon y por qué.
 | 12-dic | Foco: cruzar a los afectados ya registrados con quienes ya recibieron auxilio | Es la pregunta central del reto |
 | 12-dic | La vigencia de la cédula (fallecidos) es simulada en la demo | Consultar la Registraduría con cédulas reales exige el permiso de la entidad |
 | 12-dic | Se retira el código alfanumérico por persona; la consulta es con la cédula y el cruce interno usa cédula, teléfono y nombre completo | Más simple para el comerciante y más robusto contra suplantación |
+| 12-dic | El tablero de perfiles no usa prensa; el texto libre se cambia por 8 preguntas frecuentes con gráfico; las alertas pasan a "datos por aclarar" | Ajustes del documento de Jose: lenguaje sencillo y solo fuentes oficiales |
+| 12-dic | Quien no aparece en el censo recibe del bot una solicitud de inclusión con campos del RUD | No se registran usuarios nuevos en la plataforma; se remite a la alcaldía |

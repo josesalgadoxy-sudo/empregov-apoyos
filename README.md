@@ -31,29 +31,25 @@ datos/        Cifras oficiales extraídas con Croma (reales) y banco de personas
 docs/         Documentación del reto, decisiones, privacidad, cruce, fuentes y capturas
 ```
 
-## Tablero de tres perfiles (conectado a Croma)
+## Tablero de tres perfiles (con datos de Croma)
 
-`tableros/perfiles/` arma un tablero desde `datos/datos-reales.json` con `python3 tableros/perfiles/build.py`. Tiene tres perfiles:
+`tableros/perfiles/index.html` es una página autocontenida. Se arma desde `plantilla.html` y `datos/datos-reales.json` con `python3 tableros/perfiles/build.py`. En la plataforma se sirve en `/tablero-croma`. Solo usa cifras oficiales con fuente, sin cifras de prensa.
 
 | Perfil | Para quién | Qué ve |
 | --- | --- | --- |
-| Institución o ente de control | Contraloría, Procuraduría, alcaldías | Cifras oficiales por ciudad, cruces entre fuentes y contraste con SECOP II |
-| Ciudadano veedor | Cualquier persona, sin conocer los datos | Preguntas en lenguaje natural sobre las cifras |
-| Damnificado | La persona afectada | Consulta solo con su cédula. Lo interactivo queda en el bot |
+| Entidad de control | Contraloría, Procuraduría, alcaldías | Flujo de 5 pasos por región (registrados, aprobados, pagados, contratos en SECOP II y datos por aclarar) |
+| Ciudadano veedor | Cualquier persona, sin conocer los datos | 8 preguntas frecuentes, cada una respondida con un gráfico y su fuente |
+| Damnificado | La persona afectada | Consulta solo con su cédula, que se convierte en hash antes de buscarla. Si no aparece, lo lleva al bot de WhatsApp |
 
-La consulta por cédula usa `datos/banco-ficticio.json`, que es **inventado** (14 personas) y muestra solo iniciales.
+**Datos por aclarar** (`por_aclarar` en `datos-reales.json`): son las diferencias entre fuentes que alguien tiene que explicar. Por ejemplo, el contrato del operador de la ayuda a vendedores de Pereira figura por $0 en SECOP II. Reemplazan a las antiguas "alertas".
 
-**Cómo usa Croma:**
-- Llama en vivo a Croma (`secop_contract` y `extract_markdown`) con el conector "Croma | La API de datos de gobierno".
-- Las preguntas en lenguaje natural usan la cuenta de Claude de quien mira el tablero. Si no está disponible, hacen una búsqueda local.
-- Cada cifra de la respuesta se verifica contra los datos.
-- Una pregunta que trae una cédula no se envía.
+**Si la cédula no aparece en el censo:** el bot pide los campos del Registro Único de Damnificados (RUD) y genera una solicitud de inclusión dirigida a la alcaldía.
 
-En la plataforma este tablero se sirve en `/tablero-croma`. El bot muestra las cifras oficiales en la opción 3.
+La consulta por cédula usa `datos/banco-ficticio.json`. Ese banco es **inventado** (14 personas) y la página muestra solo las iniciales.
 
-| Institución | Veeduría | Cédula |
+| Entidad de control | Veeduría | Cédula no encontrada |
 | --- | --- | --- |
-| ![](docs/capturas/perfil-institucion.png) | ![](docs/capturas/perfil-veeduria.png) | ![](docs/capturas/perfil-cedula.png) |
+| ![](docs/capturas/perfil-control.png) | ![](docs/capturas/perfil-veeduria.png) | ![](docs/capturas/perfil-cedula.png) |
 
 ## Documentación
 
