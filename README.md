@@ -51,7 +51,7 @@ docs/         Documentación del reto, decisiones, privacidad, cruce, fuentes y 
 
 **Datos por aclarar** (`por_aclarar` en `datos-reales.json`): son las diferencias entre fuentes que alguien tiene que explicar. Por ejemplo, el contrato del operador de la ayuda a vendedores de Pereira figura por $0 en SECOP II. Reemplazan a las antiguas "alertas".
 
-**Si la cédula no aparece en el censo:** el bot pide los campos del Registro Único de Damnificados (RUD) y genera una solicitud de inclusión dirigida a la alcaldía.
+**Si la cédula no aparece en el censo:** el bot pregunta municipio, nombre, cédula y barrio, le arma a la persona un derecho de petición en Word y le dice dónde radicarlo, en línea o en persona. Ella misma lo envía. La plataforma no guarda sus datos; solo cuenta cuántas peticiones se generaron por ciudad.
 
 La consulta por cédula usa `datos/banco-ficticio.json`. Ese banco es **inventado** (14 personas) y la página muestra solo las iniciales.
 

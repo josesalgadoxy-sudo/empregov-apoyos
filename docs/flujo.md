@@ -28,7 +28,7 @@ Funciona con menús numerados, sin conversación libre ni notas de voz.
 - La persona escribe su cédula. Si escribe desde el teléfono registrado para esa cédula, el bot responde de una vez. Si escribe desde otro número, le pide su nombre completo y solo responde si coincide (2 intentos).
 - Le dice si su auxilio fue asignado o entregado, y le da el enlace al comprobante que emitió la entidad.
 - Le envía un aviso cada vez que cambia su estado.
-- Si no aparece en el censo, puede pedir que revisen su caso.
+- Si no aparece en el censo, el bot le arma un derecho de petición en Word y le dice dónde radicarlo. La persona lo envía; no se guardan sus datos.
 
 ## 5. La ciudadanía verifica
 - Tablero público con las cifras reales que publicaron las alcaldías, cada una con su fuente.
