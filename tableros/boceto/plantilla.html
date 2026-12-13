@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Colombia Solidaria, trazabilidad de ayudas</title>
-<meta name="claude:search" content="Prototipo de plataforma pública que sigue las ayudas entregadas a comerciantes y hogares afectados por un sismo en Cali, Pereira y Manizales. En la web tiene un panel institucional con cifras oficiales, búsqueda por cédula con línea de tiempo de cinco pasos, mapa de cobertura, preguntas frecuentes con gráficos, una vista por ciudad para entes de control y los contratos de los operadores en SECOP II. En el celular muestra una consulta de la ayuda por cédula. Parecido a un tablero de control de transparencia o seguimiento de subsidios.">
+<meta name="claude:search" content="Prototipo de plataforma pública que sigue las ayudas entregadas a comerciantes y hogares afectados por un sismo en Cali, Pereira y Manizales. En la web tiene un panel institucional con cifras oficiales, búsqueda por cédula con línea de tiempo de cinco pasos, preguntas frecuentes con gráficos, una vista por ciudad para entes de control y los contratos de los operadores en SECOP II. En el celular muestra una consulta de la ayuda por cédula. Parecido a un tablero de control de transparencia o seguimiento de subsidios.">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#eef3fa,#0b1220);--card:light-dark(#fff,#131c2e);--ink:light-dark(#0f1e3d,#e6ecf7);--mut:light-dark(#55627a,#9aa7bf);--line:light-dark(#dbe3ef,#26324a);
@@ -336,7 +336,7 @@ body.movil .web{display:none}body:not(.movil) .app{display:none}
   <div class="kpis" id="kpis"></div>
   <div class="flow" id="flow" aria-hidden="true"></div>
   <div class="flowl" id="flowl"></div>
-  <div class="grid2">
+  <div style="margin-top:22px">
    <div class="box" id="traza">
     <h3>Trazabilidad por beneficiario</h3>
     <form class="search" id="f"><label><svg class="i" style="color:var(--mut)" aria-hidden="true"><use href="#i-search"/></svg><input id="q" autocomplete="off" placeholder="Buscar por cédula o ID (CS-000001)…" aria-label="Cédula o ID"></label><button class="btn">Buscar</button></form>
@@ -347,13 +347,6 @@ body.movil .web{display:none}body:not(.movil) .app{display:none}
     <div class="tl" id="tl"></div>
     <div class="det" id="det"></div>
     <p style="margin:14px 0 0"><a class="btn2" id="vercel" href="#movil"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Ver lo que esta persona ve en su celular</a></p>
-   </div>
-   <div class="box">
-    <h3>Mapa de cobertura</h3>
-    <div class="mapbox"><svg class="map" id="map" role="img" aria-label="Mapa de Colombia con Cali, Pereira y Manizales"></svg>
-     <div class="zoom"><button id="zin" aria-label="Acercar">+</button><button id="zout" aria-label="Alejar">−</button></div></div>
-    <div class="legend"><span><span class="sw" style="background:var(--green)"></span>Entregado</span><span><span class="sw" style="background:var(--blue)"></span>En proceso (aprobado, por cobrar)</span><span><span class="sw" style="background:var(--orange)"></span>Pendiente (sin aprobar)</span><span class="muted">Anillo punteado: sin total oficial. Toque una ciudad para filtrar.</span></div>
-    <div class="citys" id="citys"></div>
    </div>
   </div>
   <h3 class="sec">Ruta del dinero: contratos de los operadores en SECOP II</h3>
@@ -390,8 +383,6 @@ body.movil .web{display:none}body:not(.movil) .app{display:none}
   <div class="card tw" id="in-sec"></div>
   <h3 class="sec">Datos por aclarar en esta ciudad</h3>
   <div class="cards" id="in-acl"></div>
-  <h3 class="sec">Cómo llevar la trazabilidad desde aquí</h3>
-  <div class="card"><ol class="steps2" id="pasos"></ol></div>
  </div>
 
  <!-- Fuentes -->
@@ -403,16 +394,6 @@ body.movil .web{display:none}body:not(.movil) .app{display:none}
  </div>
 </section>
 
-<section class="how" aria-label="Cómo funciona">
- <div class="intro"><h2>¿Cómo funciona?</h2><p><b>Conectamos la información</b> de las entidades para que cada ayuda llegue y quede registrada, de la lista a la confirmación de quien la recibe.</p></div>
- <div class="steps">
-  <div class="s"><svg><use href="#i-bank"/></svg><b>Entidades</b><span>Alcaldías, UNGRD y operadores de pago</span></div><span class="ar">→</span>
-  <div class="s"><svg><use href="#i-cloud"/></svg><b>Interoperabilidad</b><span>Croma: SECOP II, DANE y páginas oficiales</span></div><span class="ar">→</span>
-  <div class="s"><svg><use href="#i-db"/></svg><b>Motor de trazabilidad</b><span>Cruce de cédula, teléfono y nombre, con hash</span></div><span class="ar">→</span>
-  <div class="s"><svg><use href="#i-crowd"/></svg><b>Ciudadanos</b><span>Consulta por cédula en el celular y por WhatsApp</span></div><span class="ar">→</span>
-  <div class="s"><svg><use href="#i-shield2"/></svg><b>Resultados</b><span>Ayudas entregadas y confirmadas, con recibo en la entidad</span></div>
- </div>
-</section>
 <footer>Prototipo EmpreGov · GovTech Hackathon 2026. «Colombia Solidaria» es un nombre de demostración; esta no es una página oficial de ninguna entidad.</footer>
 </div>
 </div>
@@ -534,30 +515,6 @@ $('#ej').innerHTML=['1088000001','1144000006','1053000002'].map(c=>`<button type
 $('#ej').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#q').value=b.dataset.c;$('#f').requestSubmit()});
 $('#vercel').addEventListener('click',()=>{verCelular=sel});
 
-/* ---------- Panel: mapa ---------- */
-const CITY={Cali:[-76.532,3.4516,'end'],Pereira:[-75.6961,4.8133,'end'],Manizales:[-75.5138,5.0703,'start']};
-const pj=([lo,la])=>[(lo+80)*40*Math.cos(4.5*Math.PI/180),(13-la)*40];
-let vb=[92,284,130,130];const svg=$('#map');
-function arc(cx,cy,r,a0,a1){const p=a=>[cx+r*Math.sin(a*2*Math.PI),cy-r*Math.cos(a*2*Math.PI)];const[s,e]=[p(a0),p(a1)];return `M${s[0]},${s[1]}A${r},${r} 0 ${a1-a0>.5?1:0} 1 ${e[0]},${e[1]}`}
-function mapa(){
- svg.setAttribute('viewBox',vb.join(' '));
- const u=vb[2]/140,r=6.2*u,w=3.2*u,fs=6*u;
- let s=['Venezuela','Ecuador','Panama'].map(k=>`<path class="land" d="${G[k]}" stroke-width="${.5*u}"/>`).join('')+`<path class="col" d="${G.Colombia}" stroke-width="${.7*u}"/>`;
- const[ox,oy]=pj([-78.6,3.0]);s+=`<text x="${ox}" y="${oy}" font-size="${4.5*u}" font-weight="500" fill="var(--mut)" stroke-width="0" font-style="italic">Océano Pacífico</text>`;
- for(const k in CITY){const[x,y]=pj(CITY[k]);const v=V[k];const on=ciudad===k,dim=ciudad!=='todas'&&!on;
-  s+=`<g data-c="${k}" style="cursor:pointer" opacity="${dim?.45:1}"><title>${k}: ver solo esta ciudad</title>`;
-  if(v.reg){let a=0;for(const[val,col]of[[v.pag,'var(--green)'],[v.pend,'var(--blue)'],[v.sin||0,'var(--orange)']]){const b=a+val/v.reg;if(val>0)s+=`<path d="${arc(x,y,r,a,Math.min(b,.9999))}" fill="none" stroke="${col}" stroke-width="${w}"/>`;a=b}}
-  else s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--green)" stroke-width="${w}" stroke-dasharray="${1.6*u} ${1.2*u}"/>`;
-  s+=`<circle cx="${x}" cy="${y}" r="${r-w/2}" fill="var(--card)"/><circle cx="${x}" cy="${y}" r="${1.4*u}" fill="var(--ink)"/>`;
-  if(on)s+=`<circle cx="${x}" cy="${y}" r="${r+w}" fill="none" stroke="var(--blue)" stroke-width="${.8*u}"/>`;
-  const tx=CITY[k][2]==='end'?x-r-2*u:x+r+2*u;
-  s+=`<text x="${tx}" y="${y+fs*.35}" font-size="${fs}" text-anchor="${CITY[k][2]}" stroke-width="${1.6*u}" ${on?'fill="var(--blue)"':''}>${k}</text></g>`}
- svg.innerHTML=s}
-function zoom(f){const cx=vb[0]+vb[2]/2,cy=vb[1]+vb[3]/2;const w=Math.min(560,Math.max(40,vb[2]*f));vb=w>=560?[0,10,560,560]:[cx-w/2,cy-w/2,w,w];mapa()}
-$('#zin').onclick=()=>zoom(.7);$('#zout').onclick=()=>zoom(1/.7);
-svg.addEventListener('click',e=>{const g=e.target.closest('g[data-c]');if(g)setCiudad(ciudad===g.dataset.c?'todas':g.dataset.c)});
-function citys(){$('#citys').innerHTML=CIU.map(c=>{const v=V[c];return `<button data-c="${c}" class="${ciudad===c?'on':''}" aria-pressed="${ciudad===c}"><b>${c}</b><span>${v.reg?pct(v.pag,v.reg)+' % entregado':n(v.pag)+' subsidios'}</span><small>${v.reg?n(v.pag)+' de '+n(v.reg)+' hogares':'sin total de registrados'} · ${esc(v.corte.replace('Corte: ',''))}</small></button>`}).join('')}
-$('#citys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCiudad(ciudad===b.dataset.c?'todas':b.dataset.c)});
 function contratos(){const L=C.filter(c=>ciudad==='todas'||c.ciudad===ciudad);
  $('#ctr').innerHTML=L.map(c=>`<article class="ct"><span class="city">${esc(c.ciudad)} · ${esc(c.estado)}</span><h4>${esc(c.contratista)}</h4><p>${esc(c.objeto)}</p>
  <div class="money"><div><b>${pesos(c.valor)}</b><span>Valor del contrato</span></div><div class="${c.pagado===0?'zero':''}"><b>${pesos(c.pagado)}</b><span>Pagado según SECOP</span></div></div>
@@ -599,7 +556,7 @@ let fc='Todas',ft='Todos';
 const acl=a=>`<div class="card"><span class="tag ${a.tipo==='Dato no publicado'?'t-sd':'t-wa'}">${esc(a.tipo)}</span><h4 style="margin-top:8px">${esc(a.titulo)}</h4><div class="meta">${esc(a.ciudad)} · ${esc(a.entidad)}</div><p>${esc(a.que_sabemos)}</p><p><b>Explicación posible:</b> ${esc(a.explicacion)}</p><p><b>Qué pedir a ${esc(a.entidad)}:</b> ${esc(a.pedir)}</p></div>`;
 function pintaEx(){
  $('#f-ciudad').innerHTML=['Todas',...CIU].map(c=>`<button type="button" aria-pressed="${c===fc}" data-c="${c}">${c==='Todas'?'Todas las ciudades':c}</button>`).join('');
- $('#f-tipo').innerHTML=['Todos',...Object.keys(TIPO)].map(t=>`<button type="button" aria-pressed="${t===ft}" data-t="${t}">${t==='Todos'?'Todos los tipos':TIPO[t]}</button>`).join('');
+ $('#f-tipo').innerHTML=['Todos','hog'].map(t=>`<button type="button" aria-pressed="${t===ft}" data-t="${t}">${t==='Todos'?'Todos los tipos':TIPO[t]}</button>`).join('');
  const L=D.programas.filter(p=>(fc==='Todas'||p.ciudad===fc)&&(ft==='Todos'||tipoDe(p)===ft));
  const reg=L.filter(p=>p.registrados!=null&&p.pagados!=null);
  $('#ex-kpis').innerHTML=`<div><b>${L.length}</b><span>programas</span></div><div><b>${reg.length?n(reg.reduce((a,p)=>a+p.pagados,0)):'—'}</b><span>entregas con lista conocida</span></div><div><b>${reg.length?n(reg.reduce((a,p)=>a+p.registrados,0)):'—'}</b><span>en esas listas</span></div><div><b>${L.filter(p=>p.pagados==null).length}</b><span>sin cifra de entregas</span></div>`;
@@ -631,13 +588,7 @@ function pintaIn(){
   return `<div class="card"><h4>${esc(p.programa)}</h4><div class="meta">${p.valor_unitario?pesos(p.valor_unitario)+' c/u · ':''}${esc(p.fuente)}</div><div class="pipe">${s1+s2+s3+s4+s5}</div><p class="res">¿Llegó el dinero? ${resp}</p>${ac.length?`<p class="meta">Por aclarar: ${ac.map(a=>esc(a.titulo)).join('; ')}</p>`:''}</div>`}).join('');
  $('#in-sec').innerHTML=S.length?`<table><thead><tr><th>Contratista</th><th>Para qué</th><th>Valor</th><th>Pagado según SECOP</th><th>Plazo</th></tr></thead><tbody>${S.map(c=>{const d=-dias(c.fin);return `<tr><td><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.contratista)}</a><div class="muted small">${esc(c.id)}</div></td><td>${esc(c.objeto)}<div class="muted small">${esc(c.modif)}</div></td><td>${c.valor?MM(c.valor):'<span class="tag t-wa">$0 · por aclarar</span>'}</td><td>${pesos(c.pagado)}</td><td>${d<0?'Terminó el '+fec(c.fin):'Faltan '+d+' días'}</td></tr>`}).join('')}</tbody></table>`:'<p class="muted">No hay contratos encontrados en esta ciudad.</p>';
  $('#in-acl').innerHTML=A.map(acl).join('')||'<p class="muted">Nada por aclarar.</p>';
- $('#pasos').innerHTML=[
-  `<b>Pida la lista de beneficiarios cifrada.</b> La Alcaldía de ${esc(rg)} entrega su lista con la cédula convertida en un código (HMAC), sin nombres. Así se puede cruzar sin ver datos personales.`,
-  `<b>Pida al operador los cobros por fecha.</b> Solo conteos: cuántos cobraron y cuándo${S[0]?` (por ejemplo, ${esc(S[0].contratista)})`:''}. Compárelos con lo que publica la alcaldía.`,
-  `<b>Contraste con SECOP.</b> Revise que el contrato del operador exista, su valor y su plazo. SECOP no cuenta entregas, solo confirma que el contrato existe.`,
-  `<b>Pregunte al beneficiario.</b> El bot de WhatsApp le pide a cada persona confirmar si recibió el dinero. Las respuestas llegan aquí como conteos.`,
-  `<b>Busque duplicados entre ciudades.</b> Un custodio neutral cruza las listas cifradas de las tres alcaldías y publica solo conteos; menos de 5 se muestra como «<5».`,
-  `<b>Dé derecho de respuesta.</b> Antes de publicar un dato por aclarar, envíelo a la entidad con la pregunta de «qué pedir» y publique su respuesta junto al dato.`].map(x=>`<li>${x}</li>`).join('')}
+}
 $('#reg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCiudad(b.dataset.c)});
 
 /* ---------- Fuentes ---------- */
@@ -680,7 +631,7 @@ let verCelular=null;
 const VISTAS=['panel','veeduria','control','fuentes'];
 const esMovil=()=>matchMedia('(max-width:700px)').matches||/Android|iPhone|iPod|Mobile/i.test(navigator.userAgent);
 function pinta(){const v=VISTAS.find(x=>!$('#v-'+x).hidden)||'panel';
- if(v==='panel'){kpis();tabla();detalle();mapa();citys();contratos()}
+ if(v==='panel'){kpis();tabla();detalle();contratos()}
  if(v==='veeduria'){pintaFaq();pintaEx()}
  if(v==='control')pintaIn()}
 function ruta(){let h=location.hash.slice(1);
