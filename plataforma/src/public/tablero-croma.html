@@ -76,6 +76,15 @@ footer{border-top:2px solid var(--ink)}
 .hall h3{font-size:24px;margin:8px 0}.hall .pedir{font-weight:600;margin-top:10px}
 .ciu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .ciu div .big{font-size:56px}.ciu .dots{display:flex;gap:4px;margin:8px 0}.ciu .dots i{width:18px;height:18px;border-radius:50%;background:var(--line)}.ciu .dots i.on{background:var(--ac)}
+.kpis2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:10px;overflow:hidden;margin:24px 0}
+.kpis2 div{background:var(--card);padding:14px 16px}.kpis2 b{display:block;font:800 clamp(26px,3vw,36px)/1.05 "Sofia Sans Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
+.kpis2 span{font-size:14px;color:var(--mut)}.kpis2 .hi b{color:var(--ac)}
+.donas{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:12px}
+.dona{background:var(--card);border-radius:10px;padding:16px}
+.dona h4{margin:0 0 8px;font-size:17px}
+.dona svg{display:block;width:150px;height:150px;margin:6px auto}
+.dona .ley{list-style:none;padding:0;margin:8px 0 0;font-size:14px}.dona .ley li{display:flex;gap:8px;align-items:baseline}.dona .ley i{width:12px;height:12px;border-radius:3px;flex:none;transform:translateY(1px)}
+.dona .src{font-size:13px}
 details.tec{margin-top:40px;border-top:2px solid var(--ink);padding-top:8px}
 details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
@@ -110,6 +119,9 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
     </div>
     <div class="mass" id="mass"><div class="fill" id="massfill"></div><div class="big" id="m-big"></div><span id="m-txt"></span></div>
   </div>
+  <div class="kpis2" id="v-kpis"></div>
+  <h3>En gráficas</h3>
+  <div class="donas" id="v-donas"></div>
   <h3 style="margin-top:36px">Registrados y pagados por ciudad</h3>
   <p class="mut">Barra gris: registrados en el censo oficial. Barra roja: ya cobraron. Cada ciudad cuenta distinto; vea la nota de cada una.</p>
   <div class="bars" id="v-bars"></div>
@@ -121,10 +133,11 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 <section id="institucion" class="band" hidden><div class="wrap">
   <h2>Lo que hay que revisar, en palabras sencillas</h2>
   <p>Resumen para el equipo de control. Cada punto dice qué pasa, por qué importa y qué pedir. El detalle técnico está al final.</p>
+  <div class="kpis2" id="i-kpis2"></div>
   <div class="hall" id="i-hall"></div>
 
   <h3 style="margin-top:36px">¿Cuántos ya recibieron?</h3>
-  <div class="ciu" id="i-ciu"></div>
+  <div class="donas" id="i-donas"></div>
 
   <h3 style="margin-top:36px">Pregunte lo que necesite</h3>
   <form class="ask" id="f-preg2">
@@ -252,11 +265,25 @@ const HALL=[
   porque:'Ya se abrieron el 2.º y el 3.er pago, pero no hay cifras nuevas. Con un dato tan viejo no se puede saber cuántos hogares siguen esperando.',
   pedir:'Pedir el conteo de hogares que cobraron cada pago, con fecha de corte.',src:[['Boletín de Pereira',P['pei-ungrd'].url]]}];
 $('#i-hall').innerHTML=HALL.map(h=>`<article class="${h.nivel}"><span class="tag ${h.nivel==='alta'?'a':'w'}">${h.nivel==='alta'?'Revisar primero':'Revisar'}</span><span class="tag">${esc(h.ciudad)}</span><h3>${esc(h.titulo)}</h3><p>${esc(h.porque)}</p><p class="pedir">Qué pedir: ${esc(h.pedir)}</p><p class="src">${h.src.map(([t,u])=>`<a href="${esc(u)}">${esc(t)}</a>`).join(' · ')}</p></article>`).join('');
-const CIU=[
- {c:'Cali',p:P['cali-rud'],txt:'hogares del registro de damnificados ya cobraron los dos pagos'},
- {c:'Pereira',p:P['pei-ungrd'],txt:'hogares del registro de damnificados ya cobraron el primer pago'}];
-$('#i-ciu').innerHTML=CIU.map(({c,p,txt})=>{const k=Math.round(p.pagados/p.registrados*10);return `<div><h3>${c}</h3><div class="big">${k} de 10</div><div class="dots" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i<k?'on':''}"></i>`).join('')}</div><p>${esc(txt)}: ${n(p.pagados)} de ${n(p.registrados)}.</p><p class="mut">Dato del ${fecha(p.corte)} · <a href="${esc(p.url)}">${esc(p.fuente)}</a></p></div>`}).join('')
- +`<div><h3>Manizales</h3><div class="big">${n(P['man-arriendo'].pagados)}</div><p>subsidios de arriendo entregados. No se publicó cuántas personas estaban inscritas, así que no se puede decir qué parte falta.</p><p class="mut">Dato del ${fecha(P['man-arriendo'].corte)} · <a href="${esc(P['man-arriendo'].url)}">${esc(P['man-arriendo'].fuente)}</a></p></div>`;
+const COL=['var(--ac)','light-dark(#1d1d1d,#f4eee9)','light-dark(#b9aea8,#6d625d)','var(--warn)','light-dark(#e6e1de,#3a302b)'];
+function dona(tit,segs,centro,sub,src,nota){const tot=segs.reduce((a,x)=>a+x.v,0)||1;let acc=0;const R=60,C=2*Math.PI*R;
+ const arcs=segs.map((x,i)=>{const L=x.v/tot*C;const o=`<circle r="${R}" cx="75" cy="75" fill="none" stroke="${x.c||COL[i]}" stroke-width="26" stroke-dasharray="${L} ${C-L}" stroke-dashoffset="${-acc}" transform="rotate(-90 75 75)"><title>${esc(x.l)}: ${esc(x.t||n(x.v))}</title></circle>`;acc+=L;return o}).join('');
+ return `<div class="dona"><h4>${esc(tit)}</h4><svg viewBox="0 0 150 150" role="img" aria-label="${esc(tit)}">${arcs}<text x="75" y="76" text-anchor="middle" style="font:800 28px 'Sofia Sans Condensed',sans-serif;fill:currentColor">${esc(centro)}</text><text x="75" y="96" text-anchor="middle" style="font:12px 'Instrument Sans',sans-serif;fill:currentColor;opacity:.7">${esc(sub)}</text></svg><ul class="ley">${segs.map((x,i)=>`<li><i style="background:${x.c||COL[i]}"></i><span>${esc(x.l)}: <strong>${esc(x.t||n(x.v))}</strong></span></li>`).join('')}</ul>${nota?`<p class="mut" style="font-size:13px;margin-top:8px">${esc(nota)}</p>`:''}<p class="src">Fuente: ${src}</p></div>`}
+const fte=(id)=>`<a href="${esc(P[id].url)}">${esc(P[id].fuente)}</a> · ${esc(P[id].via)}`;
+const dec=x=>Number(x).toLocaleString('es-CO',{maximumFractionDigits:1});
+const pc=(a,b)=>Math.round(a/b*100)+' %';
+const dCali=dona('Cali: hogares del registro de damnificados',[{l:'Cobraron los dos pagos',v:P['cali-rud'].pagados},{l:'Aprobados sin cobrar',v:P['cali-rud'].aprobados_sin_pago},{l:'Inscritos sin aprobar',v:P['cali-rud'].inscritos}],pc(P['cali-rud'].pagados,P['cali-rud'].registrados),'ya cobró',fte('cali-rud'),'Corte '+fecha(P['cali-rud'].corte)+'.');
+const dPei=dona('Pereira: hogares del registro de damnificados',[{l:'Cobraron el 1.er pago',v:P['pei-ungrd'].pagados},{l:'Pendientes de cobrar',v:P['pei-ungrd'].pendientes_cobro}],pc(P['pei-ungrd'].pagados,P['pei-ungrd'].registrados),'ya cobró',fte('pei-ungrd'),'Corte '+fecha(P['pei-ungrd'].corte)+'; es el último dato oficial.');
+const mProg=[['cali-rud','Cali, apoyo UNGRD'],['pei-ungrd','Pereira, apoyo UNGRD'],['pei-ruvip','Pereira, vendedores RUVIP'],['man-arriendo','Manizales, arriendo']];
+const dMonto=dona('¿En qué se aprobó el dinero?',mProg.map(([id,l])=>({l,v:P[id].monto_calculado,t:mill(P[id].monto_calculado)})),n(T.monto_aprobado_millones),'millones','cálculo propio con cifras oficiales (Croma y Alcaldía de Cali)','Cantidad oficial × valor oficial de cada apoyo.');
+const cs=D.secop.contratos;
+const dSecop=dona('Contratos de operadores en SECOP II',cs.map((c,i)=>({l:c.ciudad+' · '+c.contratista.split(',')[0].split(' (')[0],v:c.valor,t:plata(c.valor)})),'$0','pagado',`<a href="${esc(cs[0].url)}">SECOP II</a> · Croma (secop_contract)`,'El de Pereira vale $0, por eso no aparece en la torta. SECOP muestra $0 pagado en los tres.');
+const dDane=D.dane.ciudades.map(c=>dona(`${c.ciudad}: hogares con trabajo informal (2018)`,[{l:'Con privación por trabajo informal',v:c.informal,t:dec(c.informal)+' %'},{l:'Sin esa privación',v:+(100-c.informal).toFixed(1),t:dec(100-c.informal)+' %'}],dec(c.informal)+' %','informal',`<a href="${esc(D.dane.url)}">DANE, IPM municipal 2018</a> · Croma (dane_municipal_ipm)`,`Unos ${n(Math.round(c.hogares*c.informal/100))} de ${n(c.hogares)} hogares. Es de antes del sismo.`));
+$('#v-donas').innerHTML=[dCali,dPei,dMonto,dDane[1]].join('');
+$('#i-donas').innerHTML=[dCali,dPei,dSecop,dMonto].join('');
+const k2=(arr)=>arr.map(([v,l,h])=>`<div class="${h?'hi':''}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+$('#v-kpis').innerHTML=k2([[n(T.registrados_hogares),'hogares registrados en Cali y Pereira'],[n(T.pagados_hogares),'ya cobraron (mínimo)',1],[n(T.registrados_hogares-T.pagados_hogares),'todavía no aparecen como pagados'],['$'+n(T.monto_aprobado_millones)+' M','aprobados en total (cálculo propio)']]);
+$('#i-kpis2').innerHTML=k2([[n(T.pagados_hogares)+' de '+n(T.registrados_hogares),'hogares ya cobraron',1],['$'+n(T.monto_aprobado_millones)+' M','aprobados (cálculo propio)'],[plata(cs.reduce((a,c)=>a+c.valor,0)),'contratados con operadores en SECOP'],['$0','pagado según SECOP',1],[String(D.alertas.filter(a=>a.nivel==='alta').length),'alertas para revisar primero']]);
 $('#i-prog tbody').innerHTML=D.programas.map(p=>`<tr><td>${esc(p.ciudad)}</td><td>${esc(p.programa)}</td><td class="n">${n(p.registrados)}</td><td class="n">${p.pagados!=null?n(p.pagados):esc(p.pagados_texto||'—')}</td><td>${esc(p.que_cuenta_pagado||'')}</td><td style="white-space:nowrap">${fecha(p.corte)}</td><td>${link(p.url)?`<a href="${esc(p.url)}">${esc(p.fuente)}</a>`:esc(p.fuente)}<div class="mut">${esc(p.via)}</div></td></tr>`).join('');
 const cr=[
  ['Cali, RUD',P['cali-rud'].pagados+P['cali-rud'].aprobados_sin_pago+P['cali-rud'].inscritos,P['cali-rud'].registrados,'18.012 + 2.289 + 24.839'],
@@ -269,7 +296,7 @@ $('#i-secop-regla').textContent=D.secop.regla;
 const secopFila=c=>`<tr id="s-${esc(c.id.replace(/\W/g,''))}"><td>${esc(c.ciudad)}</td><td><a href="${esc(c.url)}">${esc(c.id)}</a><div class="mut">Firma ${fecha(c.firma)} · fin ${fecha(c.fin)}</div><div class="mut"><a href="https://www.datos.gov.co/resource/jbjy-vk9h.json?id_contrato=${encodeURIComponent(c.id)}">Datos en la API</a></div></td><td><strong>${esc(c.contratista)}</strong><div>${esc(c.objeto)}</div><div class="mut">${esc(c.modificaciones)}</div></td><td class="n">${plata(c.valor)}</td><td class="n">${plata(c.pagado)}</td><td>${esc(c.estado)}</td><td class="live mut">Sin verificar</td></tr>`;
 $('#i-secop tbody').innerHTML=D.secop.contratos.map(secopFila).join('');
 $('#i-noenc').textContent='No se encontró en SECOP: '+D.secop.no_encontrado.join('; ')+'.';
-$('#i-dane tbody').innerHTML=D.dane.ciudades.map(c=>`<tr><td>${esc(c.ciudad)}</td><td class="n">${n(c.hogares)}</td><td class="n">${c.informal} %</td><td class="n">${n(Math.round(c.hogares*c.informal/100))}</td><td class="n">${((c.e1+c.e2)/c.estratos_total*100).toFixed(1)} %</td><td class="n">${c.ipm} %</td><td class="n">${n(c.sin_internet)}</td></tr>`).join('');
+$('#i-dane tbody').innerHTML=D.dane.ciudades.map(c=>`<tr><td>${esc(c.ciudad)}</td><td class="n">${n(c.hogares)}</td><td class="n">${Number(c.informal).toLocaleString('es-CO')} %</td><td class="n">${n(Math.round(c.hogares*c.informal/100))}</td><td class="n">${((c.e1+c.e2)/c.estratos_total*100).toLocaleString('es-CO',{maximumFractionDigits:1})} %</td><td class="n">${Number(c.ipm).toLocaleString('es-CO')} %</td><td class="n">${n(c.sin_internet)}</td></tr>`).join('');
 $('#dup-est').textContent=D.duplicados.estado;$('#dup-met').textContent=D.duplicados.metodo;$('#dup-falta').textContent=D.duplicados.falta;
 $('#i-falta').innerHTML=D.faltantes.map(f=>`<li>${esc(f)}</li>`).join('');
 
