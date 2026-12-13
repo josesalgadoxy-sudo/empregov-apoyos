@@ -4,7 +4,13 @@ d=json.load(open('datos/datos-reales.json'))
 bk=json.load(open('datos/banco-ficticio.json'))
 geo=json.load(open('tableros/boceto/geo.json'))
 sal=secrets.token_hex(8)
-regs=[{'h':hashlib.sha256((sal+'|'+p['cedula']).encode()).hexdigest(),'ult':p['cedula'][-4:],'nombre':p['nombre'],'ciudad':p['ciudad'],'censo':p['censo'],'programa':p['programa'],'monto':p['monto'],'estado':p['estado'],'fecha':p['fecha'],'canal':p['canal'],'enlace':p['enlace_oficial'],'alertas':p['alertas'],'nota_alerta':p.get('nota_alerta')} for p in bk['personas']]
+import base64,os
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+def cifra(p):
+    # El nombre solo se descifra con la cédula: clave = SHA-256('k|sal|cédula'), AES-GCM.
+    k=hashlib.sha256(('k|'+sal+'|'+p['cedula']).encode()).digest();iv=os.urandom(12)
+    return {'iv':base64.b64encode(iv).decode(),'nc':base64.b64encode(AESGCM(k).encrypt(iv,p['nombre'].encode(),None)).decode()}
+regs=[{'h':hashlib.sha256((sal+'|'+p['cedula']).encode()).hexdigest(),**cifra(p),'ciudad':p['ciudad'],'censo':p['censo'],'programa':p['programa'],'monto':p['monto'],'estado':p['estado'],'fecha':p['fecha'],'canal':p['canal'],'enlace':p['enlace_oficial'],'alertas':p['alertas'],'nota_alerta':p.get('nota_alerta')} for p in bk['personas']]
 b={'aviso':bk['AVISO'],'sal':sal,'registros':regs}
 # Contratos consultados en SECOP II con Croma (secop_contract, cache=false) el 13-dic-2026
 con=[

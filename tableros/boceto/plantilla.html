@@ -398,14 +398,16 @@ body.movil .web{display:none}body:not(.movil)>.app{display:none}
   <div style="margin-top:22px">
    <div class="box" id="traza">
     <h3>Trazabilidad por beneficiario</h3>
-    <form class="search" id="f"><label><svg class="i" style="color:var(--mut)" aria-hidden="true"><use href="#i-search"/></svg><input id="q" autocomplete="off" placeholder="Buscar por cédula o ID (CS-000001)…" aria-label="Cédula o ID"></label><button class="btn">Buscar</button></form>
-    <p class="hint">La cédula se convierte en un código SHA-256 con sal antes de buscar: la página no guarda cédulas. Pruebe: <span id="ej"></span></p>
+    <form class="search" id="f"><label><svg class="i" style="color:var(--mut)" aria-hidden="true"><use href="#i-search"/></svg><input id="q" autocomplete="off" inputmode="numeric" placeholder="Escriba el número de cédula…" aria-label="Número de cédula"></label><button class="btn">Buscar</button></form>
+    <p class="hint">Solo se consulta por cédula, una a la vez. La página no guarda cédulas ni muestra listas de personas: la cédula se convierte en un código SHA-256 con sal, y el nombre está cifrado y solo se abre con la cédula correcta. Cédulas de prueba (personas ficticias): <span id="ej"></span></p>
     <div id="nf"></div>
+    <div id="res" hidden>
     <div class="tbl"><table><thead><tr><th>Beneficiario</th><th>Estado</th><th>Última actualización</th><th>Ver</th></tr></thead><tbody id="tb"></tbody></table></div>
     <h3 style="margin-top:22px;font-size:19px">Línea de tiempo del proceso <span class="muted small" id="tl-who" style="font-weight:500"></span></h3>
     <div class="tl" id="tl"></div>
     <div class="det" id="det"></div>
     <p style="margin:14px 0 0"><button type="button" class="btn2" id="vercel"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Ver lo que esta persona ve en su celular</button></p>
+    </div>
    </div>
   </div>
   <h3 class="sec">Ruta del dinero: contratos de los operadores en SECOP II</h3>
@@ -510,7 +512,7 @@ const V={
 let ciudad='todas';
 function setCiudad(c){ciudad=c;$('#vista').value=c;$('#av').textContent=c==='todas'?'3C':c.slice(0,2).toUpperCase();
  if(c!=='todas'){rg=c;fc=c}else fc='Todas';
- filtro=null;if(c!=='todas'&&B.registros[sel].ciudad!==c)sel=B.registros.findIndex(r=>r.ciudad===c);
+ if(sel!=null&&c!=='todas'&&B.registros[sel].ciudad!==c){sel=null;$('#q').value=''}
  pinta()}
 $('#vista').addEventListener('change',e=>setCiudad(e.target.value));
 
@@ -548,12 +550,13 @@ function pasos(r){
  }
  return [reg,val,asi,ent,ver]}
 const ICON={ok:'✓',cur:'<svg><use href="#i-truck"/></svg>',alert:'!',no:'✕',todo:''};
-let sel=0,filtro=null;
+let sel=null,filtro=null,ccq='';
 function tabla(){
- const rows=B.registros.map((r,i)=>[r,i]).filter(([r,i])=>(ciudad==='todas'||r.ciudad===ciudad)&&(filtro==null||filtro===i));
- $('#tb').innerHTML=rows.map(([r,i])=>{const e=EST[r.estado]||[r.estado,'c-cur'];return `<tr class="${i===sel?'sel':''}"><td><div class="who2"><span class="av">${esc(ini(r.nombre))}</span><span><b>${esc(r.nombre)}</b><small>${esc(r.id)} · CC ···${esc(r.ult)}</small></span></div></td><td><span class="chip ${e[1]}">${e[1]==='c-ok'?'✓ ':''}${e[0]}</span></td><td>${fnum(r.fecha)}</td><td><button class="eye" data-i="${i}" aria-label="Ver la línea de tiempo de ${esc(r.nombre)}"><svg class="i"><use href="#i-eye"/></svg></button></td></tr>`}).join('')}
+ $('#res').hidden=sel==null;if(sel==null){$('#tb').innerHTML='';return}
+ const rows=[[B.registros[sel],sel]];
+ $('#tb').innerHTML=rows.map(([r,i])=>{const e=EST[r.estado]||[r.estado,'c-cur'];return `<tr class="${i===sel?'sel':''}"><td><div class="who2"><span class="av">${esc(ini(r.nombre))}</span><span><b>${esc(r.nombre)}</b><small>${esc(r.id)} · CC ···${esc(ccq.slice(-4))}</small></span></div></td><td><span class="chip ${e[1]}">${e[1]==='c-ok'?'✓ ':''}${e[0]}</span></td><td>${fnum(r.fecha)}</td><td><button class="eye" data-i="${i}" aria-label="Ver la línea de tiempo de ${esc(r.nombre)}"><svg class="i"><use href="#i-eye"/></svg></button></td></tr>`}).join('')}
 function detalle(){
- const r=B.registros[sel];const ps=pasos(r);
+ if(sel==null)return;const r=B.registros[sel];const ps=pasos(r);
  $('#tl-who').textContent='· '+r.nombre+' ('+r.id+', '+r.ciudad+')';
  $('#tl').innerHTML=ps.map(p=>`<div class="${p.s}"><span class="st ${p.s}">${ICON[p.s]}</span><span><b>${p.t}</b><small>${esc(p.d)}</small></span></div>`).join('');
  const pr=P(PROG(r)),cid=CON(r),c=cid&&SEC[cid];
@@ -564,17 +567,21 @@ function detalle(){
   <div><b>Recibo o soporte</b><a href="${esc(r.enlace)}" target="_blank" rel="noopener">Consultar en la entidad oficial</a><br><span class="small muted">El recibo lo emite la entidad; aquí solo se enlaza.</span></div>
   ${r.alertas.length?`<div style="background:var(--orange-s)"><b>Alerta del cruce</b>${esc(r.alertas.map(x=>AL[x]||x).join('. '))}${r.nota_alerta?'<br><span class="small">'+esc(r.nota_alerta)+'</span>':''}</div>`:''}`}
 async function hsh(c){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(B.sal+'|'+c));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function abrirNombre(r,cc){if(r.nombre)return;try{const k=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('k|'+B.sal+'|'+cc));
+ const key=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']);
+ r.nombre=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(r.iv)},key,b64(r.nc)))}catch{r.nombre='Persona'}}
 async function buscar(q){
- const m=q.match(/^cs-?0*(\d+)$/i);
- if(m)return B.registros.findIndex(r=>r.id==='CS-'+String(+m[1]).padStart(6,'0'));
- const d=q.replace(/\D/g,'');if(!d)return -1;const x=await hsh(d);return B.registros.findIndex(r=>r.h===x)}
+ const d=q.replace(/\D/g,'');if(!/^\d{6,12}$/.test(d))return -1;const x=await hsh(d);const i=B.registros.findIndex(r=>r.h===x);
+ if(i>=0)await abrirNombre(B.registros[i],d);return i}
 $('#f').addEventListener('submit',async ev=>{ev.preventDefault();
  const q=$('#q').value.trim();$('#nf').innerHTML='';
- if(!q){filtro=null;tabla();return}
+ if(!q){sel=null;tabla();return}
+ if(!/^\d{6,12}$/.test(q.replace(/[\s.]/g,''))){sel=null;tabla();$('#nf').innerHTML='<div class="notfound">Escriba solo los números de la cédula (6 a 12 dígitos).</div>';return}
  const i=await buscar(q);
- if(i<0){filtro=null;tabla();$('#nf').innerHTML=`<div class="notfound"><b>No encontramos esa cédula en los censos.</b> La persona puede escribir al <a href="${WAURL}" target="_blank" rel="noopener">bot de WhatsApp</a>: le pide municipio, nombre, cédula y barrio y le entrega un derecho de petición en Word con los canales para que la persona lo radique en su alcaldía.</div>`;return}
+ if(i<0){sel=null;tabla();$('#nf').innerHTML=`<div class="notfound"><b>No encontramos esa cédula en los censos.</b> La persona puede escribir al <a href="${WAURL}" target="_blank" rel="noopener">bot de WhatsApp</a>: le pide municipio, nombre, cédula y barrio y le entrega un derecho de petición en Word con los canales para que la persona lo radique en su alcaldía.</div>`;return}
  if(ciudad!=='todas'&&ciudad!==B.registros[i].ciudad)setCiudad('todas');
- sel=i;filtro=i;tabla();detalle()});
+ ccq=q.replace(/\D/g,'');sel=i;tabla();detalle()});
 $('#tb').addEventListener('click',e=>{const b=e.target.closest('.eye');if(!b)return;sel=+b.dataset.i;tabla();detalle();$('#tl').scrollIntoView({block:'nearest',behavior:'smooth'})});
 $('#ej').innerHTML=['1088000001','1144000006','1053000002'].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join(' · ');
 $('#ej').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#q').value=b.dataset.c;$('#f').requestSubmit()});

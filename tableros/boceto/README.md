@@ -6,7 +6,7 @@ Página única que replica el boceto: encabezado, vista móvil del damnificado, 
 
 - Celular (13-dic): tres pestañas: Mi ayuda (cédula), ¿Puedo recibir un apoyo? (4 preguntas con reglas fijas y la frase exacta del boletín oficial, sin IA) y Derecho de petición (carta según la Ley 1755 de 2015 y dónde radicarla en cada alcaldía). Se tomaron del asistente de apoyos, sin su parte de IA.
 - Cifras: solo oficiales, de `datos-reales.json` (consultadas con Croma). «Sin duplicidades» muestra «Sin cruce» porque las alcaldías no han entregado listas.
-- Personas: ficticias (`banco-ficticio.json`), rotuladas en pantalla. La página guarda solo SHA-256(sal|cédula), los 4 últimos dígitos y el nombre inventado.
+- Personas: ficticias (`banco-ficticio.json`), rotuladas en pantalla. No hay listas: solo se consulta una cédula a la vez. La página guarda SHA-256(sal|cédula) y el nombre cifrado con AES-GCM, con clave SHA-256('k|sal|cédula'): solo se abre con la cédula correcta. Requiere `pip install cryptography` para regenerar.
 - Recibo: siempre enlace a la entidad oficial.
 - Contratos: Apostar (CO1.PCCNTR.9915421), Cruz Roja Caldas (CO1.PCCNTR.9960741), Corpovalle (CO1.PCCNTR.10132919), releídos con `secop_contract` de Croma el 13-dic-2026.
 
