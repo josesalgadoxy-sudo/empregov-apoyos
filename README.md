@@ -10,6 +10,14 @@ No inscribe personas nuevas. Toma las listas que ya existen, las cruza, y permit
 
 ![Trazabilidad con datos de demostración](docs/capturas/trazabilidad-demo.png)
 
+## Demo en vivo
+
+Corre en un PC con un túnel gratuito de cloudflared, así que la dirección cambia cada vez que se reinicia. Dirección actual (13-dic-2026):
+
+- Tablero de perfiles: https://surveys-michel-indices-suited.trycloudflare.com/tablero-croma
+- Trazabilidad: https://surveys-michel-indices-suited.trycloudflare.com/trazabilidad
+- Simulador del bot: https://surveys-michel-indices-suited.trycloudflare.com/simulador
+
 ## El flujo en cinco pasos
 
 | Paso | Qué pasa | Dónde está |
