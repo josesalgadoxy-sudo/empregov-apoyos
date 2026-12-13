@@ -33,7 +33,8 @@ test('banco INVENTADO: cargado y marcado como ficticio', () => {
 
 test('consulta por cédula desde el teléfono registrado (entregado y por cobrar)', () => {
   const ent = todo(hablar('3005550105', 'hola', '1', '1144000005'));
-  assert.match(ent, /ENTREGADO|entregado/i);
+  assert.match(ent, /✅ 4\. Entrega: \d/);
+  assert.match(ent, /ya la recibió/);
   const pend = todo(hablar('3005550103', 'hola', '1', '1088000003'));
   assert.match(pend, /asignado|cobr/i);
 });

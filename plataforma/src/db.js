@@ -227,7 +227,7 @@ function crearComerciante(d, { ts } = {}) {
   const vig = verificarVigencia(d.cedula);
   const dups = buscarDuplicados({ doc_hash, tel_hash, nombre: d.nombre, ciudad: d.ciudad, actividad: d.actividad });
   const seguro = dups.find(x => x.certeza === 'alta');
-  const radicado = nuevoRadicado(d.ciudad);
+  const radicado = d.radicado || nuevoRadicado(d.ciudad); // el banco ficticio usa los mismos ID de la web (CS-000001…)
   let estado = 'registrada', duplicado_de = null, alerta = null, regla_dup = null;
   if (seguro) {
     estado = 'posible_duplicado'; duplicado_de = seguro.id;

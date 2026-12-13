@@ -7,35 +7,47 @@ const bot = require('../src/bot/flujo');
 const hablar = (tel, ...textos) => textos.map(t => bot.procesar({ usuario: 'u' + tel, telefono: tel, texto: t })).pop();
 const todo = r => r.map(m => m.cuerpo).join('\n');
 
-test('registro completo por WhatsApp con números y botones', () => {
-  hablar('3001112233', 'hola', '4', 'si', '3', 'Ana Prueba Ficticia', '1012345678', '2', 't_1', '4', '2', 'Comuna 20');
-  const r = hablar('3001112233', 'ok');
-  assert.match(todo(r), /Solicitud enviada a la \*Alcaldía de Cali/);
-  const rad = todo(r).match(/\*(CLO-[A-Z0-9]{5})\*/)[1];
-  const c = store.consultarPorRadicado(rad).c;
-  assert.equal(c.ciudad, 'Cali');
-  assert.equal(c.actividad, 'Vendedor estacionario');
-  assert.equal(c.afectacion, 'Negocio o puesto');
-  assert.equal(c.tenencia, 'Arriendo');
-  assert.equal(c.personas_cargo, 4);
-  assert.equal(c.fuente, 'solicitud_whatsapp');
-  assert.match(c.entidad_destino, /Alcaldía de Cali/);
-  assert.notEqual(c.doc_hash, '1012345678'); // la cédula no se guarda en claro
-  assert.equal(store.descifrar(c.tel_cifrado), '3001112233');
+test('no aparezco: el bot arma el derecho de petición en Word y no guarda datos', () => {
+  const antes = store.db.prepare('SELECT COUNT(*) n FROM comerciantes').get().n;
+  hablar('3001112233', 'hola', '4', 'si', '3', 'Ana Prueba Ficticia', '1012345678');
+  const r = bot.procesar({ usuario: 'u3001112233', telefono: '3001112233', texto: 'Comuna 20' });
+  const doc = r.find(m => m.tipo === 'documento');
+  assert.ok(doc && /\/peticion\/[A-Za-z0-9_-]+\.docx$/.test(doc.url));
+  assert.match(todo(r), /Dónde radicarlo en Cali/);
+  assert.match(todo(r), /Ventanilla Única/);
+  assert.match(todo(r), /no\* enviamos/);
+  assert.equal(store.db.prepare('SELECT COUNT(*) n FROM comerciantes').get().n, antes); // no se crea ningún registro
+  const ses = store.db.prepare("SELECT datos FROM sesiones_bot WHERE usuario = 'u3001112233'").get();
+  assert.ok(!ses.datos.includes('1012345678') && !ses.datos.includes('Ana')); // la sesión no guarda la cédula ni el nombre
+  const f = require('../src/peticion').obtener(doc.url.split('/').pop().replace('.docx', ''));
+  assert.equal(f.buf.slice(0, 2).toString(), 'PK'); // es un .docx (zip)
+  const xml = f.buf.toString('utf8');
+  assert.match(xml, /Ana Prueba Ficticia/);
+  assert.match(xml, /1012345678/);
+  assert.match(xml, /Comuna 20/);
+  assert.match(xml, /Alcaldía de Santiago de Cali/);
+  assert.match(xml, /Ley 1755 de 2015/);
 });
 
-test('cédula que no está en el censo: el bot ofrece la solicitud de inclusión', () => {
+// Registro de prueba para las demás pruebas (como si viniera de un censo).
+test('registro de un censo para las pruebas siguientes', () => {
+  const r = store.crearComerciante({ ciudad: 'Cali', nombre: 'Ana Prueba Ficticia', cedula: '1012345678', telefono: '3001112233', actividad: 'Vendedor estacionario', perdida: 'x', fuente: 'censo_cali_fuae', consentimiento: true });
+  assert.notEqual(store.consultarPorRadicado(r.radicado).c.doc_hash, '1012345678');
+  assert.equal(store.descifrar(store.consultarPorRadicado(r.radicado).c.tel_cifrado), '3001112233');
+});
+
+test('cédula que no está en el censo: el bot ofrece el derecho de petición', () => {
   let r = hablar('3015550000', 'hola', '1', '1099999999');
-  assert.match(todo(r), /solicitud de inclusión/);
+  assert.match(todo(r), /derecho de petición/);
   r = hablar('3015550000', '1');
-  assert.match(todo(r), /Acepta/);
+  assert.match(todo(r), /Seguimos/);
   r = hablar('3017770000', 'No aparezco en el censo');
-  assert.match(todo(r), /8 preguntas/);
+  assert.match(todo(r), /4 preguntas/);
 });
 
-test('misma cédula desde otro teléfono: el bot no deja registrar de nuevo', () => {
+test('cédula que sí está en un censo: no hace falta la carta', () => {
   const r = hablar('3109998877', 'hola', '4', 'si', '1', 'Ana Prueba F', '1012345678');
-  assert.match(todo(r), /ya está registrada/);
+  assert.match(todo(r), /sí aparece en un censo/);
 });
 
 test('duplicado entre fuentes (censo de otra ciudad) queda marcado', () => {
@@ -44,20 +56,24 @@ test('duplicado entre fuentes (censo de otra ciudad) queda marcado', () => {
 });
 
 test('consulta, entrega y comprobante', () => {
-  const c = store.db.prepare("SELECT * FROM comerciantes WHERE fuente='solicitud_whatsapp'").get();
+  const c = store.db.prepare("SELECT * FROM comerciantes WHERE fuente='censo_cali_fuae'").get();
   store.cambiarEstado(c.id, 'validada');
   const ap = store.asignarApoyo(c.id, { programa: 'Fondo Solidario Cali', tipo: 'Transferencia', monto: 800000 });
   store.entregarApoyo(ap.id, 'op');
   // Mismo teléfono del registro: responde directo con la cédula
   const r = hablar('3001112233', 'menu', '1', '1012345678');
-  assert.match(todo(r), /Apoyos ENTREGADOS/);
+  assert.match(todo(r), /✅ 4\. Entrega: /);
   assert.match(todo(r), /Comprobante FSC-\d+/);
   assert.match(todo(r), /más de un censo/); // también está en el censo de Pereira
   // Otro teléfono: exige el nombre
   const r2 = hablar('3000000000', 'menu', '1', '1012345678', 'Pedro Gomez');
   assert.match(todo(r2), /no coincide/);
   const r3 = hablar('3000000000', 'Ana Prueba');
-  assert.match(todo(r3), /Transferencia por \$800\.000/);
+  assert.match(todo(r3), /Fondo Solidario Cali · \$800\.000/);
+  // Paso 5: la persona confirma que la recibió
+  const r5 = hablar('3000000000', '1');
+  assert.match(todo(r5), /Verificación/);
+  assert.ok(store.db.prepare("SELECT 1 FROM bitacora WHERE tipo = 'confirmacion'").get());
   // Cédula que no está en ningún censo
   const r4 = hablar('3000000000', 'menu', '1', '99887766');
   assert.match(todo(r4), /No encontramos esa cédula/);
@@ -99,4 +115,22 @@ test('supresión de celdas pequeñas con supresión complementaria', () => {
   assert.deepEqual(supGrupo([3, 40, 12, 0]), ['<5', 40, 'oculto', 0]);
   assert.deepEqual(supGrupo([3, 2, 40]), ['<5', '<5', 40]);
   assert.deepEqual(supGrupo([30, 40]), [30, 40]);
+});
+
+test('trazabilidad cuenta confirmaciones del paso 5 con supresión', () => {
+  const t = require('../src/publico').trazabilidad();
+  for (const c of t.ciudades) {
+    assert.ok('confirmo_recibido' in c && 'dice_no_recibido' in c);
+    for (const p of c.programas) assert.ok('dice_no_recibido' in p);
+  }
+  assert.ok(typeof t.total.confirmo_recibido === 'number' && t.total.confirmo_recibido >= 1);
+  const cali = t.ciudades.find(c => c.ciudad === 'Cali');
+  assert.ok(['<5', 'oculto', 0].includes(cali.confirmo_recibido) || cali.confirmo_recibido >= 5);
+});
+
+test('acepta "Sí" o "No" escritos a mano, con o sin tilde', () => {
+  let r = hablar('3017770001', 'No aparezco en el censo', 'Sí');
+  assert.match(todo(r), /1\/4/);
+  r = hablar('3017770002', 'No aparezco en el censo', 'NO');
+  assert.match(todo(r), /no guardamos nada/);
 });

@@ -172,16 +172,8 @@ db.exec('BEGIN');
 for (const a of segunda) a.f();
 db.exec('COMMIT');
 
-// Persona de demostración (ficticia) para probar el bot: cédula 1088000001, nombre Luz Marina Ospina.
-const demo = store.crearComerciante({ ciudad: 'Pereira', nombre: 'Luz Marina Ospina Cardona', cedula: '1088000001', actividad: 'Vendedor ambulante', perdida: 'Perdí mi punto de venta', barrio: 'Comuna Centro', personas_cargo: 3, enfoque: 'Mujer cabeza de hogar', fuente: 'ruvip_pereira', consentimiento: true }, { ts: '2026-08-20 15:00:00' });
-store.cambiarEstado(demo.id, 'validada', 'verificador', '2026-09-02T15:00:00Z');
-const apDemo = store.asignarApoyo(demo.id, { programa: 'Bono vendedores RUVIP Pereira', tipo: 'Transferencia', monto: 1000000, lugar: 'Pago por billetera digital' }, '2026-09-10T15:00:00Z');
-store.entregarApoyo(apDemo.id, 'operador', '2026-09-17T15:00:00Z');
-// Y una persona registrada en el censo que todavía no ha recibido nada: cédula 1053000002, Carlos Henao.
-const demo2 = store.crearComerciante({ ciudad: 'Manizales', nombre: 'Carlos Andrés Henao Giraldo', cedula: '1053000002', actividad: 'Venta de comida', perdida: 'Perdí ambos', barrio: 'Galerías', personas_cargo: 4, enfoque: 'Ninguno', fuente: 'censo_manizales', consentimiento: true }, { ts: '2026-08-22 15:00:00' });
-store.cambiarEstado(demo2.id, 'validada', 'verificador', '2026-09-05T15:00:00Z');
-console.log('Demo: cédula 1088000001 (Luz Marina Ospina, con apoyo entregado) y 1053000002 (Carlos Henao, sin apoyo aún)');
-
+// Las personas de demostración (1088000001 Luz Marina Ospina, 1053000002 Carlos Henao, 1144000006 Rosa Valencia…)
+// vienen del banco ficticio, el mismo que usa la página web, para que el bot y la web digan lo mismo.
 require('./cargar-banco');
 
 const q = s => db.prepare(s).all();

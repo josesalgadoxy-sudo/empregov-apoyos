@@ -41,7 +41,7 @@
     <div class="filtros">
       <input id="q" placeholder="Buscar radicado, nombre o barrio" size="28">
       <select id="ciudad"><option value="">Todas las ciudades</option><option>Manizales</option><option>Pereira</option><option>Cali</option></select>
-      <select id="fuente"><option value="">Censos y solicitudes</option><option value="solicitud_whatsapp">Solo solicitudes de inclusión</option></select>
+      <select id="fuente"><option value="">Todas las fuentes</option><option value="solicitud_whatsapp">Solicitudes antiguas (antes del derecho de petición)</option></select>
       <select id="estado"><option value="">Todos los estados</option>
         <option value="registrada">Registrada</option><option value="en_revision">En revisión</option><option value="posible_duplicado">Posible duplicado</option>
         <option value="validada">Validada</option><option value="apoyo_asignado">Apoyo asignado</option><option value="apoyo_entregado">Apoyo entregado</option><option value="rechazada">Rechazada</option>
@@ -81,7 +81,7 @@ async function ver(id) {
     <div><b>${esc(c.nombre)}</b> · cédula terminada en ${esc(c.doc_ult4)}</div>
     <div>Vigencia: <b>${esc(c.vigencia || 'no_verificado')}</b>${c.vigencia_fuente ? ' <span class="muted">(' + esc(c.vigencia_fuente) + ')</span>' : ''}</div>
     <div class="muted">${esc(c.ciudad)} · ${esc(c.barrio || '')} · ${esc(c.actividad)} · ${esc(c.perdida)} · ${c.personas_cargo ?? '?'} personas a cargo · ${esc(c.enfoque)} · fuente ${esc(c.fuente)}</div>
-    ${c.entidad_destino ? `<div class="fila">📨 <b>Solicitud de inclusión</b> para <b>${esc(c.entidad_destino)}</b> · afectación: ${esc(c.afectacion || '?')} · tenencia: ${esc(c.tenencia || '?')} · ${c.personas_cargo ?? '?'} personas en el hogar. Valídela o recházela con los botones de estado.</div>` : ''}
+    ${c.entidad_destino ? `<div class="fila">📨 <b>Solicitud antigua</b> (versión anterior del bot, hoy se entrega un derecho de petición) para <b>${esc(c.entidad_destino)}</b> · afectación: ${esc(c.afectacion || '?')} · tenencia: ${esc(c.tenencia || '?')} · ${c.personas_cargo ?? '?'} personas en el hogar. Valídela o recházela con los botones de estado.</div>` : ''}
     ${c.alerta ? `<div class="alerta">⚠️ ${esc(c.alerta)}</div>` : ''}
     ${posibles.length ? `<h3>Posibles duplicados</h3>` + posibles.map(p => `<div class="fila">• <b>${esc(p.radicado)}</b> ${esc(p.ciudad)} · ${esc(p.fuente)} · regla <i>${esc(p.regla.replace('_',' '))}</i> (certeza ${esc(p.certeza)}${p.similitud ? ', ' + p.similitud : ''})</div>`).join('') : ''}
     <h3>Verificación</h3>

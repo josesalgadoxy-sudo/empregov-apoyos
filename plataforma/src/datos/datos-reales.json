@@ -47,7 +47,7 @@
   {
    "id": "cali-rud",
    "ciudad": "Cali",
-   "programa": "Apoyo UNGRD a hogares damnificados (RUD)",
+   "programa": "Apoyo UNGRD a hogares de la lista de damnificados (RUD)",
    "unidad": "hogares",
    "registrados": 45140,
    "pagados": 18012,
@@ -81,7 +81,7 @@
   {
    "id": "pei-ungrd",
    "ciudad": "Pereira",
-   "programa": "Apoyo UNGRD a hogares damnificados (RUD)",
+   "programa": "Apoyo UNGRD a hogares de la lista de damnificados (RUD)",
    "unidad": "hogares",
    "registrados": 8792,
    "pagados": 5694,
@@ -98,7 +98,7 @@
   {
    "id": "pei-ruvip",
    "ciudad": "Pereira",
-   "programa": "Ayuda a vendedores informales del RUVIP (recursos propios)",
+   "programa": "Ayuda a vendedores informales del registro de vendedores (RUVIP)",
    "unidad": "vendedores",
    "registrados": 4020,
    "pagados": null,
@@ -137,8 +137,8 @@
    "corte": "2026-11-09",
    "publicado": "2026-11-09",
    "fuente": "Alcaldía de Manizales, Centro de Información, balance del 9-nov",
-   "url": "https://centrodeinformacion.manizales.gov.co",
-   "via": "Croma (lectura de página)"
+   "url": "https://centrodeinformacion.manizales.gov.co/tres-meses-despues-del-sismo-del-10-de-agosto-asi-va-la-recuperacion-de-manizales/",
+   "via": "Croma (búsqueda y lectura de página), verificado el 13-dic"
   },
   {
    "id": "man-arp",
@@ -151,8 +151,8 @@
    "corte": "2026-11-17",
    "publicado": "2026-11-17",
    "fuente": "Alcaldía de Manizales, Centro de Información, 17-nov",
-   "url": "https://centrodeinformacion.manizales.gov.co",
-   "via": "Croma (lectura de página)"
+   "url": "https://centrodeinformacion.manizales.gov.co/manizales-continua-con-los-aportes-para-la-recuperacion-patrimonial-a-propietarios-de-viviendas-y-comerciantes-afectados-por-el-sismo/",
+   "via": "Croma (búsqueda y lectura de página), verificado el 13-dic"
   }
  ],
  "totales": {

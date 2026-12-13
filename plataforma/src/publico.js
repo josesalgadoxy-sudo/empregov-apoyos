@@ -126,7 +126,11 @@ function cruceInterno(ciudad) {
   };
 }
 
-const METRICAS = ['en_censo', 'unicos_tras_cruce', 'solicitudes_inclusion', ...ALERTAS.map(a => 'alertas.' + a), 'asignados', 'entregados', 'entregados_con_comprobante', 'consultados_por_bot'];
+const METRICAS = ['en_censo', 'unicos_tras_cruce', 'solicitudes_inclusion', ...ALERTAS.map(a => 'alertas.' + a), 'asignados', 'entregados', 'entregados_con_comprobante', 'confirmo_recibido', 'dice_no_recibido', 'consultados_por_bot'];
+
+// Última respuesta de cada radicado al paso 5 (Verificación) del bot: 1 = la recibió, 0 = dice que no.
+const ULT_CONF = `SELECT b.ref, json_extract(b.detalle, '$.recibido') recibido FROM bitacora b
+  WHERE b.tipo = 'confirmacion' AND b.id = (SELECT MAX(id) FROM bitacora x WHERE x.tipo = 'confirmacion' AND x.ref = b.ref)`;
 
 function contarCiudad(ciudad) {
   const n = (sql, ...p) => get(sql, ...p).n;
@@ -144,6 +148,8 @@ function contarCiudad(ciudad) {
     asignados: n('SELECT COUNT(DISTINCT c.doc_hash) n FROM apoyos a JOIN comerciantes c ON c.id = a.comerciante_id WHERE c.ciudad = ?', ciudad),
     entregados: n("SELECT COUNT(DISTINCT c.doc_hash) n FROM apoyos a JOIN comerciantes c ON c.id = a.comerciante_id WHERE c.ciudad = ? AND a.estado = 'entregado'", ciudad),
     entregados_con_comprobante: n("SELECT COUNT(DISTINCT c.doc_hash) n FROM apoyos a JOIN comerciantes c ON c.id = a.comerciante_id WHERE c.ciudad = ? AND a.estado = 'entregado' AND a.comprobante_url IS NOT NULL", ciudad),
+    confirmo_recibido: n(`SELECT COUNT(DISTINCT c.doc_hash) n FROM (${ULT_CONF}) u JOIN comerciantes c ON c.radicado = u.ref WHERE c.ciudad = ? AND u.recibido = 1`, ciudad),
+    dice_no_recibido: n(`SELECT COUNT(DISTINCT c.doc_hash) n FROM (${ULT_CONF}) u JOIN comerciantes c ON c.radicado = u.ref WHERE c.ciudad = ? AND u.recibido = 0`, ciudad),
     consultados_por_bot: n("SELECT COUNT(DISTINCT c.doc_hash) n FROM bitacora b JOIN comerciantes c ON c.radicado = b.ref WHERE b.tipo = 'consulta' AND b.ciudad = ?", ciudad),
   };
 }
@@ -155,8 +161,9 @@ function programasCiudad(ciudad) {
       COUNT(DISTINCT CASE WHEN a.estado = 'entregado' AND a.comprobante_url IS NOT NULL THEN c.doc_hash END) entregados_con_comprobante,
       COALESCE(SUM(CASE WHEN a.estado = 'entregado' THEN a.monto END), 0) monto_entregado,
       COUNT(DISTINCT CASE WHEN c.vigencia = 'fallecido' THEN c.doc_hash END) alerta_fallecido,
-      COUNT(DISTINCT CASE WHEN c.regla_dup LIKE 'misma_cedula%' THEN c.id END) alerta_duplicado
-    FROM apoyos a JOIN comerciantes c ON c.id = a.comerciante_id WHERE c.ciudad = ? GROUP BY a.programa ORDER BY asignados DESC`, ciudad);
+      COUNT(DISTINCT CASE WHEN c.regla_dup LIKE 'misma_cedula%' THEN c.id END) alerta_duplicado,
+      COUNT(DISTINCT CASE WHEN a.estado = 'entregado' AND u.recibido = 0 THEN c.doc_hash END) dice_no_recibido
+    FROM apoyos a JOIN comerciantes c ON c.id = a.comerciante_id LEFT JOIN (${ULT_CONF}) u ON u.ref = c.radicado WHERE c.ciudad = ? GROUP BY a.programa ORDER BY asignados DESC`, ciudad);
 }
 
 function trazabilidad() {
@@ -175,7 +182,7 @@ function trazabilidad() {
   for (const c of ciudades) {
     const claves = Object.keys(c.alertas);
     supGrupo(claves.map(k => c.alertas[k])).forEach((v, i) => { c.alertas[claves[i]] = v; });
-    for (const m of ['asignados', 'entregados', 'entregados_con_comprobante', 'alerta_fallecido', 'alerta_duplicado']) supMetrica(c.programas, m);
+    for (const m of ['asignados', 'entregados', 'entregados_con_comprobante', 'alerta_fallecido', 'alerta_duplicado', 'dice_no_recibido']) supMetrica(c.programas, m);
     for (const p of c.programas) if (typeof p.entregados !== 'number' || p.entregados < K) p.monto_entregado = null;
   }
   const t = { ...total, alertas: { ...total.alertas } };

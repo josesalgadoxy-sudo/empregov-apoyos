@@ -4,7 +4,7 @@ Actualizado: 12-dic-2026.
 
 ## Listo
 - Tablero de tres perfiles con datos de Croma, versión 3, ajustada según el documento de Jose. Tiene control por región con un flujo de 5 pasos, 8 preguntas frecuentes con gráfico para veedores, consulta por cédula con hash y "datos por aclarar". No usa cifras de prensa.
-- Bot: muestra cifras oficiales en la opción 3. Si la cédula no aparece, genera una solicitud de inclusión con los campos del RUD. Usa un banco de 14 personas inventadas. Las 15 pruebas pasan.
+- Bot: muestra cifras oficiales en la opción 3 y registra el paso 5 (la persona confirma por WhatsApp si recibió la ayuda; la trazabilidad cuenta quiénes confirmaron y quiénes dicen que no les llegó). Si la cédula no aparece, genera una solicitud de inclusión con los campos del RUD. Usa un banco de 14 personas inventadas. Las 15 pruebas pasan.
 - Contraste con SECOP II por la API pública de datos.gov.co (conjunto `jbjy-vk9h`), línea base del DANE 2018 y cruce de totales contra fuente. Ver [fuentes-y-cruces-croma.md](fuentes-y-cruces-croma.md).
 - Plataforma (bot, registro único, panel de operadores, APIs públicas), con pruebas del flujo del bot que pasan.
 - Bot conectado al número de prueba de WhatsApp Cloud API.
