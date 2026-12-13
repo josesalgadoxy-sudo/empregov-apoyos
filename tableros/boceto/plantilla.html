@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colombia Solidaria, trazabilidad de ayudas</title>
+<meta name="claude:search" content="Prototipo de plataforma pública que sigue las ayudas entregadas a comerciantes y hogares afectados por un sismo en Cali, Pereira y Manizales. Muestra un panel institucional con cifras oficiales, búsqueda por cédula con línea de tiempo de cinco pasos, vista móvil del damnificado, mapa de cobertura y los contratos de los operadores en SECOP II. Parecido a un tablero de control de transparencia o seguimiento de subsidios.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef3fa,#0b1220);--card:light-dark(#fff,#131c2e);--ink:light-dark(#0f1e3d,#e6ecf7);--mut:light-dark(#55627a,#9aa7bf);--line:light-dark(#dbe3ef,#26324a);
+--navy:#0f2a5c;--blue:light-dark(#1f5fd6,#5b8ff0);--blue-s:light-dark(#e6efff,#17284a);
+--green:light-dark(#178a4c,#3cc27a);--green-s:light-dark(#e3f5ea,#123323);
+--orange:light-dark(#d9740b,#f3a14a);--orange-s:light-dark(#fff0e1,#3a2612);
+--purple:light-dark(#5145c8,#968cf5);--purple-s:light-dark(#efedff,#231f45);
+--red:light-dark(#c62f2f,#f17b7b);--red-s:light-dark(#fde8e8,#3a1717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+a{color:var(--blue)}
+h1,h2,h3{margin:0;line-height:1.1}
+.wrap{max-width:1320px;margin:0 auto;padding:16px}
+.muted{color:var(--mut)}
+.small{font-size:13px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+svg.i{width:22px;height:22px;flex:none}
+
+/* encabezado */
+header.top{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:var(--card);border-radius:22px;padding:18px 26px;box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;gap:14px;align-items:center}
+.brand b{display:block;font-size:clamp(24px,3vw,34px);letter-spacing:-.01em;line-height:1.05}
+.brand span{font-size:14px;color:var(--mut)}
+.logo{width:62px;height:auto;flex:none}
+.title{border-left:2px solid var(--line);padding-left:28px;font-size:clamp(22px,2.6vw,36px);font-weight:700;line-height:1.12;letter-spacing:-.01em}
+.badge{display:flex;gap:12px;align-items:center;background:var(--blue-s);border:1px solid var(--line);border-radius:16px;padding:12px 18px;font-weight:600;line-height:1.3}
+.badge svg{width:40px;height:40px;color:var(--green)}
+.proto{margin:10px 4px 0;font-size:13px;color:var(--mut)}
+@media(max-width:1000px){header.top{grid-template-columns:1fr}.title{border:0;padding:0}}
+
+/* cuerpo */
+.main{display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px;margin-top:18px;align-items:start}
+@media(max-width:1060px){.main{grid-template-columns:minmax(0,1fr)}.phone{max-width:380px;margin:0 auto}}
+
+/* teléfono */
+.phone{background:#0e1a33;border-radius:44px;padding:12px;box-shadow:0 18px 40px #0f2a5c33}
+.screen{background:var(--card);border-radius:34px;padding:14px 18px 20px;min-height:640px;display:flex;flex-direction:column;gap:14px}
+.sbar{display:flex;justify-content:space-between;font-weight:700;font-size:14px;padding:2px 6px}
+.sbar i{display:inline-block;width:22px;height:10px;border-radius:2px;background:currentColor;margin-left:6px;vertical-align:middle}
+.ph-head{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.ph-head .logo{width:28px}
+.ph-head .menu{margin-left:auto;width:24px;height:16px;border-block:2.5px solid currentColor;position:relative}
+.ph-head .menu:after{content:"";position:absolute;left:0;right:0;top:4.5px;border-top:2.5px solid currentColor}
+.hola{font-size:23px;font-weight:800}
+.ok-box{display:flex;gap:12px;align-items:center;border-radius:14px;padding:12px 14px;background:var(--green-s);border:1px solid var(--line)}
+.ok-box .dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;flex:none}
+.ok-box.warn{background:var(--orange-s)}.ok-box.warn .dot{background:var(--orange)}
+.ok-box.no{background:var(--red-s)}.ok-box.no .dot{background:var(--red)}
+.vsteps{list-style:none;margin:0;padding:0}
+.vsteps li{display:grid;grid-template-columns:30px 1fr;gap:12px;position:relative;padding-bottom:16px}
+.vsteps li:not(:last-child):before{content:"";position:absolute;left:14px;top:28px;bottom:2px;width:2px;background:var(--line)}
+.vsteps li.ok:not(:last-child):before{background:var(--green)}
+.vsteps b{display:block;font-weight:600}
+.vsteps small{color:var(--mut);font-size:13px}
+.st{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800;background:var(--line)}
+.st.ok{background:var(--green)}.st.cur{background:var(--blue);box-shadow:0 0 0 5px var(--blue-s)}.st.alert{background:var(--orange)}.st.no{background:var(--red)}
+.st.todo{background:var(--card);border:2px dashed var(--mut);color:var(--mut)}
+.info{display:flex;gap:10px;background:var(--blue-s);border-radius:12px;padding:10px 12px;font-size:14px}
+.info .n{width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.wa{display:flex;justify-content:center;align-items:center;gap:10px;background:var(--navy);color:#fff;text-decoration:none;border-radius:12px;padding:13px;font-weight:700;margin-top:auto}
+.wa:hover{background:#163a7c}
+.ficti{font-size:12.5px;color:var(--mut);text-align:center}
+
+/* panel */
+.panel{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+nav.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:var(--navy);color:#fff;padding:14px 22px}
+nav.bar .brand2{display:flex;align-items:center;gap:10px;font-weight:700;line-height:1.1;padding-right:16px;margin-right:6px;border-right:1px solid #ffffff33}
+nav.bar .brand2 .logo{width:34px}
+nav.bar a.t{display:flex;align-items:center;gap:7px;color:#fff;text-decoration:none;padding:10px 11px;border-radius:10px;font-weight:600;min-height:44px}
+nav.bar a.t:hover{background:#ffffff1a}
+nav.bar a.t.on{background:#2d5fc4}
+nav.bar .who{margin-left:auto;display:flex;align-items:center;gap:10px}
+nav.bar .who .av{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:14px}
+nav.bar select{background:transparent;border:1px solid #ffffff55;border-radius:10px;padding:8px 10px;color:#fff;min-height:44px}
+nav.bar select option{color:#0f1e3d}
+@media(max-width:1500px){nav.bar .brand2{font-size:0;gap:0;padding-right:10px}}
+.pbody{padding:24px}
+.phead{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start}
+.phead h2{font-size:clamp(26px,3vw,36px)}
+.chip-corte{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:1200px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.kpis{grid-template-columns:minmax(0,1fr)}}
+.kpi{border-radius:16px;padding:16px 18px;border:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;gap:4px 12px}
+.kpi .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.kpi .ic svg{width:24px;height:24px}
+.kpi h3{font-size:15px;font-weight:700;align-self:center}
+.kpi .v{grid-column:1/-1;white-space:nowrap;font-size:clamp(28px,2.6vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.kpi .v small{font-size:14px;font-weight:700;margin-left:8px;letter-spacing:0}
+.kpi p{grid-column:1/-1;margin:4px 0 0;font-size:12.5px;line-height:1.4;color:var(--mut)}
+.k1{background:var(--blue-s)}.k1 .ic{background:var(--blue)}
+.k2{background:var(--green-s)}.k2 .ic{background:var(--green)}.k2 .v small{color:var(--green)}
+.k3{background:var(--orange-s)}.k3 .ic{background:var(--orange)}.k3 .v small{color:var(--orange)}
+.k4{background:var(--purple-s)}.k4 .ic{background:var(--purple)}
+.flow{margin-top:14px;display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line)}
+.flow i{display:block;height:100%}
+.flowl{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut);margin-top:6px}
+.flowl b{color:var(--ink)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+
+.grid2{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px;margin-top:22px}
+@media(max-width:1200px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.box{border:1px solid var(--line);border-radius:16px;padding:18px}
+.box h3{font-size:21px;margin-bottom:12px}
+.search{display:flex;gap:10px}
+.search label{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card)}
+.search input{border:0;outline:0;background:transparent;font-size:16px;padding:11px 0;width:100%}
+.search label:focus-within{outline:3px solid var(--blue)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:0 22px;font-weight:700;min-height:44px;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.hint{font-size:13px;color:var(--mut);margin:8px 0 0}
+.hint button{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;padding:2px;font-size:13px}
+.tbl{max-height:290px;overflow:auto;margin-top:12px;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:14px;padding:10px;background:var(--bg);position:sticky;top:0}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.sel td{background:var(--blue-s)}
+.who2{display:flex;gap:10px;align-items:center}
+.who2 .av{width:38px;height:38px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.who2 b{display:block;font-weight:600;line-height:1.2}
+.who2 small{color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.c-ok{background:var(--green-s);color:var(--green)}.c-cur{background:var(--blue-s);color:var(--blue)}.c-al{background:var(--orange-s);color:var(--orange)}.c-no{background:var(--red-s);color:var(--red)}
+.eye{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--blue);cursor:pointer}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:20px;position:relative}
+.tl div{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;gap:6px}
+.tl div:not(:last-child):after{content:"";position:absolute;top:19px;left:calc(50% + 22px);right:calc(-50% + 22px);height:3px;background:var(--line)}
+.tl div.ok:not(:last-child):after{background:var(--green)}
+.tl div.cur:not(:last-child):after{background:linear-gradient(90deg,var(--blue),var(--line))}
+.tl .st{width:40px;height:40px;font-size:17px}
+.tl .st.cur svg{width:22px;height:22px}
+.tl div span{display:flex;flex-direction:column;gap:2px}.tl b{font-size:14px;font-weight:600}
+.tl div.cur b{color:var(--blue);font-weight:800}
+.tl small{font-size:12.5px;color:var(--mut);line-height:1.3}
+@media(max-width:560px){.tl{grid-template-columns:minmax(0,1fr);gap:10px}.tl div{flex-direction:row;text-align:left;align-items:flex-start}.tl div:after{display:none}.tl div span{display:flex;flex-direction:column}}
+.det{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+.det div{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px}
+.det b{display:block;font-size:13px;color:var(--mut);font-weight:600;margin-bottom:2px}
+.notfound{margin-top:14px;padding:14px;border-radius:12px;background:var(--orange-s)}
+
+/* mapa */
+.mapbox{position:relative}
+.map{width:100%;aspect-ratio:1/1.05;border-radius:12px;background:light-dark(#dfeaf5,#0f1a2c);display:block;touch-action:none}
+.map .land{fill:light-dark(#f7f9fc,#1b2740);stroke:light-dark(#b9c6d8,#34425e)}
+.map .col{fill:light-dark(#fff,#22304d);stroke:light-dark(#8ea3c0,#5a6e92)}
+.map text{font-weight:700;fill:var(--ink);paint-order:stroke;stroke:light-dark(#fff,#0b1220);stroke-linejoin:round}
+.zoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:22px;font-weight:700;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-top:8px}
+.citys{display:grid;gap:8px;margin-top:12px}
+.citys button{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;background:var(--bg);border:1px solid transparent;border-radius:12px;padding:10px 12px;cursor:pointer}
+.citys button.on{border-color:var(--blue)}
+.citys small{grid-column:1/-1;color:var(--mut);font-size:13px}
+
+/* secciones inferiores */
+section.band{margin-top:24px;background:var(--card);border-radius:22px;padding:24px}
+section.band h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:6px}
+.lead{max-width:80ch;margin:0 0 18px;color:var(--mut)}
+.contr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.ct{border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.ct .city{font-size:13px;font-weight:700;color:var(--blue)}
+.ct h4{margin:0;font-size:17px;line-height:1.25}
+.ct p{margin:0;font-size:14px;color:var(--mut)}
+.money{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.money div{background:var(--bg);border-radius:10px;padding:8px 10px}
+.money b{display:block;font-size:20px}
+.money span{font-size:12.5px;color:var(--mut)}
+.money .zero b{color:var(--orange)}
+.ac{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.ac details{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.ac summary{cursor:pointer;font-weight:600;list-style:none;display:grid;gap:4px}
+.ac summary small{font-weight:700;font-size:12.5px;color:var(--orange)}
+.ac p{font-size:14px;margin:8px 0 0}
+
+/* cómo funciona */
+.how{display:grid;grid-template-columns:340px minmax(0,1fr);background:var(--card);border-radius:22px;margin-top:24px;overflow:hidden}
+.how .intro{background:var(--blue-s);padding:24px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.how .intro h2{font-size:28px}
+.how .intro p{margin:0;font-size:17px}
+.how .intro p b{color:var(--blue)}
+.steps{display:flex;align-items:flex-start;justify-content:space-around;gap:6px;padding:24px 18px;flex-wrap:wrap}
+.steps .s{flex:1 1 140px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.steps .s svg{width:56px;height:56px;color:var(--blue)}
+.steps .s b{font-size:16px}
+.steps .s span{font-size:14px;color:var(--mut);line-height:1.35}
+.steps .ar{align-self:center;color:var(--mut);font-size:28px;flex:none}
+@media(max-width:900px){.how{grid-template-columns:minmax(0,1fr)}.steps .ar{display:none}}
+footer{margin:24px 0 10px;font-size:13px;color:var(--mut);text-align:center}
+@media(max-width:600px){.wrap{padding:10px}.pbody,section.band{padding:16px}header.top{padding:16px}.badge{display:none}nav.bar .brand2{display:none}th:nth-child(3),td:nth-child(3){display:none}td,th{padding:8px 6px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <clipPath id="cpcol"><path id="pcol" d=""/></clipPath>
+  <symbol id="logo" viewBox="30 10 505 690"><g clip-path="url(#cpcol)"><rect x="0" y="0" width="600" height="355" fill="#f6c624"/><rect x="0" y="355" width="600" height="175" fill="#1f4fae"/><rect x="0" y="530" width="600" height="200" fill="#d6322f"/></g></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="currentColor"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6z" fill="currentColor"/><circle cx="17" cy="9" r="2.8" fill="currentColor" opacity=".8"/><path d="M15.5 14.2c3.4-.4 6.5 1.4 6.5 5.8h-4.5c0-2.4-.7-4.4-2-5.8z" fill="currentColor" opacity=".8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5.5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="currentColor"/><path d="M8 12l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="currentColor"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9" rx="1" fill="currentColor"/><rect x="10" y="6" width="4" height="15" rx="1" fill="currentColor"/><rect x="17" y="9" width="4" height="12" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6z" fill="currentColor"/><path d="M9 12h7M9 16h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8z" fill="currentColor"/><circle cx="6.5" cy="17.5" r="2" fill="currentColor" stroke="#fff" stroke-width="1.2"/><circle cx="17.5" cy="17.5" r="2" fill="currentColor" stroke="#fff" stroke-width="1.2"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.7 7.6c.3-.6.6-.6.9-.6h.6c.2 0 .4.1.6.5l.8 1.9c.1.3 0 .5-.1.7l-.6.7c-.1.2-.2.3 0 .6.6 1.1 1.6 2 2.8 2.6.3.1.5.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .9-.6 1.8-1.5 2-.8.2-1.9.2-4-.9-2.3-1.3-3.6-3.6-3.9-4.4-.4-1.1-.2-2.3.1-2.9z" fill="currentColor"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 48 48"><path d="M24 4L4 14v4h40v-4z" fill="currentColor"/><rect x="8" y="20" width="5" height="16" fill="currentColor"/><rect x="17" y="20" width="5" height="16" fill="currentColor"/><rect x="26" y="20" width="5" height="16" fill="currentColor"/><rect x="35" y="20" width="5" height="16" fill="currentColor"/><rect x="4" y="38" width="40" height="5" fill="currentColor"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 48 48"><path d="M14 38a10 10 0 0 1-1-19.9A13 13 0 0 1 38 17a10.5 10.5 0 0 1-1 21z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M19 28h10M24 23v10" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-db" viewBox="0 0 48 48"><ellipse cx="24" cy="10" rx="16" ry="6" fill="currentColor"/><path d="M8 14v8c0 3.3 7.2 6 16 6s16-2.7 16-6v-8c0 3.3-7.2 6-16 6S8 17.3 8 14zM8 26v8c0 3.3 7.2 6 16 6s16-2.7 16-6v-8c0 3.3-7.2 6-16 6S8 29.3 8 26z" fill="currentColor"/></symbol>
+  <symbol id="i-crowd" viewBox="0 0 48 48"><circle cx="24" cy="13" r="7" fill="currentColor"/><path d="M11 40c0-8 6-13 13-13s13 5 13 13z" fill="currentColor"/><circle cx="10" cy="18" r="5" fill="currentColor" opacity=".7"/><circle cx="38" cy="18" r="5" fill="currentColor" opacity=".7"/><path d="M1 38c0-6 4-10 9-10 2 0 3.4.5 4.6 1.3C11.6 31.8 10 35 10 38zM47 38c0-6-4-10-9-10-2 0-3.4.5-4.6 1.3 3 2.5 4.6 5.7 4.6 8.7z" fill="currentColor" opacity=".7"/></symbol>
+  <symbol id="i-shield2" viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 10-6.8 18.8-16 22-9.2-3.2-16-12-16-22V10z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M16 24l6 6 10-12" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ </defs>
+</svg>
+
+<div class="wrap">
+<header class="top">
+ <div class="brand"><svg class="logo" viewBox="30 10 505 690" aria-hidden="true"><use href="#logo"/></svg><div><b>Colombia Solidaria</b><span>Conectamos · Coordinamos · Transparentamos</span></div></div>
+ <h1 class="title">Trazabilidad total en ayudas para comerciantes afectados por el sismo</h1>
+ <div class="badge"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>Más transparencia,<br><span class="muted" style="font-weight:500">mayor confianza</span></span></div>
+</header>
+<p class="proto">Prototipo del equipo EmpreGov para el reto «Apoyos que se pueden seguir». Las cifras del panel y los contratos son oficiales y tienen fuente; las personas que se consultan por cédula son <b>ficticias</b>.</p>
+
+<div class="main">
+ <!-- vista móvil del damnificado -->
+ <aside class="phone" aria-label="Vista del damnificado en el celular">
+  <div class="screen">
+   <div class="sbar"><span>9:41</span><span aria-hidden="true">▂▄▆ <i></i></span></div>
+   <div class="ph-head"><svg class="logo" viewBox="30 10 505 690" aria-hidden="true"><use href="#logo"/></svg>Colombia Solidaria<span class="menu" aria-hidden="true"></span></div>
+   <div><div class="hola" id="m-hola">¡Hola!</div><div class="muted" style="font-size:15px">Aquí puedes consultar el estado de tus ayudas</div></div>
+   <div class="ok-box" id="m-box"></div>
+   <div><h3 style="font-size:19px;margin-bottom:12px">Estado de tu solicitud</h3><ol class="vsteps" id="m-steps"></ol></div>
+   <div class="info"><span class="n">i</span><span id="m-info"></span></div>
+   <a class="wa" id="m-wa" href="https://wa.me/15556302013" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Consultar por WhatsApp</a>
+   <div class="ficti">Persona ficticia de prueba. Cambia al buscar otra cédula en el panel.</div>
+  </div>
+ </aside>
+
+ <!-- panel institucional -->
+ <section class="panel" id="dashboard">
+  <nav class="bar" aria-label="Secciones">
+   <span class="brand2"><svg class="logo" viewBox="30 10 505 690" aria-hidden="true"><use href="#logo"/></svg>Colombia<br>Solidaria</span>
+   <a class="t on" href="#dashboard"><svg class="i"><use href="#i-home"/></svg>Panel</a>
+   <a class="t" href="#traza"><svg class="i"><use href="#i-people"/></svg>Beneficiarios</a>
+   <a class="t" href="#contratos"><svg class="i"><use href="#i-bars"/></svg>Contratos</a>
+   <a class="t" href="#fuentes"><svg class="i"><use href="#i-doc"/></svg>Fuentes</a>
+   <span class="who"><span class="av" id="av">3C</span><label class="sr"><span class="small" style="display:none">Ciudad</span><select id="vista" aria-label="Ciudad que se muestra"><option value="todas">Las 3 ciudades</option><option>Cali</option><option>Pereira</option><option>Manizales</option></select></label></span>
+  </nav>
+  <div class="pbody">
+   <div class="phead">
+    <div><h2>Panel de Control Institucional</h2><div class="muted" style="font-size:17px;margin-top:6px">Gestión y seguimiento de las ayudas por el sismo del 10 de agosto, con cifras oficiales</div></div>
+    <div class="chip-corte"><svg class="i" style="width:18px;height:18px"><use href="#i-clock"/></svg><span id="corte">Consultado: 13-dic-2026</span></div>
+   </div>
+   <div class="kpis" id="kpis"></div>
+   <div class="flow" id="flow" aria-hidden="true"></div>
+   <div class="flowl" id="flowl"></div>
+
+   <div class="grid2">
+    <div class="box" id="traza">
+     <h3>Trazabilidad por beneficiario</h3>
+     <form class="search" id="f"><label><svg class="i" style="color:var(--mut)" aria-hidden="true"><use href="#i-search"/></svg><input id="q" inputmode="text" autocomplete="off" placeholder="Buscar por cédula o ID (CS-000001)…" aria-label="Cédula o ID"></label><button class="btn">Buscar</button></form>
+     <p class="hint">La cédula se convierte en un código SHA-256 con sal antes de buscar: la página no guarda cédulas. Pruebe: <span id="ej"></span></p>
+     <div id="nf"></div>
+     <div class="tbl"><table><thead><tr><th>Beneficiario</th><th>Estado</th><th>Última actualización</th><th>Ver</th></tr></thead><tbody id="tb"></tbody></table></div>
+     <h3 style="margin-top:22px;font-size:19px">Línea de tiempo del proceso <span class="muted small" id="tl-who" style="font-weight:500"></span></h3>
+     <div class="tl" id="tl"></div>
+     <div class="det" id="det"></div>
+    </div>
+    <div class="box">
+     <h3>Mapa de cobertura</h3>
+     <div class="mapbox">
+      <svg class="map" id="map" role="img" aria-label="Mapa de Colombia con Cali, Pereira y Manizales"></svg>
+      <div class="zoom"><button id="zin" aria-label="Acercar">+</button><button id="zout" aria-label="Alejar">−</button></div>
+     </div>
+     <div class="legend"><span><span class="sw" style="background:var(--green)"></span>Entregado</span><span><span class="sw" style="background:var(--blue)"></span>En proceso (aprobado, por cobrar)</span><span><span class="sw" style="background:var(--orange)"></span>Pendiente (sin aprobar)</span><span class="muted">Anillo punteado: sin total oficial</span></div>
+     <div class="citys" id="citys"></div>
+    </div>
+   </div>
+  </div>
+ </section>
+</div>
+
+<section class="band" id="contratos">
+ <h2>Ruta del dinero: los contratos de los operadores</h2>
+ <p class="lead">Consultados en SECOP II con el conector Croma el 13-dic-2026. Sirven para contrastar, no se suman a ningún indicador: que SECOP muestre $0 pagado no prueba que no se pagó.</p>
+ <div class="contr" id="ctr"></div>
+ <p class="small muted" id="noenc" style="margin-top:14px"></p>
+</section>
+
+<section class="band" id="aclarar">
+ <h2>Lo que todavía no cuadra</h2>
+ <p class="lead">Diferencias entre fuentes oficiales o datos que no están publicados. Cada una dice a qué entidad pedirle qué.</p>
+ <div class="ac" id="ac"></div>
+</section>
+
+<section class="how" aria-label="Cómo funciona">
+ <div class="intro"><h2>¿Cómo funciona?</h2><p><b>Conectamos la información</b> de las entidades para que cada ayuda llegue y quede registrada, desde la lista hasta la confirmación de quien la recibe.</p></div>
+ <div class="steps">
+  <div class="s"><svg><use href="#i-bank"/></svg><b>Entidades</b><span>Alcaldías, UNGRD y operadores de pago</span></div><span class="ar">→</span>
+  <div class="s"><svg><use href="#i-cloud"/></svg><b>Interoperabilidad</b><span>Croma: SECOP II, DANE y páginas oficiales</span></div><span class="ar">→</span>
+  <div class="s"><svg><use href="#i-db"/></svg><b>Motor de trazabilidad</b><span>Cruce de cédula, teléfono y nombre, con hash</span></div><span class="ar">→</span>
+  <div class="s"><svg><use href="#i-crowd"/></svg><b>Ciudadanos</b><span>Consulta por cédula aquí y por WhatsApp</span></div><span class="ar">→</span>
+  <div class="s"><svg><use href="#i-shield2"/></svg><b>Resultados</b><span>Ayudas entregadas y confirmadas, con recibo en la entidad</span></div>
+ </div>
+</section>
+
+<section class="band" id="fuentes">
+ <h2>Fuentes</h2>
+ <p class="lead" id="nota"></p>
+ <div class="tbl" style="max-height:none"><table class="stack"><thead><tr><th>Programa</th><th>Ciudad</th><th>Cifra</th><th>Corte</th><th>Fuente</th></tr></thead><tbody id="ft"></tbody></table></div>
+</section>
+<footer>Prototipo EmpreGov · GovTech Hackathon 2026. «Colombia Solidaria» es un nombre de demostración; esta no es una página oficial de ninguna entidad.</footer>
+</div>
+
+<script>
+{
+const D=__DATOS__, B=__BANCO__, G=__GEO__, C=__CONTRATOS__;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=v=>v==null?'—':Number(v).toLocaleString('es-CO');
+const pesos=v=>v==null?'—':'$'+Number(v).toLocaleString('es-CO');
+const M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fec=s=>{if(!s)return '—';const[y,m,d]=s.split('-');return `${+d}-${M[m-1]}-${y}`};
+const fnum=s=>{if(!s)return '—';const[y,m,d]=s.split('-');return `${d}/${m}/${y}`};
+const P=id=>D.programas.find(p=>p.id===id);
+
+document.getElementById('pcol').setAttribute('d',G.Colombia);
+
+/* vistas por ciudad (todo sale de datos-reales.json) */
+const cr=P('cali-rud'),pu=P('pei-ungrd'),pv=P('pei-ruvip'),ma=P('man-arriendo'),mp=P('man-arp'),cs=P('cali-semilla');
+const V={
+ todas:{reg:D.totales.registrados_hogares,pag:D.totales.pagados_hogares,pend:cr.aprobados_sin_pago+pu.pendientes_cobro,sin:cr.inscritos,
+  regT:'Hogares en las listas de damnificados con cifra publicada (Cali y Pereira)',pagT:'Al menos. '+D.totales.pagados_calculo,corte:'Cortes del 7-oct al 30-nov-2026'},
+ Cali:{reg:cr.registrados,pag:cr.pagados,pend:cr.aprobados_sin_pago,sin:cr.inscritos,regT:'Hogares en la lista RUD de Cali',pagT:cr.que_cuenta_pagado+'. Además, '+n(cs.pagados)+' negocios recibieron capital semilla',corte:'Corte: '+fec(cr.corte)},
+ Pereira:{reg:pu.registrados,pag:pu.pagados,pend:pu.pendientes_cobro,sin:0,regT:'Hogares en la lista RUD de Pereira. Aparte: '+n(pv.registrados)+' vendedores informales en el RUVIP, sin cifra oficial de cobros',pagT:pu.que_cuenta_pagado,corte:'Corte: '+fec(pu.corte)},
+ Manizales:{reg:null,pag:ma.pagados,pend:null,sin:null,regT:'La Alcaldía no publica el total de registrados. '+n(mp.registrados)+' inmuebles requieren aporte patrimonial',pagT:'Subsidios de arriendo de $357.000; una familia puede tener más de uno',corte:'Corte: '+fec(ma.corte),unid:'subsidios'}
+};
+const alertas=B.registros.filter(r=>r.alertas.length).length;
+
+function kpis(k){
+ const v=V[k];const pct=v.reg?Math.round(v.pag/v.reg*100):null;
+ $('#kpis').innerHTML=`
+ <div class="kpi k1"><span class="ic"><svg><use href="#i-people"/></svg></span><h3>Beneficiarios registrados</h3><div class="v">${v.reg==null?'Sin cifra':n(v.reg)}</div><p>${esc(v.regT)}</p></div>
+ <div class="kpi k2"><span class="ic"><svg><use href="#i-check"/></svg></span><h3>Ayudas entregadas</h3><div class="v">${k==='todas'?'≥ ':''}${n(v.pag)}${pct!=null?`<small>${pct} %</small>`:`<small>${esc(v.unid||'')}</small>`}</div><p>${esc(v.pagT)}</p></div>
+ <div class="kpi k3"><span class="ic"><svg><use href="#i-clock"/></svg></span><h3>Pendientes de entrega</h3><div class="v">${v.pend==null?'Sin cifra':n(v.pend)}</div><p>${v.pend==null?'No hay cifra oficial de pendientes':'Aprobados que aún no cobran'+(v.sin?'. Además, '+n(v.sin)+' inscritos sin aprobar':'')}</p></div>
+ <div class="kpi k4"><span class="ic"><svg><use href="#i-shield"/></svg></span><h3>Sin duplicidades</h3><div class="v">Sin cruce</div><p>Las alcaldías no han entregado listas para cruzar. En la muestra ficticia el motor marca ${alertas} de ${B.registros.length} casos para revisar.</p></div>`;
+ $('#corte').textContent=v.corte;
+ if(v.reg){const a=v.pag/v.reg*100,b=v.pend/v.reg*100,c=(v.sin||0)/v.reg*100;
+  $('#flow').innerHTML=`<i style="width:${a}%;background:var(--green)"></i><i style="width:${b}%;background:var(--blue)"></i><i style="width:${c}%;background:var(--orange)"></i>`;
+  $('#flowl').innerHTML=`<span><span class="sw" style="background:var(--green)"></span>Entregado <b>${n(v.pag)}</b></span><span><span class="sw" style="background:var(--blue)"></span>Aprobado, por cobrar <b>${n(v.pend)}</b></span>${v.sin?`<span><span class="sw" style="background:var(--orange)"></span>Inscrito sin aprobar <b>${n(v.sin)}</b></span>`:''}<span>de <b>${n(v.reg)}</b> hogares registrados</span>`;
+ }else{$('#flow').innerHTML='';$('#flowl').innerHTML='<span>Manizales no publica cuántas personas están en sus listas, así que no se puede calcular qué parte ya recibió.</span>'}
+}
+
+/* beneficiarios ficticios */
+const EST={entregado:['Entregado','c-ok'],aprobado_pendiente_cobro:['Por cobrar','c-cur'],inscrito_sin_aprobar:['Sin aprobar','c-al'],en_revision:['En revisión','c-al'],sin_apoyo:['Sin apoyo','c-no']};
+const AL={cedula_nombre_distinto:'El nombre no coincide con el de la cédula',telefono_varias_cedulas:'El mismo teléfono está registrado con otra cédula',duplicado_otra_ciudad:'La misma cédula está en el censo de otra ciudad para el mismo tipo de apoyo',fallecido_registro_simulado:'La cédula figura como no vigente (consulta simulada a la Registraduría)',cedula_telefono_distinto:'La persona escribió desde un teléfono distinto al registrado'};
+const PROG=r=>/RUVIP/.test(r.censo)?'pei-ruvip':/RUD Pereira/.test(r.censo)?'pei-ungrd':/RUD Cali/.test(r.censo)?'cali-rud':/Somos/.test(r.censo)?'cali-semilla':/Patrimonial/.test(r.censo)?'man-arp':'man-arriendo';
+const CON=r=>/RUVIP/.test(r.censo)?'CO1.PCCNTR.9915421':/Cruz Roja/.test(r.canal||'')||r.ciudad==='Manizales'&&!/Patrimonial/.test(r.censo)?'CO1.PCCNTR.9960741':null;
+B.registros.forEach((r,i)=>r.id='CS-'+String(i+1).padStart(6,'0'));
+const ini=s=>s.split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('');
+
+function pasos(r){
+ const a=r.alertas.map(x=>AL[x]||x).join('. ');
+ const S=(t,s,d)=>({t,s,d});
+ const reg=S('Registro','ok',r.censo), val=S('Validación','ok','Cédula, teléfono y nombre coinciden'), asi=S('Asignación','ok',r.programa+(r.monto?' · '+pesos(r.monto):'')), ent=S('Entrega','todo','—'), ver=S('Verificación','todo','La persona confirma por WhatsApp');
+ switch(r.estado){
+  case 'entregado':ent.s='ok';ent.d=fec(r.fecha)+(r.canal?' · '+r.canal:'');ver.s='cur';ver.d='Falta que la persona confirme que recibió';break;
+  case 'aprobado_pendiente_cobro':asi.d+=' · aprobado '+fec(r.fecha);ent.s='cur';ent.d='Pendiente de cobro'+(r.canal?' en '+r.canal:'');break;
+  case 'inscrito_sin_aprobar':val.s='cur';val.d='Inscrito, aún sin aprobar';asi.s='todo';asi.d='—';break;
+  case 'en_revision':val.s='alert';val.d='En revisión: '+a;asi.s='todo';asi.d='—';break;
+  case 'sin_apoyo':val.d='Está en el censo';asi.s='no';asi.d='Sin apoyo asignado a la fecha';break;
+ }
+ return [reg,val,asi,ent,ver];
+}
+const ICON={ok:'✓',cur:'<svg><use href="#i-truck"/></svg>',alert:'!',no:'✕',todo:''};
+
+let sel=0, filtro=null;
+function tabla(){
+ const k=$('#vista').value;
+ const rows=B.registros.map((r,i)=>[r,i]).filter(([r,i])=>(k==='todas'||r.ciudad===k)&&(filtro==null||filtro===i));
+ $('#tb').innerHTML=rows.map(([r,i])=>{const e=EST[r.estado]||[r.estado,'c-cur'];return `<tr class="${i===sel?'sel':''}"><td><div class="who2"><span class="av">${esc(ini(r.nombre))}</span><span><b>${esc(r.nombre)}</b><small>${esc(r.id)} · CC ···${esc(r.ult)}</small></span></div></td><td><span class="chip ${e[1]}">${e[1]==='c-ok'?'✓ ':''}${e[0]}</span></td><td>${fnum(r.fecha)}</td><td><button class="eye" data-i="${i}" aria-label="Ver la línea de tiempo de ${esc(r.nombre)}"><svg class="i"><use href="#i-eye"/></svg></button></td></tr>`}).join('')||'<tr><td colspan="4" class="muted">No hay personas de prueba en esta ciudad.</td></tr>';
+}
+function detalle(){
+ const r=B.registros[sel];const ps=pasos(r);
+ $('#tl-who').textContent='· '+r.nombre+' ('+r.id+')';
+ $('#tl').innerHTML=ps.map(p=>`<div class="${p.s}"><span class="st ${p.s}">${ICON[p.s]}</span><span><b>${p.t}</b><small>${esc(p.d)}</small></span></div>`).join('');
+ const pr=P(PROG(r)), cid=CON(r), c=cid&&C.find(x=>x.id===cid);
+ const parte=pr.pagados?`Esta persona hace parte de un programa con ${n(pr.pagados)} entregas oficiales${pr.registrados?' de '+n(pr.registrados)+' registrados':''} (${fec(pr.corte)}).`:pr.registrados?`Programa con ${n(pr.registrados)} ${pr.unidad} en la lista oficial; la entidad no ha publicado cuántos cobraron.`:'';
+ $('#det').innerHTML=`
+  <div><b>Programa oficial</b>${esc(pr.programa)}<br><span class="small muted">${esc(parte)}</span></div>
+  <div><b>Operador y contrato (SECOP II)</b>${c?`${esc(c.contratista)}<br><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.id)}</a> · pagado en SECOP: ${pesos(c.pagado)}`:'<span class="muted">No encontramos en SECOP un contrato para este pago.</span>'}</div>
+  <div><b>Recibo o soporte</b><a href="${esc(r.enlace)}" target="_blank" rel="noopener">Consultar en la entidad oficial</a><br><span class="small muted">El recibo lo emite la entidad; aquí solo se enlaza.</span></div>
+  ${r.alertas.length?`<div style="background:var(--orange-s)"><b>Alerta del cruce</b>${esc(r.alertas.map(x=>AL[x]||x).join('. '))}${r.nota_alerta?'<br><span class="small">'+esc(r.nota_alerta)+'</span>':''}</div>`:''}`;
+ movil(r,ps);
+}
+function movil(r,ps){
+ $('#m-hola').textContent='¡Hola, '+r.nombre.split(' ')[0]+'!';
+ const e=r.estado, act=e!=='sin_apoyo';
+ const box=$('#m-box');box.className='ok-box'+(e==='en_revision'||e==='inscrito_sin_aprobar'?' warn':e==='sin_apoyo'?' no':'');
+ box.innerHTML=`<span class="dot">${e==='sin_apoyo'?'✕':e==='en_revision'||e==='inscrito_sin_aprobar'?'!':'✓'}</span><span><b>${e==='en_revision'?'Tu registro está en revisión':act?'Tu registro está activo':'Estás en el censo, sin apoyo asignado'}</b><br><span class="small">ID: ${esc(r.id)} · ${esc(r.ciudad)}</span></span>`;
+ const T=['Registro del afectado','Validación de la afectación','Asignación de ayuda','Entrega del beneficio'];
+ $('#m-steps').innerHTML=ps.slice(0,4).map((p,i)=>`<li class="${p.s}"><span class="st ${p.s==='cur'?'cur':p.s}">${p.s==='cur'?'':ICON[p.s]}</span><span><b>${T[i]}</b><small>${esc(p.s==='todo'?'Pendiente':p.d)}</small></span></li>`).join('');
+ $('#m-info').textContent={entregado:'Tu ayuda figura como entregada. Te pediremos por WhatsApp que confirmes que la recibiste.',aprobado_pendiente_cobro:'Tu ayuda está aprobada. Te avisaremos cuando se confirme la entrega.',inscrito_sin_aprobar:'Estás inscrito. Te avisaremos cuando la entidad apruebe tu ayuda.',en_revision:'Hay un dato por revisar en tu registro. La alcaldía te contactará.',sin_apoyo:'Estás en el censo pero no tienes apoyo asignado. Puedes pedir revisión por WhatsApp.'}[e]||'';
+ $('#m-wa').href='https://wa.me/15556302013?text='+encodeURIComponent('Hola, quiero consultar mi ayuda');
+}
+
+async function h(c){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(B.sal+'|'+c));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+$('#f').addEventListener('submit',async ev=>{ev.preventDefault();
+ const q=$('#q').value.trim();$('#nf').innerHTML='';
+ if(!q){filtro=null;tabla();return}
+ let i=-1;const m=q.match(/^cs-?0*(\d+)$/i);
+ if(m)i=B.registros.findIndex(r=>r.id==='CS-'+String(+m[1]).padStart(6,'0'));
+ else{const d=q.replace(/\D/g,'');if(d){const x=await h(d);i=B.registros.findIndex(r=>r.h===x)}}
+ if(i<0){filtro=null;tabla();$('#nf').innerHTML=`<div class="notfound"><b>No encontramos esa cédula en los censos.</b> Si fue afectado por el sismo, escriba al <a href="https://wa.me/15556302013?text=No%20aparezco%20en%20el%20censo" target="_blank" rel="noopener">bot de WhatsApp</a>: le pide los datos del Registro Único de Damnificados y envía una solicitud de inclusión a su alcaldía.</div>`;return}
+ const r=B.registros[i];if($('#vista').value!=='todas'&&$('#vista').value!==r.ciudad){$('#vista').value='todas';vista()}
+ sel=i;filtro=i;tabla();detalle();
+});
+$('#tb').addEventListener('click',e=>{const b=e.target.closest('.eye');if(!b)return;sel=+b.dataset.i;tabla();detalle();$('#tl').scrollIntoView({block:'nearest'})});
+$('#ej').innerHTML=['1088000001','1144000006','1053000002'].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join(' · ');
+$('#ej').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#q').value=b.dataset.c;$('#f').requestSubmit()});
+
+/* mapa */
+const CITY={Cali:[-76.532,3.4516,'end'],Pereira:[-75.6961,4.8133,'end'],Manizales:[-75.5138,5.0703,'start']};
+const pj=([lo,la])=>[(lo+80)*40*Math.cos(4.5*Math.PI/180),(13-la)*40];
+const VB0=[92,284,130,130];let vb=VB0.slice();
+const svg=$('#map');
+function arc(cx,cy,r,a0,a1){const p=a=>[cx+r*Math.sin(a*2*Math.PI),cy-r*Math.cos(a*2*Math.PI)];const[s,e]=[p(a0),p(a1)];return `M${s[0]},${s[1]}A${r},${r} 0 ${a1-a0>.5?1:0} 1 ${e[0]},${e[1]}`}
+function mapa(){
+ svg.setAttribute('viewBox',vb.join(' '));
+ const u=vb[2]/140, r=6.2*u*1.0, w=3.2*u, fs=6*u;
+ let s=['Venezuela','Ecuador','Panama'].map(k=>`<path class="land" d="${G[k]}" stroke-width="${.5*u}"/>`).join('')+`<path class="col" d="${G.Colombia}" stroke-width="${.7*u}"/>`;
+ for(const k in CITY){const[x,y]=pj(CITY[k]);const v=V[k];const on=$('#vista').value===k;
+  s+=`<g data-c="${k}" style="cursor:pointer">`;
+  if(v.reg){let a=0;for(const[val,col]of[[v.pag,'var(--green)'],[v.pend,'var(--blue)'],[v.sin||0,'var(--orange)']]){const b=a+val/v.reg;if(val>0)s+=`<path d="${arc(x,y,r,a,Math.min(b,.9999))}" fill="none" stroke="${col}" stroke-width="${w}"/>`;a=b}}
+  else s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--green)" stroke-width="${w}" stroke-dasharray="${1.6*u} ${1.2*u}"/>`;
+  s+=`<circle cx="${x}" cy="${y}" r="${r-w/2}" fill="var(--card)"/><circle cx="${x}" cy="${y}" r="${1.4*u}" fill="var(--ink)"/>`;
+  const tx=CITY[k][2]==='end'?x-r-2*u:x+r+2*u;
+  s+=`<text x="${tx}" y="${y+fs*.35}" font-size="${fs}" text-anchor="${CITY[k][2]}" stroke-width="${1.6*u}" ${on?'fill="var(--blue)"':''}>${k}</text></g>`}
+
+ s+=`<text x="${pj([-78.6,3.0])[0]}" y="${pj([-78.6,3.0])[1]}" font-size="${4.5*u}" font-weight="500" fill="var(--mut)" stroke-width="0" font-style="italic">Océano Pacífico</text>`;
+ svg.innerHTML=s;
+}
+function zoom(f){const cx=vb[0]+vb[2]/2,cy=vb[1]+vb[3]/2;const w=Math.min(560,Math.max(40,vb[2]*f));vb=[cx-w/2,cy-w/2,w,w];if(w>=560)vb=[0,10,560,560];mapa()}
+$('#zin').onclick=()=>zoom(.7);$('#zout').onclick=()=>zoom(1/.7);
+svg.addEventListener('click',e=>{const g=e.target.closest('g[data-c]');if(g){$('#vista').value=g.dataset.c;vista()}});
+function citys(){const k=$('#vista').value;$('#citys').innerHTML=Object.keys(CITY).map(c=>{const v=V[c];return `<button data-c="${c}" class="${k===c?'on':''}"><b>${c}</b><span>${v.reg?Math.round(v.pag/v.reg*100)+' % entregado':n(v.pag)+' subsidios'}</span><small>${v.reg?n(v.pag)+' de '+n(v.reg)+' hogares':'sin total de registrados'} · ${esc(v.corte.replace('Corte: ',''))}</small></button>`}).join('')}
+$('#citys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#vista').value=$('#vista').value===b.dataset.c?'todas':b.dataset.c;vista()});
+
+function vista(){const k=$('#vista').value;$('#av').textContent=k==='todas'?'3C':k.slice(0,2).toUpperCase();filtro=null;
+ kpis(k);
+ if(k!=='todas'&&B.registros[sel].ciudad!==k)sel=B.registros.findIndex(r=>r.ciudad===k);
+ tabla();detalle();mapa();citys()}
+$('#vista').addEventListener('change',vista);
+
+/* contratos, por aclarar, fuentes */
+$('#ctr').innerHTML=C.map(c=>`<article class="ct"><span class="city">${esc(c.ciudad)} · ${esc(c.estado)}</span><h4>${esc(c.contratista)}</h4><p>${esc(c.objeto)}</p>
+ <div class="money"><div><b>${pesos(c.valor)}</b><span>Valor del contrato</span></div><div class="${c.pagado===0?'zero':''}"><b>${pesos(c.pagado)}</b><span>Pagado según SECOP</span></div></div>
+ <p>Firmado ${fec(c.firma)} · termina ${fec(c.fin)}${c.dias?' · '+c.dias+' días agregados':''}</p><p>${esc(c.modif)}</p><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.id)} en SECOP II</a></article>`).join('');
+$('#noenc').textContent='No encontrado en SECOP: '+D.secop.no_encontrado.join('; ')+'.';
+$('#ac').innerHTML=D.por_aclarar.map(a=>`<details><summary><small>${esc(a.ciudad)} · ${esc(a.tipo)}</small>${esc(a.titulo)}</summary><p>${esc(a.que_sabemos)}</p><p class="muted">Posible explicación: ${esc(a.explicacion)}</p><p><b>Pedir a ${esc(a.entidad)}:</b> ${esc(a.pedir)}</p></details>`).join('');
+$('#nota').textContent=D.totales.nota+' '+D.nota;
+$('#ft').innerHTML=D.programas.map(p=>`<tr><td>${esc(p.programa)}</td><td>${esc(p.ciudad)}</td><td>${p.pagados!=null?n(p.pagados)+' entregados':esc(p.pagados_texto||'sin cifra de entregas')}${p.registrados?' / '+n(p.registrados)+' '+esc(p.unidad):''}</td><td>${fec(p.corte)}</td><td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.fuente)}</a></td></tr>`).join('');
+
+/* navegación */
+const tabs=[...document.querySelectorAll('nav.bar a.t')];
+tabs.forEach(a=>a.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('on',x===a))}));
+
+vista();
+}
+</script>
+</body>
+</html>
