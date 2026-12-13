@@ -82,7 +82,7 @@ input,select,textarea{width:100%;font:inherit;padding:12px;border:1px solid #9aa
 button{margin-top:1em;width:100%;padding:14px;font:inherit;font-weight:700;border:0;border-radius:8px;background:#0b5cad;color:#fff}
 .caja{background:#fff;border-radius:10px;padding:14px;margin:12px 0;border:1px solid #dde1e6}.ok{border-left:6px solid #1a7f37}.mal{border-left:6px solid #b42318}
 a{color:#0b5cad}small{color:#5b6472}</style></head><body><main>${cuerpo}
-<p><small>Canal oficial gratuito. Nadie le puede cobrar por inscribirse ni por recibir el apoyo. <a href="/">Tablero público</a> · <a href="/reportar">Reportar irregularidad</a></small></p></main></body></html>`;
+<p><small>Prototipo de hackathon, no es un canal oficial de ninguna entidad. Es gratis: nadie le puede cobrar por inscribirse ni por recibir el apoyo. <a href="/">Tablero público</a> · <a href="/reportar">Reportar irregularidad</a></small></p></main></body></html>`;
 }
 const ESTADO_WEB = {
   registrada: 'Registrada: estamos verificando sus datos.',
