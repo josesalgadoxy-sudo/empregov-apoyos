@@ -91,6 +91,38 @@ function textoEstado(r) {
   return lineas.join('\n');
 }
 
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const fec = f => { const [y, m, d] = String(f).slice(0, 10).split('-'); return `${+d}-${MESES[+m - 1]}-${y}`; };
+const pesos = n => '$' + Number(n).toLocaleString('es-CO');
+const censoDe = r => (r.fuente || '').startsWith('banco_ficticio:') ? r.fuente.slice(15) : (FUENTE_TXT[r.fuente] || r.fuente);
+const confirmo = radicado => store.db.prepare("SELECT detalle FROM bitacora WHERE tipo = 'confirmacion' AND ref = ? ORDER BY id DESC LIMIT 1").get(radicado);
+
+// Los mismos 5 pasos que muestra la página web: Registro, Validación, Asignación, Entrega y Verificación.
+function pasos(regs, entregados, pendientes) {
+  const ok = '✅', cur = '⏳', no = '❌', alerta = '⚠️', nada = '⚪';
+  const P = [[ok, 'Registro', regs.map(censoDe).join(', ')], [ok, 'Validación', 'sus datos coinciden con el censo'], [nada, 'Asignación', ''], [nada, 'Entrega', ''], [nada, 'Verificación', 'usted confirma por WhatsApp que la recibió']];
+  const estados = regs.map(r => r.estado);
+  if (entregados.length) {
+    const a = entregados[0];
+    P[2] = [ok, 'Asignación', a.programa + (a.monto ? ' · ' + pesos(a.monto) : '')];
+    P[3] = [ok, 'Entrega', fec(a.fecha_entregado) + (a.lugar ? ' · ' + a.lugar : '')];
+    const c = regs.map(r => confirmo(r.radicado)).find(Boolean);
+    P[4] = c ? (JSON.parse(c.detalle).recibido ? [ok, 'Verificación', 'usted confirmó que la recibió'] : [alerta, 'Verificación', 'usted reportó que no la recibió; la alcaldía debe revisarlo'])
+      : [cur, 'Verificación', 'falta que usted confirme que la recibió'];
+  } else if (pendientes.length) {
+    const a = pendientes[0];
+    P[2] = [ok, 'Asignación', a.programa + (a.monto ? ' · ' + pesos(a.monto) : '') + ' · aprobado el ' + fec(a.fecha_asignado)];
+    P[3] = [cur, 'Entrega', 'pendiente de cobro' + (a.lugar ? ' en ' + a.lugar : '')];
+  } else if (estados.includes('rechazada')) {
+    P[1] = [no, 'Validación', 'no aprobada; puede pedir revisión en su alcaldía'];
+  } else if (estados.some(e => ['registrada', 'en_revision', 'posible_duplicado'].includes(e))) {
+    P[1] = [alerta, 'Validación', 'en revisión: hay un dato que la alcaldía debe confirmar'];
+  } else {
+    P[2] = [no, 'Asignación', 'está en el censo, sin apoyo asignado a la fecha'];
+  }
+  return P.map(([i, t, d], k) => `${i} ${k + 1}. ${t}${d ? ': ' + d : ''}`).join('\n');
+}
+
 // Une lo que aparece de una misma persona en los distintos censos y programas.
 function textoConsolidado(regs) {
   const lineas = [];
@@ -100,30 +132,29 @@ function textoConsolidado(regs) {
       (a.estado === 'entregado' ? entregados : pendientes).push({ ...a, ciudad: reg.ciudad });
     }
   }
-  const ciudades = [...new Set(regs.map(r => `${r.ciudad} (${FUENTE_TXT[r.fuente] || r.fuente})`))].join(', ');
-  lineas.push(`Lo encontramos en: ${ciudades}.`);
+  const donde = [...new Set(regs.map(r => `${r.ciudad} (${censoDe(r)}) · ID ${r.radicado}`))].join('\n');
+  lineas.push(`Lo encontramos en:\n${donde}`);
   for (const r of regs) store.registrarConsulta(r.id, 'whatsapp');
   if (regs.length > 1) lineas.push('ℹ️ Aparece en más de un censo. Lo unimos para que no reciba ni pierda apoyos por error.');
-  if (entregados.length) {
-    lineas.push('\n✅ *Apoyos ENTREGADOS:*');
-    for (const a of entregados) {
-      lineas.push(`• ${a.tipo}${a.monto ? ' por $' + a.monto.toLocaleString('es-CO') : ''} de ${a.programa}, el ${a.fecha_entregado.slice(0, 10)}.`);
-      if (a.comprobante_url) lineas.push(`  📄 Comprobante ${a.comprobante_codigo}: ${enlace(a.comprobante_url)}`);
-    }
+  lineas.push('\n*En qué va su ayuda:*\n' + pasos(regs, entregados, pendientes));
+  for (const a of entregados) {
+    if (!a.comprobante_url) continue;
+    lineas.push(a.comprobante_codigo === 'ENLACE-OFICIAL'
+      ? `\n📄 El recibo lo da la entidad. Consúltelo aquí: ${enlace(a.comprobante_url)}`
+      : `\n📄 Comprobante ${a.comprobante_codigo}: ${enlace(a.comprobante_url)}`);
   }
-  if (pendientes.length) {
-    lineas.push('\n📦 *Asignados, pendientes de entrega:*');
-    for (const a of pendientes) lineas.push(`• ${a.tipo}${a.monto ? ' por $' + a.monto.toLocaleString('es-CO') : ''} de ${a.programa}.`);
-  }
-  if (!entregados.length && !pendientes.length) {
-    const est = regs.map(r => ESTADOS_TXT[r.estado]).filter(Boolean)[0] || '';
-    lineas.push('\n⏳ *Todavía no tiene apoyos entregados.*');
-    if (est) lineas.push(est);
-  }
-  lineas.push('\nLe avisaremos por aquí cuando haya novedades. Si recibió algo distinto, elija 2 para reportarlo.');
+  lineas.push('\nLe avisaremos por aquí cuando haya novedades.');
   return lineas.join('\n');
 }
-const FUENTE_TXT = { censo_cali_fuae: 'Formulario Único de Afectación, Cali', censo_manizales: 'censo Alcaldía de Manizales', censo_pereira: 'censo Alcaldía de Pereira', ruvip_pereira: 'RUVIP Pereira', whatsapp: 'reportado por WhatsApp', web: 'reportado en la web' };
+// Paso 5 (Verificación): si figura una entrega sin confirmar, se le pregunta a la persona si la recibió.
+const RECIBIO = [{ id: 'recibi', titulo: 'Sí, la recibí' }, { id: 'no_recibi', titulo: 'No la he recibido' }, { id: 'luego', titulo: 'Volver al menú' }];
+function resultadoConsulta(ir, regs) {
+  const msg = txt(textoConsolidado(regs));
+  const sinConfirmar = regs.filter(r => store.consultarPorRadicado(r.radicado).apoyos.some(a => a.estado === 'entregado') && !confirmo(r.radicado));
+  if (sinConfirmar.length) return ir('con_confirmar', { radicados: sinConfirmar.map(r => r.radicado) }, msg, botones('La alcaldía reporta su ayuda como *entregada*. ¿Usted ya la recibió?', RECIBIO));
+  return ir('menu', {}, msg, menuPrincipal());
+}
+const FUENTE_TXT = { censo_cali_fuae: 'Formulario Único de Afectación, Cali', censo_manizales: 'censo Alcaldía de Manizales', censo_pereira: 'censo Alcaldía de Pereira', ruvip_pereira: 'RUVIP Pereira', whatsapp: 'reportado por WhatsApp', web: 'reportado en la web', solicitud_whatsapp: 'solicitud de inclusión por WhatsApp' };
 
 function cifrasCiudad(ciudad) {
   const q = (sql, ...p) => store.db.prepare(sql).get(...p);
@@ -153,10 +184,12 @@ function procesar({ usuario, telefono, texto }) {
 
   // Enlace directo desde la página de consulta (wa.me/...?text=No aparezco en el censo).
   if (/^(no aparezco|solicitud|solicitar inclusion)/.test(low)) return iniciarSolicitud(ir);
+  // Botón "Consultar por WhatsApp" de la página web.
+  if (/consultar mi ayuda/.test(low)) return ir('con_cedula', {}, txt('Escriba su número de *cédula*, solo los números. La usamos solo para buscarlo en los censos de las alcaldías; no queda guardada.'));
 
   // Palabras de escape en cualquier momento.
   if (['menu', 'inicio', 'hola', 'buenas', 'buenos dias', 'buenas tardes', 'cancelar', '0'].includes(low) || s.estado === 'inicio') {
-    return ir('menu', {}, menuPrincipal('👋 Hola. Este es el canal de *Apoyos que se pueden seguir*. Si usted es comerciante afectado por el sismo del 10 de agosto en Manizales, Pereira o Cali y ya está en el censo de su alcaldía, aquí puede saber si su apoyo ya fue entregado.\nEs gratis. Nadie le puede cobrar por esto.'));
+    return ir('menu', {}, menuPrincipal('👋 Hola. Este es el WhatsApp de *Colombia Solidaria*, para seguir las ayudas por el sismo del 10 de agosto en Manizales, Pereira y Cali. Si usted está en el censo de su alcaldía, aquí puede saber en qué va su ayuda.\nEs gratis. Nadie le puede cobrar por esto.'));
   }
 
   switch (s.estado) {
@@ -247,9 +280,23 @@ function procesar({ usuario, telefono, texto }) {
       // Verificación: el número de WhatsApp coincide con el del censo, o la persona confirma su nombre.
       const tel = telefono ? store.seudonimo(telefono) : null;
       if (tel && regs.some(r => r.tel_hash === tel)) {
-        return ir('menu', {}, txt(textoConsolidado(regs)), menuPrincipal());
+        return resultadoConsulta(ir, regs);
       }
       return ir('con_nombre', { ced, intentos: 0 }, txt('Para proteger sus datos, escriba su *primer nombre y primer apellido*, como aparecen en su cédula.'));
+    }
+    case 'con_confirmar': {
+      const o = elegir(entrada, RECIBIO);
+      if (!o) return ir(s.estado, d, botones('Toque 1 si ya la recibió, 2 si no la ha recibido o 3 para volver.', RECIBIO));
+      if (o.id === 'luego') return ir('menu', {}, menuPrincipal());
+      const recibido = o.id === 'recibi';
+      for (const rad of d.radicados || []) {
+        const c = store.consultarPorRadicado(rad).c;
+        store.registrarEvento('confirmacion', rad, c.ciudad, { recibido, canal: 'whatsapp' });
+        if (!recibido) store.crearReporte({ ciudad: c.ciudad, tipo: 'Figura entregado y no lo recibí', descripcion: null, radicado_ref: rad });
+      }
+      return ir('menu', {}, txt(recibido
+        ? '✅ Gracias. Quedó confirmado que la recibió (paso 5, Verificación). Esto ayuda a que todos puedan seguir las ayudas.'
+        : '⚠️ Gracias por avisar. Quedó un reporte para que la alcaldía revise esa entrega. No tiene que hacer nada más por ahora; le avisaremos por aquí.'), menuPrincipal());
     }
     case 'con_no_encontrado': {
       const o = elegir(entrada, NO_ENCONTRADO);
@@ -269,7 +316,7 @@ function procesar({ usuario, telefono, texto }) {
         if (intentos >= 2) return ir('menu', {}, txt('Los datos no coinciden. Por seguridad volvemos al menú. Si cree que hay un error, elija la opción 2 para reportarlo.'), menuPrincipal());
         return ir(s.estado, { ...d, intentos }, txt('El nombre no coincide. Intente de nuevo, por ejemplo: *María Pérez*.'));
       }
-      return ir('menu', {}, txt(textoConsolidado(regs)), menuPrincipal());
+      return resultadoConsulta(ir, regs);
     }
 
     // ---------- Consulta por número de solicitud ----------

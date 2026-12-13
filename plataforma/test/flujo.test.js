@@ -50,14 +50,18 @@ test('consulta, entrega y comprobante', () => {
   store.entregarApoyo(ap.id, 'op');
   // Mismo teléfono del registro: responde directo con la cédula
   const r = hablar('3001112233', 'menu', '1', '1012345678');
-  assert.match(todo(r), /Apoyos ENTREGADOS/);
+  assert.match(todo(r), /✅ 4\. Entrega: /);
   assert.match(todo(r), /Comprobante FSC-\d+/);
   assert.match(todo(r), /más de un censo/); // también está en el censo de Pereira
   // Otro teléfono: exige el nombre
   const r2 = hablar('3000000000', 'menu', '1', '1012345678', 'Pedro Gomez');
   assert.match(todo(r2), /no coincide/);
   const r3 = hablar('3000000000', 'Ana Prueba');
-  assert.match(todo(r3), /Transferencia por \$800\.000/);
+  assert.match(todo(r3), /Fondo Solidario Cali · \$800\.000/);
+  // Paso 5: la persona confirma que la recibió
+  const r5 = hablar('3000000000', '1');
+  assert.match(todo(r5), /Verificación/);
+  assert.ok(store.db.prepare("SELECT 1 FROM bitacora WHERE tipo = 'confirmacion'").get());
   // Cédula que no está en ningún censo
   const r4 = hablar('3000000000', 'menu', '1', '99887766');
   assert.match(todo(r4), /No encontramos esa cédula/);
